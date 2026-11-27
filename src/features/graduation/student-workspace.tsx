@@ -15,7 +15,7 @@
  */
 import { useEffect, useState } from "react";
 
-import type { GraduationMilestone, StudentNode } from "@/contracts";
+import type { Catalog, GraduationMilestone, StudentNode } from "@/contracts";
 import { findAccountById } from "@/features/auth/demo-accounts";
 import { useRoleSession } from "@/features/auth/use-role-session";
 import { useIsClient } from "@/features/shared/use-local-flow";
@@ -28,6 +28,7 @@ import { ContactPanel } from "./contact-panel";
 import { mentorIdForStudent } from "./contact";
 import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
+import { TeacherDirectory } from "@/features/resources/teacher-directory";
 import { UPCOMING_FEATURES, UpcomingFeature } from "./upcoming-feature";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
@@ -147,7 +148,7 @@ function StudentTimelineView({
   );
 }
 
-export function StudentWorkspace() {
+export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
   const isClient = useIsClient();
   const session = useRoleSession();
   const state = useStudentNodesState();
@@ -315,7 +316,6 @@ export function StudentWorkspace() {
             <p className="workspace-lead">{upcoming?.lead ?? CONTACT_LEAD}</p>
           )}
         </section>
-
         {view === "timeline" ? (
           <StudentTimelineView
             accountId={accountId}
@@ -343,11 +343,12 @@ export function StudentWorkspace() {
               mentorName={mentor?.name ?? "导师"}
             />
           </section>
+        ) : view === "mentor-rag" ? (
+          <TeacherDirectory catalog={catalog} />
         ) : (
           <UpcomingFeature feature={view} onBack={() => setView("timeline")} />
         )}
       </main>
-
       <footer className="container site-footer">科研小助理 · 深圳大学酱味大鸡队呈现</footer>
     </div>
   );

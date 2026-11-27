@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { StudentWorkspace } from "@/features/graduation/student-workspace";
+import { loadDataset } from "@/server/resources/dataset";
 
 export const metadata: Metadata = {
   title: "毕设进度追踪",
@@ -8,5 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function StudentPage() {
-  return <StudentWorkspace />;
+  const { catalog } = loadDataset();
+
+  return <StudentWorkspace catalog={catalog} />;
 }

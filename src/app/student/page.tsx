@@ -4,12 +4,18 @@ import { StudentWorkspace } from "@/features/graduation/student-workspace";
 import { loadDataset } from "@/server/resources/dataset";
 
 export const metadata: Metadata = {
-  title: "毕设进度追踪",
-  description: "学院统一节点与你自己记录的进度，两条时间轴对照着看。",
+  title: "匹配我的导师",
+  description: "投一次 D20 兴趣骰，从一个毕设方向出发，找到可以聊的导师与课题。",
 };
 
-export default function StudentPage() {
-  const { catalog } = loadDataset();
+/**
+ * 强制按请求渲染：本地导师总表（`data/szu-mentors.local.json`，gitignore）
+ * 只应该在运行时读，不能被打进静态 HTML / 构建产物里。
+ */
+export const dynamic = "force-dynamic";
 
-  return <StudentWorkspace catalog={catalog} />;
+export default function StudentPage() {
+  const { catalog, mentors } = loadDataset();
+
+  return <StudentWorkspace catalog={catalog} mentors={mentors} />;
 }

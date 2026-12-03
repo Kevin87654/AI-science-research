@@ -1,9 +1,13 @@
 "use client";
 
 /**
- * 大四学生工作台：毕设进度追踪（流态旋转时间轴）。
+ * 大四学生工作台：选导师主链路 + 进度模块。
  *
- * 这一版把原来的两条独立时间轴合并成一块舞台：
+ * 2026-12 起侧栏第一项是「匹配我的导师」：兴趣检定（掷骰）→ 方向 → 导师与课题。
+ * 原来的「毕设时间轴」整体挪进「生成兴趣属性加点」模块（该模块本轮只做占位），
+ * 时间轴本体没有删，收在那个模块的折叠区里。
+ *
+ * 时间轴本身仍是一块舞台：
  *   · 左半边 = **学生自己记的**进度（可增删，落在本机）；
  *   · 右半边 = **学院下达的**统一节点（人人相同，不能改）；
  *   · 中间 = 「今天」，两侧轨道随滚动与指针轻微转动。
@@ -29,7 +33,9 @@ import { mentorIdForStudent } from "./contact";
 import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
-import { UPCOMING_FEATURES, UpcomingFeature } from "./upcoming-feature";
+import { AttributeModule } from "@/features/matching/attribute-module";
+import { MentorMatch } from "@/features/matching/mentor-match";
+import type { MentorProfile } from "@/features/matching/mentor-types";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
 import { useMentorGroupsState } from "./use-mentor-groups";
@@ -42,6 +48,30 @@ type FormMessage = { kind: "error" | "ok"; text: string } | null;
 
 const CONTACT_LEAD =
   "进度汇报、卡住的问题都可以直接发给导师。消息每 2 秒同步一次；演示版暂存在服务端内存，重启后会清空，接数据库后改为持久保存。";
+
+/** 每个视图的页头文案。原来的 `UPCOMING_FEATURES` 只剩占位页需要，已随模块一起换掉。 */
+const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }> = {
+  match: {
+    eyebrow: "毕业设计 · 选导师",
+    title: "匹配我的导师",
+    lead: "先投一次兴趣检定：骰子停下时朝上的那一面，就是一个具体的毕设方向。顺着方向再去看导师、看课题。",
+  },
+  attributes: {
+    eyebrow: "后续模块 · 待实现",
+    title: "生成兴趣属性加点",
+    lead: "六维兴趣属性决定 D20 停在哪一面。这一版只留占位与接口；原来的毕设时间轴暂时收在这个模块里。",
+  },
+  "mentor-rag": {
+    eyebrow: "导师资料",
+    title: "导师资料问答",
+    lead: "按方向、姓名检索导师的公开资料；每条结论都带上来源与核对日期，名额与课题不猜。",
+  },
+  contact: {
+    eyebrow: "即时通信",
+    title: "联系导师",
+    lead: CONTACT_LEAD,
+  },
+};
 
 const MEETING_STATUS: Record<string, string> = {
   confirmed: "会面已确认",
@@ -148,7 +178,13 @@ function StudentTimelineView({
   );
 }
 
-export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
+export function StudentWorkspace({
+  catalog,
+  mentors,
+}: {
+  catalog: Catalog;
+  mentors: readonly MentorProfile[];
+}) {
   const isClient = useIsClient();
   const session = useRoleSession();
   const state = useStudentNodesState();
@@ -158,8 +194,8 @@ export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
   const [message, setMessage] = useState<FormMessage>(null);
-  /** 默认落在时间轴上；其余是联系导师与两个待开发入口。 */
-  const [view, setView] = useState<StudentView>("timeline");
+  /** 默认进「匹配我的导师」；时间轴收在 `attributes` 模块的折叠区里。 */
+  const [view, setView] = useState<StudentView>("match");
 
   // 切换侧栏视图后回到顶部：否则从很长的时间轴切到「联系导师」，
   // 会直接落在会话中间，连标题都看不到。
@@ -179,8 +215,6 @@ export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
   const latest = latestByDate(nodes);
   const mentorId = mentorIdForStudent(groupsState, accountId);
   const mentor = findAccountById(mentorId);
-  const upcoming =
-    view === "interest" || view === "mentor-rag" ? UPCOMING_FEATURES[view] : null;
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -274,6 +308,49 @@ export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
     </>
   );
 
+  /**
+   * 原来的时间轴整体打包（统计条 + 流态旋转 + 记录表单）。
+   * 侧栏第一项让位给「匹配我的导师」后，它被收进 `AttributeModule` 里，
+   * 不再单独占一个侧栏入口。
+   */
+  const timelineBundle = (
+    <div className="timeline-moved">
+      <dl className="stat-row">
+        <div className="stat">
+          <dt className="stat-label">最近一个学校节点</dt>
+          <dd className="stat-value">{next ? next.title : "已无待办节点"}</dd>
+          <dd className="stat-note">{next ? next.dateLabel : "以学院通知为准"}</dd>
+        </div>
+        <div className="stat">
+          <dt className="stat-label">我记录的节点</dt>
+          <dd className="stat-value">{nodes.length}</dd>
+          <dd className="stat-note">{latest ? `最近一次：${formatIsoDate(latest.date)}` : "还没有记录"}</dd>
+        </div>
+        <div className="stat">
+          <dt className="stat-label">今天</dt>
+          <dd className="stat-value stat-value-mono">{today}</dd>
+          <dd className="stat-note">倒计时按本地日期计算</dd>
+        </div>
+      </dl>
+
+      <StudentTimelineView
+        accountId={accountId}
+        mentorId={mentorId}
+        mentorName={mentor?.name ?? "导师"}
+        nodes={nodes}
+        next={next}
+        today={today}
+        composer={composer}
+        onOpenContact={() => setView("contact")}
+        onRemove={(nodeId) => {
+          if (nodeId.startsWith("meeting:")) return;
+          removeNode(accountId, nodeId);
+          setMessage(null);
+        }}
+      />
+    </div>
+  );
+
   return (
     <div className="workspace workspace-docked">
       <StudentDock value={view} onChange={setView} />
@@ -287,52 +364,25 @@ export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
 
       <main id="main-content" className="container workspace-main">
         <section className="workspace-hero" aria-labelledby="student-title">
-          <p className="eyebrow">
-            {upcoming?.eyebrow ?? (view === "contact" ? "即时通信" : "毕业设计 · 进度追踪")}
-          </p>
+          <p className="eyebrow">{HERO[view].eyebrow}</p>
           <h1 className="workspace-title" id="student-title">
-            {upcoming?.title ?? (view === "contact" ? "联系导师" : "毕设进度")}
+            {HERO[view].title}
           </h1>
-
-          {view === "timeline" ? (
-            <dl className="stat-row">
-              <div className="stat">
-                <dt className="stat-label">最近一个学校节点</dt>
-                <dd className="stat-value">{next ? next.title : "已无待办节点"}</dd>
-                <dd className="stat-note">{next ? next.dateLabel : "以学院通知为准"}</dd>
-              </div>
-              <div className="stat">
-                <dt className="stat-label">我记录的节点</dt>
-                <dd className="stat-value">{nodes.length}</dd>
-                <dd className="stat-note">{latest ? `最近一次：${formatIsoDate(latest.date)}` : "还没有记录"}</dd>
-              </div>
-              <div className="stat">
-                <dt className="stat-label">今天</dt>
-                <dd className="stat-value stat-value-mono">{today}</dd>
-                <dd className="stat-note">倒计时按本地日期计算</dd>
-              </div>
-            </dl>
-          ) : (
-            <p className="workspace-lead">{upcoming?.lead ?? CONTACT_LEAD}</p>
-          )}
+          <p className="workspace-lead">{HERO[view].lead}</p>
         </section>
-        {view === "timeline" ? (
-          <StudentTimelineView
-            accountId={accountId}
-            mentorId={mentorId}
-            mentorName={mentor?.name ?? "导师"}
-            nodes={nodes}
-            next={next}
-            today={today}
-            composer={composer}
-            onOpenContact={() => setView("contact")}
-            onRemove={(nodeId) => {
-              if (nodeId.startsWith("meeting:")) return;
-              removeNode(accountId, nodeId);
-              setMessage(null);
-            }}
+
+        {view === "match" ? (
+          <MentorMatch
+            mentors={mentors}
+            studentName={session.name}
+            onOpenAttributes={() => setView("attributes")}
+            onOpenDirectory={() => setView("mentor-rag")}
           />
-        ) : view === "contact" ? (
+        ) : view === "attributes" ? (
+          <AttributeModule timeline={timelineBundle} onOpenMatch={() => setView("match")} />
+        ) : view === "mentor-rag" ? (
+          <TeacherDirectory catalog={catalog} />
+        ) : (
           <section className="contact-section" aria-label="联系导师">
             <ContactPanel
               role="student"
@@ -343,10 +393,6 @@ export function StudentWorkspace({ catalog }: { catalog: Catalog }) {
               mentorName={mentor?.name ?? "导师"}
             />
           </section>
-        ) : view === "mentor-rag" ? (
-          <TeacherDirectory catalog={catalog} />
-        ) : (
-          <UpcomingFeature feature={view} onBack={() => setView("timeline")} />
         )}
       </main>
       <footer className="container site-footer">科研小助理 · 深圳大学酱味大鸡队呈现</footer>

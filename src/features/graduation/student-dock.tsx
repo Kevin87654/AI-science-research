@@ -8,48 +8,46 @@
  * 放进外壳就要把状态提到外壳或用 URL 参数，前者让外壳变成业务组件，
  * 后者让一个纯视图切换产生可被收藏的历史记录 —— 都不划算。
  *
- * 2026-11-12：原来的「我的毕设进度」与「学院毕设节点」合并成一块流态旋转时间轴
- * （左半边我的进度、右半边学院节点）。
- *
- * 2026-11-12 追加：「兴趣课题探测」「导师资料问答」两个后续开发入口。
- * 它们只有入口与范围说明，功能没有实现 —— 侧栏用「待开发」标签标出来。
+ * 2026-12 改版：第一项从「毕设时间轴」换成「匹配我的导师」，主链路变成
+ * 兴趣检定 → 方向 → 导师；原来的时间轴整体挪进「生成兴趣属性加点」模块
+ * （该模块本轮只做占位，侧栏用「待开发」标出来）。
  */
 import Link from "next/link";
 
 import { LogoMark } from "@/components/logo";
 
-/** `timeline` = 双轨时间轴；`interest` / `mentor-rag` = 待开发入口；`contact` = 联系导师。 */
-export type StudentView = "timeline" | "interest" | "mentor-rag" | "contact";
+/** `match` = 匹配我的导师主链路；`attributes` = 加点占位（时间轴暂存于此）；`mentor-rag` = 导师资料；`contact` = 联系导师。 */
+export type StudentView = "match" | "attributes" | "mentor-rag" | "contact";
 
 const TABS: readonly { key: StudentView; label: string; soon?: boolean; icon: React.ReactNode }[] = [
   {
-    key: "timeline",
-    label: "毕设时间轴",
+    key: "match",
+    label: "匹配我的导师",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7 3.5v17" />
-        <circle cx="7" cy="7" r="1.4" />
-        <circle cx="7" cy="12" r="1.4" />
-        <circle cx="7" cy="17" r="1.4" />
-        <path d="M11.5 7H19M11.5 12H19M11.5 17H16" />
+        <rect x="3.5" y="3.5" width="17" height="17" />
+        <circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none" />
       </svg>
     ),
   },
   {
-    key: "interest",
-    label: "兴趣课题探测",
+    key: "attributes",
+    label: "生成兴趣属性加点",
     soon: true,
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="8.2" />
-        <path d="M15.2 8.8l-2 4.4-4.4 2 2-4.4z" />
+        <path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z" />
+        <path d="M12 8.6v6.8M8.6 12h6.8" />
       </svg>
     ),
   },
   {
     key: "mentor-rag",
     label: "导师资料问答",
-    soon: true,
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
         <path d="M5 4.5h9M5 8.5h9M5 12.5h4.5" />

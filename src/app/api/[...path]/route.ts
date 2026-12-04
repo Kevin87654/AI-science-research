@@ -13,7 +13,7 @@ import {
 import { jsonError } from "@/server/services/api-response";
 import { handleWorkflowGet, handleWorkflowPost } from "@/server/api/handlers/graduation-workflow";
 import {
-  handleStudentEmailRequest, handleStudentEmailVerify, handleStudentLogout,
+  handleStudentDemoLogin, handleStudentEmailRequest, handleStudentEmailVerify, handleStudentLogout,
 } from "@/server/api/handlers/student-email";
 
 /**
@@ -61,6 +61,8 @@ export async function POST(request: Request, { params }: RouteParams) {
       return handleStudentEmailRequest(request);
     case "auth/email/verify":
       return handleStudentEmailVerify(request);
+    case "auth/demo":
+      return handleStudentDemoLogin(request);
     case "auth/logout":
       return handleStudentLogout(request);
     case "session":

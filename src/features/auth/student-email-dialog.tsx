@@ -83,6 +83,16 @@ export function StudentEmailDialog({ onClose, onSuccess }: {
     input.current?.focus();
   }
 
+  async function enterDemo() {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const result = await postJson<{ signedIn: boolean }>("/api/auth/demo", {});
+    setBusy(false);
+    if (result.ok) onSuccess();
+    else setError(result.message);
+  }
+
   return (
     <div className="modal-backdrop" onMouseDown={(event) => {
       if (!busy && event.target === event.currentTarget) onClose();
@@ -154,6 +164,23 @@ export function StudentEmailDialog({ onClose, onSuccess }: {
             <button className="button-ghost" type="button" disabled={busy} onClick={onClose}>取消</button>
           </div>
         </form>
+
+        {!challenge && (
+          <div className="login-hint">
+            <p className="login-hint-title">演示账号（测试 / 演示快速体验）</p>
+            <p className="login-hint-line">
+              林知遥 · 学号 <code>20220001</code>（免收验证码，直接进入工作台）
+            </p>
+            <button
+              className="button-ghost login-hint-fill"
+              type="button"
+              disabled={busy}
+              onClick={() => void enterDemo()}
+            >
+              {busy ? "正在进入…" : "使用演示账号直接进入"}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

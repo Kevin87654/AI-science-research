@@ -9,7 +9,8 @@ import { createSessionToken, SESSION_TTL_SECONDS } from "@/server/auth/session";
 import { callPostgrestRpc } from "@/server/repositories/postgrest";
 import { jsonError, jsonOk, toErrorResponse } from "@/server/services/api-response";
 import {
-  clearedStudentSessionCookie, revokeStudentSession, studentSessionCookie, studentTokenFromRequest,
+  clearedStudentSessionCookie, DEMO_STUDENT_TOKEN, revokeStudentSession, studentSessionCookie,
+  studentTokenFromRequest,
 } from "@/server/services/student-identity";
 
 function sameOrigin(request: Request): boolean {
@@ -122,6 +123,11 @@ export async function handleStudentEmailVerify(request: Request) {
   } catch (error) {
     return toErrorResponse(error);
   }
+}
+
+export async function handleStudentDemoLogin(request: Request) {
+  if (!sameOrigin(request)) return jsonError("FORBIDDEN", "请求来源无效。");
+  return jsonOk({ signedIn: true }, { "Set-Cookie": studentSessionCookie(DEMO_STUDENT_TOKEN) });
 }
 
 export async function handleStudentLogout(request: Request) {

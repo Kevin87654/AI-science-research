@@ -44,6 +44,7 @@ import { directionByFace } from "./interest-directions";
 
 const ROLL_MS = 2800;
 const ROLL_TURNS = 2;
+const PREVIEW_MS = 260;
 const IDLE_STYLE: CSSProperties = {
   transform: quatToCssMatrix(IDLE_QUATERNION),
   "--face-size": `${FACE_SIZE_PX}px`,
@@ -52,6 +53,8 @@ const IDLE_STYLE: CSSProperties = {
 export interface DiceRollProps {
   /** 已经确定的骰面；`null` = 还没投过。 */
   face: number | null;
+  previewFace: number | null;
+  disabled: boolean;
   rolling: boolean;
   /**
    * 点击骰子时调用。父组件在这里决定这一轮的结果，并把骰面**返回**给骰子：
@@ -62,11 +65,12 @@ export interface DiceRollProps {
   onSettled: () => void;
 }
 
-export function DiceRoll({ face, rolling, onRequestRoll, onSettled }: DiceRollProps) {
+export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, onSettled }: DiceRollProps) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const dieRef = useRef<HTMLSpanElement | null>(null);
   const quatRef = useRef<Quat>(IDLE_QUATERNION);
   const rafRef = useRef<number | null>(null);
+  const previewRef = useRef<number | null>(null);
   const timerRef = useRef<number | null>(null);
   const settledRef = useRef(onSettled);
 
@@ -95,8 +99,37 @@ export function DiceRoll({ face, rolling, onRequestRoll, onSettled }: DiceRollPr
     if (dieRef.current) dieRef.current.style.transform = quatToCssMatrix(quaternion);
   }
 
+  useEffect(() => {
+    if (rolling || face !== null) return;
+
+    const target = previewFace === null
+      ? IDLE_QUATERNION
+      : quatFromMat3(rotationForFace(faceByNumber(previewFace)));
+    if (reduceMotion) {
+      applyQuat(target);
+      return;
+    }
+
+    const start = quatRef.current;
+    const startedAt = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startedAt) / PREVIEW_MS);
+      applyQuat(quatSlerp(start, target, 1 - (1 - progress) ** 3));
+      previewRef.current = progress < 1 ? requestAnimationFrame(tick) : null;
+    };
+    previewRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (previewRef.current !== null) cancelAnimationFrame(previewRef.current);
+      previewRef.current = null;
+    };
+  }, [face, previewFace, reduceMotion, rolling]);
+
   function handleClick() {
-    if (rolling) return;
+    if (disabled || rolling) return;
+    if (previewRef.current !== null) {
+      cancelAnimationFrame(previewRef.current);
+      previewRef.current = null;
+    }
 
     /* 先拿到结果，再启动动画：终点姿态和父组件的状态来自同一个骰面。 */
     const nextFace = onRequestRoll();
@@ -151,22 +184,23 @@ export function DiceRoll({ face, rolling, onRequestRoll, onSettled }: DiceRollPr
     timerRef.current = window.setTimeout(settle, ROLL_MS + 260);
   }
 
-  const state = rolling ? "rolling" : face === null ? "idle" : "landed";
+  const state = rolling ? "rolling" : face !== null ? "landed" : previewFace !== null ? "preview" : "idle";
   const landedName = face === null ? null : directionByFace(face)?.name ?? null;
 
   return (
     <button
       type="button"
+      id="interest-dice-roll"
       className="dice-stage"
       data-state={state}
       onClick={handleClick}
-      aria-disabled={rolling}
+      aria-disabled={rolling || disabled}
       aria-label={
         rolling
           ? "骰子滚动中"
           : landedName
             ? `再投一次 D20 兴趣骰，当前朝上的面是「${landedName}」`
-            : "投掷 D20 兴趣骰，决定毕设方向"
+            : "投掷并揭晓"
       }
     >
       <span className="dice-aura" aria-hidden="true">
@@ -183,7 +217,7 @@ export function DiceRoll({ face, rolling, onRequestRoll, onSettled }: DiceRollPr
                 <span
                   key={item.face}
                   className={
-                    !rolling && face === item.face
+                    !rolling && (face ?? previewFace) === item.face
                       ? `d20-face d20-face-${item.face} is-landed`
                       : `d20-face d20-face-${item.face}`
                   }
@@ -222,7 +256,7 @@ export function DiceRoll({ face, rolling, onRequestRoll, onSettled }: DiceRollPr
           ? "骰子在滚……"
           : landedName
             ? `${landedName} 朝上 · 点击再投`
-            : "点击 D20 · 投掷"}
+            : disabled ? "先分配兴趣点" : "投掷并揭晓"}
       </span>
     </button>
   );

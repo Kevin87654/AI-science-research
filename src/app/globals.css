@@ -2575,12 +2575,61 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .match-topics-foot { margin: 0; padding: 10px 20px; border-top: 1px solid var(--line-soft); font-size: 11.5px; line-height: 1.6; color: var(--faint); }
 
 /* =============================================================
-   生成兴趣属性加点（占位模块）
-   属性面板能看不能加；原来的时间轴收在下方折叠区。
+   兴趣加点、试炼与 D20 预览
    ============================================================= */
-.attr-module { margin-top: 30px; }
-.attr-lead { margin: 0 0 20px; max-width: 880px; font-size: 14.5px; line-height: 1.75; color: var(--muted); }
-.attr-lead strong { color: var(--ink); }
+.interest-layout {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start; gap: 24px; margin-top: 30px;
+}
+.interest-heading {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 4px 12px; margin-bottom: 10px;
+}
+.interest-heading h2, .interest-quest-board h3 { margin: 0; font-size: 17px; }
+.interest-heading p, .interest-feedback {
+  margin: 0; color: var(--muted); font-size: 13px;
+}
+.interest-preview { position: sticky; top: 16px; }
+.interest-preview .dice-stage { min-height: 340px; }
+.interest-preview .d20-viewport { height: 300px; }
+.interest-preview .dice-stage[aria-disabled="true"]:not([data-state="rolling"]) { cursor: default; }
+.interest-preview .interest-actions { margin-top: 12px; }
+.interest-preview .interest-actions svg { width: 16px; height: 16px; flex: none; }
+.interest-setup .attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.interest-setup .attr-card { align-items: start; grid-template-columns: 24px minmax(0, 1fr); gap: 6px 9px; }
+.interest-setup .attr-controls { grid-column: 2; }
+.interest-setup .attr-controls button { width: 36px; height: 36px; }
+.interest-setup .attr-controls button:enabled {
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.interest-setup .attr-controls button:enabled:hover,
+.interest-actions button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
+.interest-quests { margin-top: 22px; }
+.interest-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.interest-actions .button-secondary { display: inline-flex; align-items: center; gap: 5px; }
+.interest-actions button:disabled { opacity: .55; cursor: default; }
+.interest-feedback:not(:empty) { margin-block: 8px; font-weight: 650; color: var(--ink); }
+.interest-quest-board { margin-top: 10px; padding: 14px; border: 1px solid var(--line); background: var(--surface-quiet); }
+.interest-quest-board p { margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
+.interest-quest-slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.interest-quest-slots li { border-bottom: 1px solid var(--line-strong); padding: 4px 8px; font-size: 13px; }
+.interest-readings { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+.interest-readings .button-secondary { display: grid; justify-items: center; gap: 4px; min-width: 44px; padding: 5px; }
+.interest-reading-bar { display: flex; align-items: end; height: 46px; width: 14px; }
+.interest-reading-bar span { width: 100%; background: var(--ink); }
+.interest-quests .section-note, .interest-preview .section-note { margin-top: 10px; }
+
+@media (max-width: 860px) {
+  .interest-layout { grid-template-columns: minmax(0, 1fr); }
+  .interest-preview { position: static; }
+}
+@media (max-width: 520px) {
+  .interest-setup .attr-card { padding-inline: 10px; }
+  .interest-setup .attr-controls button { width: 44px; height: 44px; }
+  .interest-preview .dice-stage { min-height: 300px; }
+  .interest-preview .d20-viewport { height: 265px; }
+}
+
 .attr-grid {
   list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2594,7 +2643,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .attr-icon { width: 26px; height: 26px; color: var(--ink); }
 .attr-card-body { min-width: 0; }
 .attr-card-title { margin: 0; font-size: 16.5px; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 7px; }
-.attr-card-title span { font-family: ui-monospace, Consolas, monospace; font-size: 9px; letter-spacing: 0.18em; color: var(--faint); }
 .attr-card-text { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
 .attr-bar {
   margin-top: 9px; height: 7px; border: 1px solid var(--line);
@@ -2608,38 +2656,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   border: 1px solid var(--line); background: var(--surface-quiet); color: var(--faint);
   font-size: 14px; line-height: 1; cursor: not-allowed;
 }
-.attr-note {
-  margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--line-strong);
-  font-size: 12.5px; line-height: 1.75; color: var(--muted);
-}
-.attr-note code {
-  font-family: ui-monospace, Consolas, monospace; font-size: 11.5px;
-  background: var(--accent-a25); padding: 1px 5px; color: var(--ink);
-}
-.attr-note-placeholder { margin: 8px 0 0; color: var(--faint); }
-
-.attr-directions { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
-.attr-directions-title {
-  margin: 0 0 10px; font-family: ui-monospace, Consolas, monospace; font-size: 10px;
-  letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint);
-}
-.attr-direction-list {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px;
-}
-.attr-direction { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-.attr-direction-icon { flex: none; width: 17px; height: 17px; color: var(--muted); stroke-width: 9; }
-.attr-direction-icon svg { width: 17px; height: 17px; }
-
-.attr-timeline { margin-top: 26px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.6); }
-.attr-timeline > summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 14px 18px; cursor: pointer; font-size: 14px; list-style: none;
-}
-.attr-timeline > summary::-webkit-details-marker { display: none; }
-.attr-timeline[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface-quiet); }
-.attr-timeline-hint { flex: none; font-family: ui-monospace, Consolas, monospace; font-size: 10px; letter-spacing: 0.14em; color: var(--faint); }
-.attr-timeline-body { padding: 0 18px 10px; }
 .timeline-moved .stat-row { margin-top: 18px; }
 
 /* ---- 骰子动画关键帧 ---- */
@@ -2708,8 +2724,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .match-result-body { padding: 18px 18px 20px; }
   .match-teacher { padding: 14px 16px; }
   .match-teacher-head { flex-direction: column; gap: 2px; }
-  .attr-note { padding: 12px; }
-  .attr-direction-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

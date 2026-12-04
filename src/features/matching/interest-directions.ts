@@ -11,9 +11,7 @@
  *
  * ## 骰子结果怎么定
  *
- * 正式形态：先在「生成兴趣属性加点」里加出属性，属性决定 1–20 里的某一面，
- * 骰子只负责把这个已经确定的结果演出来。加点模块还没实现，所以
- * `pickFace()` 在没有 `lockedFace` 时退回随机；接口留好，接入时传 `lockedFace` 即可。
+ * 兴趣属性给出候选方向。学生确认方向后，`pickFace()` 使用锁定的骰面。
  *
  * ## 红线
  *
@@ -226,10 +224,6 @@ export const MATCH_DIRECTIONS: readonly MatchDirection[] = [
 /** 骰面数量：界面与文案都从这里取。 */
 export const DICE_FACES = MATCH_DIRECTIONS.length;
 
-/** 结果页的「为什么是这个方向」。 */
-export const ATTRIBUTE_HINT_PLACEHOLDER =
-  "属性加点模块还没上线：这一轮由骰子随机决定。接入后，同样的骰面会由你的属性值决定，不再随机。";
-
 export function directionByFace(face: number): MatchDirection | null {
   return MATCH_DIRECTIONS.find((direction) => direction.face === face) ?? null;
 }
@@ -244,8 +238,7 @@ export interface FacePickOptions {
 /**
  * 决定这一轮落在哪一面。
  *
- * 优先级：锁定的骰面 → 随机。随机只是「加点模块还没实现」时的临时占位；
- * 接入后由加点结果直接给出 `lockedFace`，这里不再走随机分支。
+ * 有效的锁定骰面优先。没有锁面时可以用于随机探索。
  */
 export function pickFace({ lockedFace, random = Math.random }: FacePickOptions = {}): number {
   if (lockedFace !== null && lockedFace !== undefined && lockedFace >= 1 && lockedFace <= DICE_FACES) {

@@ -8,18 +8,14 @@
  * 放进外壳就要把状态提到外壳或用 URL 参数，前者让外壳变成业务组件，
  * 后者让一个纯视图切换产生可被收藏的历史记录 —— 都不划算。
  *
- * 2026-12 改版：第一项从「毕设时间轴」换成「匹配我的导师」，主链路变成
- * 兴趣检定 → 方向 → 导师；原来的时间轴整体挪进「生成兴趣属性加点」模块
- * （该模块本轮只做占位，侧栏用「待开发」标出来）。
  */
 import Link from "next/link";
 
 import { LogoMark } from "@/components/logo";
 
-/** `match` = 匹配我的导师主链路；`attributes` = 加点占位（时间轴暂存于此）；`mentor-rag` = 导师资料；`contact` = 联系导师。 */
-export type StudentView = "match" | "attributes" | "mentor-rag" | "contact";
+export type StudentView = "match" | "timeline" | "mentor-rag" | "contact";
 
-const TABS: readonly { key: StudentView; label: string; soon?: boolean; icon: React.ReactNode }[] = [
+const TABS: readonly { key: StudentView; label: string; icon: React.ReactNode }[] = [
   {
     key: "match",
     label: "匹配我的导师",
@@ -35,13 +31,12 @@ const TABS: readonly { key: StudentView; label: string; soon?: boolean; icon: Re
     ),
   },
   {
-    key: "attributes",
-    label: "生成兴趣属性加点",
-    soon: true,
+    key: "timeline",
+    label: "毕设时间轴",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 3.2l7.6 4.4v8.8L12 20.8l-7.6-4.4V7.6z" />
-        <path d="M12 8.6v6.8M8.6 12h6.8" />
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5v5l3.5 2" />
       </svg>
     ),
   },
@@ -95,7 +90,6 @@ export function StudentDock({
               "dock-item",
               "dock-item-button",
               active ? "dock-item-active" : "",
-              tab.soon ? "dock-item-soon-entry" : "",
             ]
               .filter(Boolean)
               .join(" ");
@@ -107,13 +101,12 @@ export function StudentDock({
                 onClick={() => onChange(tab.key)}
                 aria-current={active ? "true" : undefined}
                 /* 收起时文字被裁掉，靠原生 tooltip 补一下可发现性 */
-                title={tab.soon ? `${tab.label}（待开发）` : tab.label}
+                title={tab.label}
               >
                 <span className="dock-item-icon" aria-hidden="true">
                   {tab.icon}
                 </span>
                 <span className="dock-item-label">{tab.label}</span>
-                {tab.soon ? <span className="dock-item-soon">待开发</span> : null}
               </button>
             );
           })}

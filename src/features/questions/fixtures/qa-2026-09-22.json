@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "checkedAt": "2026-09-19",
+  "scope": "深圳大学计算机与软件学院智能服务计算研究中心教师公开资料样本；非全校目录。",
+  "notice": "核验日期指本次阅读官方页面的日期，不是学校更新日期；当前名额一律待确认。",
+  "teachers": [
+    {
+      "id": "szu-cs-zhang-haodi",
+      "type": "mentor",
+      "name": "张昊迪",
+      "school": "深圳大学",
+      "college": "计算机与软件学院",
+      "researchUnit": "智能服务计算研究中心",
+      "title": "副教授",
+      "directions": [
+        "人工智能",
+        "知识表示与推理",
+        "深度学习",
+        "自然语言处理",
+        "知识图谱",
+        "问答系统"
+      ],
+      "summary": "研究涉及知识与推理、深度学习，以及对话和问答等应用。",
+      "publicEmail": "hdzhang@szu.edu.cn",
+      "source": {
+        "id": "src-zhang-haodi",
+        "title": "张昊迪｜深圳大学智能服务计算研究中心",
+        "url": "https://aisc.szu.edu.cn/info/1049/1247.htm",
+        "publisher": "深圳大学智能服务计算研究中心",
+        "checkedAt": "2026-09-19",
+        "pageUpdatedAt": null,
+        "verification": "official-page-read",
+        "evidenceSummary": "页面列出人工智能方向，正文包含知识图谱与问答系统等课题。",
+        "supportedFields": [
+          "name",
+          "college",
+          "title",
+          "directions",
+          "summary",
+          "publicEmail",
+          "recruitment"
+        ]
+      },
+      "recruitment": {
+        "status": "一般加入说明",
+        "note": "页面欢迎了解课题组；未据此确认大一招募名额。",
+        "currentAvailability": "unknown"
+      },
+      "representativeWorks": [],
+      "editorial": {
+        "suggestedMajors": [
+          "计算机科学与技术",
+          "软件工程",
+          "人工智能"
+        ],
+        "note": "专业标签与入门建议是产品编辑建议，不是老师的招生条件。",
+        "nextSteps": [
+          "打开官方介绍，写下两个想了解的研究关键词。",
+          "选择一篇主页列示成果，先阅读摘要并记录一个问题。",
+          "联系前核实本科生参与机会、先修基础、每周投入与指导方式。"
+        ]
+      },
+      "pendingConfirmation": [
+        "是否接受大一学生参与",
+        "目前是否有名额",
+        "先修能力与时间要求",
+        "当前职称及研究方向是否有更新"
+      ],
+      "isDemo": false
+    }
+  ]
+}

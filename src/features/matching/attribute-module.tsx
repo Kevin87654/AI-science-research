@@ -1,36 +1,20 @@
 "use client";
 
-/**
- * 「生成兴趣属性加点」模块 —— 本轮只做占位，但接口已经按最终形态留好。
- *
- * 最终形态：一次轻量的加点/小游戏，产出 6 维属性；属性决定 D20 的 1–20 里的某一面，
- * 掷骰只是把这个结果演出来（`MentorMatch` 的 `lockedFace`）。
- *
- * 现在：
- *  - 属性面板**能看不能加点**（加减按钮禁用），分数恒为 0；
- *  - 页面明确写「待开发」，不做假交互；
- *  - 原来的「毕设时间轴」整体收在这个模块里（折叠区），没有丢。
- *
- * 为什么把时间轴放这儿：侧栏第一项已经让位给「匹配我的导师」，时间轴按产品调整
- * 降级，暂存到新模块下；等内容重做完再决定去留。
- */
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ATTRIBUTES,
+  FREE_POINT_LIMIT,
+  INTEREST_QUESTS,
+  QUEST_LIMIT,
+  adjustInterestPoint,
+  canEnterQuest,
+  playQuestMove,
+  questRewardPoints,
+  remainingInterestPoints,
+  type InterestBuild,
+} from "./interest-build";
 
-import { DICE_FACES, MATCH_DIRECTIONS, ATTRIBUTE_HINT_PLACEHOLDER } from "./interest-directions";
-import { DirectionIcon } from "./direction-icons";
-
-type AttributeKey = "logic" | "insight" | "imagine" | "language" | "build" | "guard";
-
-const ATTRIBUTES: readonly { key: AttributeKey; name: string; en: string; description: string }[] = [
-  { key: "logic", name: "逻辑", en: "LOGIC", description: "喜欢拆问题、比较方案，把结果算清楚。" },
-  { key: "insight", name: "洞察", en: "INSIGHT", description: "喜欢从数据里找规律，也愿意把结论讲明白。" },
-  { key: "imagine", name: "想象", en: "IMAGINE", description: "喜欢图像、空间，和「让它动起来」的东西。" },
-  { key: "language", name: "语言", en: "LANGUAGE", description: "喜欢读文献、写东西，和模型对话。" },
-  { key: "build", name: "构建", en: "BUILD", description: "喜欢把系统、网络和设备真正搭起来。" },
-  { key: "guard", name: "守护", en: "GUARD", description: "在意隐私、安全与内容边界。" },
-];
-
-function AttributeIcon({ name }: { name: AttributeKey }) {
+function AttributeIcon({ name }: { name: (typeof ATTRIBUTES)[number]["key"] }) {
   const common = {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -91,93 +75,151 @@ function AttributeIcon({ name }: { name: AttributeKey }) {
   }
 }
 
-export interface AttributeModuleProps {
-  /** 原来的毕设时间轴（统计条 + 流态旋转），整体塞进折叠区。 */
-  timeline: ReactNode;
-  onOpenMatch: () => void;
+interface AttributeModuleProps {
+  build: InterestBuild;
+  onChange: (build: InterestBuild) => void;
+  disabled: boolean;
 }
 
-export function AttributeModule({ timeline, onOpenMatch }: AttributeModuleProps) {
+export function AttributeModule({ build, onChange, disabled }: AttributeModuleProps) {
+  const [activeQuest, setActiveQuest] = useState<(typeof INTEREST_QUESTS)[number]["id"] | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const board = useRef<HTMLElement>(null);
+  const moveFocus = useRef(false);
+  const rewards = questRewardPoints(build);
+  const remaining = remainingInterestPoints(build);
+  const rewardTotal = Object.values(rewards).reduce((sum, value) => sum + value, 0);
+  const quest = INTEREST_QUESTS.find((item) => item.id === activeQuest);
+  const run = quest ? build.runs[quest.id] : null;
+  const step = quest && run ? quest.steps[run.completed] : undefined;
+
+  useEffect(() => {
+    if (!moveFocus.current || !board.current) return;
+    moveFocus.current = false;
+    (board.current.querySelector<HTMLButtonElement>("button:not(:disabled)") ?? board.current).focus();
+  }, [quest, run]);
+
+  function selectOption(option: string) {
+    if (disabled || !quest || !run || !step) return;
+    const move = playQuestMove(build, quest, option);
+    if (move.outcome === "ignored") return;
+    onChange(move.build);
+    if (move.outcome === "retry") {
+      setFeedback("这一步还没接上，换一张试试。");
+    } else if (move.outcome === "cleared") {
+      moveFocus.current = true;
+      const rewardName = ATTRIBUTES.find((attribute) => attribute.key === step.reward)?.name;
+      setFeedback(`${run.completed === 0 ? "主线通关" : "支线完成"} · ${rewardName} +1`);
+    } else {
+      moveFocus.current = true;
+      setFeedback("");
+    }
+  }
+
   return (
-    <div className="attr-module">
-      <section className="soon" aria-labelledby="attr-heading">
-        <header className="soon-head">
-          <span className="soon-stamp">待实现 · PLACEHOLDER</span>
-          <span className="soon-code">MODULE 01 · ATTRIBUTES</span>
+    <div className="interest-setup">
+      <section aria-labelledby="interest-points-heading">
+        <header className="interest-heading">
+          <h2 id="interest-points-heading">分配兴趣点</h2>
+          <p role="status">剩余 {remaining} / {FREE_POINT_LIMIT} 点 · 试炼 +{rewardTotal}</p>
         </header>
-
-        <div className="soon-body">
-          <h2 className="soon-heading" id="attr-heading">
-            六维兴趣属性，决定 D20 停在哪一面
-          </h2>
-          <p className="attr-lead">
-            下一版会在这里用一次轻量的加点（或小游戏）问你几个问题，把下面六维属性加出来；
-            属性的组合决定 {DICE_FACES} 个毕设方向里的哪一个，兴趣检定只负责把这个结果演出来。
-            <strong>这一轮只留界面与接口，按钮不可用。</strong>
-          </p>
-
-          <ul className="attr-grid">
-            {ATTRIBUTES.map((attribute) => (
-              <li className="attr-card" key={attribute.key}>
-                <AttributeIcon name={attribute.key} />
-                <div className="attr-card-body">
-                  <h3 className="attr-card-title">
-                    {attribute.name}
-                    <span>{attribute.en}</span>
-                  </h3>
-                  <p className="attr-card-text">{attribute.description}</p>
-                  <div className="attr-bar" aria-hidden="true">
-                    <span style={{ width: "0%" }} />
-                  </div>
-                  <p className="attr-card-meta">0 / 20</p>
+        <ul className="attr-grid">
+          {ATTRIBUTES.map(({ key, name, description }) => (
+            <li className="attr-card" key={key}>
+              <AttributeIcon name={key} />
+              <div className="attr-card-body">
+                <h3 className="attr-card-title">{name}</h3>
+                <p className="attr-card-text">{description}</p>
+                <div className="attr-bar" aria-hidden="true">
+                  <span style={{ width: `${((build.free[key] + rewards[key]) / (FREE_POINT_LIMIT + 1)) * 100}%` }} />
                 </div>
-                <div className="attr-controls" aria-hidden="true">
-                  <button type="button" disabled>
-                    −
-                  </button>
-                  <button type="button" disabled>
-                    +
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <div className="attr-directions">
-            <p className="attr-directions-title">可选方向 · {DICE_FACES} 个（对应 D20 的 20 个面）</p>
-            <ul className="attr-direction-list">
-              {MATCH_DIRECTIONS.map((direction) => (
-                <li key={direction.id} className="attr-direction">
-                  <DirectionIcon id={direction.id} className="attr-direction-icon" />
-                  {direction.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="attr-note">
-            <strong>接口已留好：</strong>
-            <code>6 维属性</code> → 1–20 的骰面 → <code>MentorMatch</code> 的 <code>lockedFace</code>。
-            接上之后掷骰流程不用改，只是结果从随机变成受控。
-            <p className="attr-note-placeholder">{ATTRIBUTE_HINT_PLACEHOLDER}</p>
-          </div>
-
-          <div className="soon-foot">
-            <p className="soon-note">本轮没有假装能加点：加减按钮是禁用的，分数恒为 0。</p>
-            <button type="button" className="button" onClick={onOpenMatch}>
-              跳过加点，去兴趣检定 →
-            </button>
-          </div>
-        </div>
+                <p className="attr-card-meta">自由 {build.free[key]} · 试炼 +{rewards[key]}</p>
+              </div>
+              <div className="attr-controls">
+                <button
+                  type="button"
+                  aria-label={`${name}减一点`}
+                  disabled={disabled || build.free[key] === 0}
+                  onClick={() => onChange(adjustInterestPoint(build, key, -1))}
+                >−</button>
+                <button
+                  type="button"
+                  aria-label={`${name}加一点`}
+                  disabled={disabled || remaining === 0}
+                  onClick={() => onChange(adjustInterestPoint(build, key, 1))}
+                >+</button>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <details className="attr-timeline">
-        <summary>
-          <span>毕设时间轴（原「毕设时间轴」模块，暂时收在这里）</span>
-          <span className="attr-timeline-hint">展开 / 收起</span>
-        </summary>
-        <div className="attr-timeline-body">{timeline}</div>
-      </details>
+      <section className="interest-quests" aria-labelledby="interest-quests-heading">
+        <header className="interest-heading">
+          <h2 id="interest-quests-heading">兴趣试炼</h2>
+          <p>可选 · 最多完成 {QUEST_LIMIT} 关</p>
+        </header>
+        <div className="interest-actions" aria-label="试炼列表">
+          {INTEREST_QUESTS.map((item) => {
+            const completed = build.runs[item.id].completed;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="button-secondary"
+                aria-pressed={item.id === activeQuest}
+                disabled={disabled || !canEnterQuest(build, item.id)}
+                onClick={() => {
+                  moveFocus.current = item.id !== activeQuest;
+                  setActiveQuest(item.id === activeQuest ? null : item.id);
+                  setFeedback("");
+                }}
+              >{item.name}{completed > 0 ? ` · +${completed}` : ""}</button>
+            );
+          })}
+        </div>
+        <p className="interest-feedback" role="status">{feedback}</p>
+        {quest && run ? (
+          <section className="interest-quest-board" aria-label={quest.name} tabIndex={-1} ref={board}>
+            <h3>{step ? (run.completed === 0 ? "主线" : "可选支线") : "试炼完成"}</h3>
+            {step ? (
+              <>
+                <p>{step.instruction}</p>
+                <div className={quest.id === "data" && run.completed === 0 ? "interest-readings" : "interest-actions"}>
+                  {step.options.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      className="button-secondary"
+                      disabled={disabled || run.placed.includes(item)}
+                      onClick={() => selectOption(item)}
+                    >
+                      {quest.id === "data" && run.completed === 0 ? (
+                        <span className="interest-reading-bar" aria-hidden="true">
+                          <span style={{ height: `${Number(item)}%` }} />
+                        </span>
+                      ) : null}
+                      {item}
+                    </button>
+                  ))}
+                </div>
+                {step.solution.length > 1 ? (
+                  <ol className="interest-quest-slots" aria-label={step.unordered ? "已移除字段" : "操作顺序"}>
+                    {step.solution.map((slot, index) => (
+                      <li key={slot}>{run.placed[index] ?? "待操作"}</li>
+                    ))}
+                  </ol>
+                ) : null}
+              </>
+            ) : null}
+          </section>
+        ) : null}
+        <p className="section-note">
+          {remaining === FREE_POINT_LIMIT && rewardTotal === 0
+            ? "先分配至少 1 点，即可开启试炼或直接投掷。"
+            : <a href="#interest-dice-roll">{rewardTotal === 0 ? "跳过试炼，去投掷" : "带着当前点数去投掷"}</a>}
+        </p>
+      </section>
     </div>
   );
 }

@@ -3,9 +3,7 @@
 /**
  * 大四学生工作台：选导师主链路 + 进度模块。
  *
- * 2026-12 起侧栏第一项是「匹配我的导师」：兴趣检定（掷骰）→ 方向 → 导师与课题。
- * 原来的「毕设时间轴」整体挪进「生成兴趣属性加点」模块（该模块本轮只做占位），
- * 时间轴本体没有删，收在那个模块的折叠区里。
+ * 「匹配我的导师」包括兴趣加点、试炼、投掷和推荐。毕设时间轴有独立的侧栏入口。
  *
  * 时间轴本身仍是一块舞台：
  *   · 左半边 = **学生自己记的**进度（可增删，落在本机）；
@@ -33,7 +31,7 @@ import { mentorIdForStudent } from "./contact";
 import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
-import { AttributeModule } from "@/features/matching/attribute-module";
+import { INITIAL_INTEREST_BUILD, type InterestBuild } from "@/features/matching/interest-build";
 import { MentorMatch } from "@/features/matching/mentor-match";
 import type { MentorProfile } from "@/features/matching/mentor-types";
 
@@ -49,17 +47,16 @@ type FormMessage = { kind: "error" | "ok"; text: string } | null;
 const CONTACT_LEAD =
   "进度汇报、卡住的问题都可以直接发给导师。消息每 2 秒同步一次；演示版暂存在服务端内存，重启后会清空，接数据库后改为持久保存。";
 
-/** 每个视图的页头文案。原来的 `UPCOMING_FEATURES` 只剩占位页需要，已随模块一起换掉。 */
 const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }> = {
   match: {
     eyebrow: "毕业设计 · 选导师",
     title: "匹配我的导师",
-    lead: "先投一次兴趣检定：骰子停下时朝上的那一面，就是一个具体的毕设方向。顺着方向再去看导师、看课题。",
+    lead: "按兴趣加点，也可以闯关获取奖励。选择一个候选方向，投掷后查看匹配导师和课题灵感。",
   },
-  attributes: {
-    eyebrow: "后续模块 · 待实现",
-    title: "生成兴趣属性加点",
-    lead: "六维兴趣属性决定 D20 停在哪一面。这一版只留占位与接口；原来的毕设时间轴暂时收在这个模块里。",
+  timeline: {
+    eyebrow: "毕业设计 · 进度",
+    title: "毕设时间轴",
+    lead: "查看学院节点、个人记录和已确认的会面。",
   },
   "mentor-rag": {
     eyebrow: "导师资料",
@@ -194,8 +191,8 @@ export function StudentWorkspace({
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
   const [message, setMessage] = useState<FormMessage>(null);
-  /** 默认进「匹配我的导师」；时间轴收在 `attributes` 模块的折叠区里。 */
   const [view, setView] = useState<StudentView>("match");
+  const [interest, setInterest] = useState<{ accountId: string; build: InterestBuild } | null>(null);
 
   // 切换侧栏视图后回到顶部：否则从很长的时间轴切到「联系导师」，
   // 会直接落在会话中间，连标题都看不到。
@@ -308,11 +305,6 @@ export function StudentWorkspace({
     </>
   );
 
-  /**
-   * 原来的时间轴整体打包（统计条 + 流态旋转 + 记录表单）。
-   * 侧栏第一项让位给「匹配我的导师」后，它被收进 `AttributeModule` 里，
-   * 不再单独占一个侧栏入口。
-   */
   const timelineBundle = (
     <div className="timeline-moved">
       <dl className="stat-row">
@@ -373,13 +365,14 @@ export function StudentWorkspace({
 
         {view === "match" ? (
           <MentorMatch
+            key={accountId}
             mentors={mentors}
-            studentName={session.name}
-            onOpenAttributes={() => setView("attributes")}
+            build={interest?.accountId === accountId ? interest.build : INITIAL_INTEREST_BUILD}
+            onBuildChange={(build) => setInterest({ accountId, build })}
             onOpenDirectory={() => setView("mentor-rag")}
           />
-        ) : view === "attributes" ? (
-          <AttributeModule timeline={timelineBundle} onOpenMatch={() => setView("match")} />
+        ) : view === "timeline" ? (
+          timelineBundle
         ) : view === "mentor-rag" ? (
           <TeacherDirectory catalog={catalog} />
         ) : (

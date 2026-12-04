@@ -36,7 +36,7 @@ test("所有FAQ快捷问题均能返回对应答案及有效来源", () => {
 test("官方研究方向检索可由自由问题调用", () => {
   const result = answer("深大有哪些研究知识图谱的老师？");
   assert.equal(result.mode, "directory");
-  assert.match(result.answer, /张昊迪/);
+  assert.match(result.answer, /陈伟健/);
   assert.ok(result.citations.length > 0);
 });
 
@@ -47,8 +47,10 @@ test("教师邮箱问答仅返回已收录邮箱", () => {
 });
 
 test("本科生问答不会泛化为所有教师都接收", () => {
-  assert.match(answer("陈俊扬招收本科生吗").answer, /未确认/);
-  assert.match(answer("姚俊梅招收本科生吗").answer, /须本人确认/);
+  assert.match(answer("梁中明招收本科生吗").answer, /未明确/);
+  const confirmed = answer("姚俊梅招收本科生吗");
+  assert.match(confirmed.answer, /招收.*本科生/);
+  assert.match(confirmed.answer, /须本人确认/);
 });
 
 test("实时名额与截止时间优先降级，保留相应官网入口", () => {
@@ -93,18 +95,18 @@ test("缺失来源不能伪装为有依据回答", () => {
 test("否定意图不再返回正向匹配结果（本轮修复 #1）", () => {
   const negative = answer("我不想研究知识图谱，有哪些老师？");
 
-  // 关键：不能再落到"知识图谱 → 张昊迪"这条正向路径上。
+  // 排除意图不应触发知识图谱方向的正向匹配。
   assert.equal(negative.mode, "fallback");
   assert.equal(negative.status, "limited");
   assert.equal(negative.teacherIds.length, 0);
   assert.equal(negative.citations.length, 0);
-  assert.doesNotMatch(negative.answer, /张昊迪/);
+  assert.doesNotMatch(negative.answer, /陈伟健/);
   assert.match(negative.heading, /排除/);
 
   // 对照组：同一句话换成正向说法，必须照旧能检索到 —— 修复不能把功能一起关掉。
   const positive = answer("深大有哪些研究知识图谱的老师？");
   assert.equal(positive.mode, "directory");
-  assert.match(positive.answer, /张昊迪/);
+  assert.match(positive.answer, /陈伟健/);
 });
 
 test("范围之外的说法不被误判成排除检索", () => {

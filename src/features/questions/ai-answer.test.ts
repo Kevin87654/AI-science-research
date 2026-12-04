@@ -34,13 +34,13 @@ const knowledge = JSON.parse(
 
 const baselineOf = (question: string) => answerQuestion(question, catalog, knowledge);
 
-/** 一条证据充分的基线：问的是某个方向有哪些老师，规则会给出教师目录。 */
-const richBaseline = baselineOf("深大有哪些研究知识图谱的老师？");
+const directionQuestion = "深大有哪些研究知识图谱的老师？";
+const richBaseline = baselineOf(directionQuestion);
 
 function draftJson(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
     status: "limited",
-    answer: "张昊迪的研究方向包含知识图谱。",
+    answer: richBaseline.answer,
     actions: ["打开官网介绍核对当前信息。"],
     sourceIds: [richBaseline.citations[0].id],
     missingInformation: [],
@@ -60,9 +60,13 @@ function draftJson(overrides: Record<string, unknown> = {}): string {
  */
 const REAL_MODEL_OUTPUT = `{"status":"limited","answer":"根据现有公开资料，能确认的是深圳大学计算机与软件学院的张昊迪老师（副教授）从事知识图谱相关研究，他的研究方向包括人工智能、知识表示与推理、深度学习、自然语言处理、知识图谱和问答系统。但目前证据里只有这一位老师，不能说这就是深大做知识图谱的全部老师——其他学院或其他老师是否也做知识图谱，现有资料查不到。另外要提醒：资料里只写了老师官网有面向学生的招募说明（一般性加入说明），这和他现在是否还有名额、是否接受大一新生完全是两回事，需要你自己去确认。","actions":["先从张昊迪老师的官网页面完整读一遍研究方向和加入要求，用你自己的话写出一句“我想跟他学什么、为什么”，这比泛泛发邮件有用得多。如果官网英文页面和系统里的中文信息不一致，以官网页面为准。"],"sourceIds":["src-zhang-haodi"],"missingInformation":["是否有名额（现有资料未说明当前是否招收学生）","是否接受大一新生（现有资料未说明年级要求）","加入的具体流程和要求（现有资料只写了“一般加入说明”，没有细则）","除张昊迪老师外深大还有哪些老师研究知识图谱（现有证据未覆盖）","是否有其他院系老师从事该方向"],"limitation":"本回答只依据 2026-09-19 核对过的这一条公开资料，仅覆盖计算机与软件学院张昊迪老师一位；这是资料核对日期，不是官网页面的发布或更新日期（页面本身未标明更新时间），信息可能已变化。这里不做任何老师的能力或人品排名。要获得完整名单，请通过深圳大学各学院官网的“师资队伍/研究生导师”页面按研究方向逐个查看；名额、年级要求、加入流程这类变动性问题，必须直接向老师本人确认。"}`;
 
-test("真实模型输出必须能通过校验（回归：行动上限曾经太紧）", () => {
-  const evidence = collectEvidence(richBaseline, catalog);
-  const draft = validateAiDraft(REAL_MODEL_OUTPUT, evidence, catalog);
+test("真实模型输出必须能通过校验（回归：行动上限曾经太紧）", async () => {
+  const historicalCatalog = JSON.parse(
+    await readFile(new URL("./fixtures/qa-2026-09-22.json", import.meta.url), "utf8"),
+  ) as Catalog;
+  const baseline = answerQuestion(directionQuestion, historicalCatalog, knowledge);
+  const evidence = collectEvidence(baseline, historicalCatalog);
+  const draft = validateAiDraft(REAL_MODEL_OUTPUT, evidence, historicalCatalog);
 
   assert.ok(draft, "真实模型输出过不了校验 = 线上会静默降级，要修上限而不是让模型改行为");
   assert.equal(draft.status, "limited");

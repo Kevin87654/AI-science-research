@@ -238,8 +238,13 @@ export function answerQuestion(question: unknown, catalog: Catalog, knowledge: K
 
     const text = named
       .map((teacher) => {
-        if (contact) return `${teacher.name}（${teacher.college}）：官网列示工作邮箱为 ${teacher.publicEmail}。`;
-        if (recruitment) return `${teacher.name}（${teacher.college}）：${teacher.recruitment.note}`;
+        const label = `${teacher.name}（${teacher.college}）`;
+        if (contact) {
+          return teacher.publicEmail
+            ? `${label}：公开工作邮箱为 ${teacher.publicEmail}。`
+            : `${label}：目录未收录公开工作邮箱，请查看资料来源。`;
+        }
+        if (recruitment) return `${label}：${teacher.recruitment.note} 当前名额和参与条件仍须本人确认。`;
         return `${teacher.name}（${teacher.college}）：公开方向包括${teacher.directions.join("、")}。`;
       })
       .join("\n");
@@ -253,7 +258,7 @@ export function answerQuestion(question: unknown, catalog: Catalog, knowledge: K
       citations: named.map((teacher) => teacher.source),
       teacherIds: named.map((teacher) => teacher.id),
       limitation:
-        "同名教师需结合学院区分；这里只查询首批计算机学院样本，职称和邮箱可能更新。",
+        "同名教师需结合学院区分。结果仅覆盖目录已收录的资料，职称和邮箱可能更新。",
       provenance: "依据已核验教师资料直接整理，非实时 AI 生成。",
     };
   }

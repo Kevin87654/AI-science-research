@@ -2,8 +2,7 @@
  * 兴趣检定的纯函数测试。
  *
  * 盯三件事：
- * 1. 骰面数 = 方向数 = 20，且方向里的原始词确实覆盖仓库里 10 人公开样本的全部方向
- *    —— 以后补数据时，漏归类的词会在这里被指出来；
+ * 1. 骰面数 = 方向数 = 20，且覆盖公开目录里的研究方向词；
  * 2. 锁定的骰面优先，没有锁定时随机落在 1–20（不会越界）；
  * 3. 方向 → 导师：按原始方向词匹配，命中越多排越前，理由可解释。
  */
@@ -51,22 +50,13 @@ test("骰面 = 方向 = 20，序号不重复", () => {
   }
 });
 
-test("10 人公开样本里的每个方向词都被归进至少一个骰面", () => {
+test("公开目录的研究方向都有对应骰面，助理岗位名称不会产生推荐", () => {
   const known = new Set(MATCH_DIRECTIONS.flatMap((direction) => direction.tags));
-  const missing = new Set<string>();
-  for (const teacher of catalog.teachers) {
-    for (const tag of teacher.directions) {
-      if (!known.has(tag)) missing.add(tag);
-    }
-  }
+  const jobTitles = new Set(["科研助理", "行政助理", "财务助理", "研究助理"]);
+  const allTags = new Set(mentors.flatMap((mentor) => mentor.directions));
+  const missing = [...allTags].filter((tag) => !known.has(tag) && !jobTitles.has(tag));
   assert.deepEqual([...missing], [], "这些方向词还没归到任何方向，骰面会漏掉对应的导师");
-
-  for (const teacher of catalog.teachers) {
-    const hit = MATCH_DIRECTIONS.some((direction) =>
-      teacher.directions.some((tag) => direction.tags.includes(tag)),
-    );
-    assert.ok(hit, `${teacher.name} 不属于任何骰面`);
-  }
+  for (const title of jobTitles) assert.ok(!known.has(title), title);
 });
 
 test("pickFace 的优先级：锁定 > 随机，锁定值越界时退回随机", () => {
@@ -84,16 +74,14 @@ test("随机结果在 1–20 之间，边界值也安全", () => {
 test("方向 → 导师：按方向词匹配，命中越多排越前", () => {
   const direction = directionByFace(5); // 机器学习与数据挖掘
   assert.ok(direction);
-  const rows = mentorsForDirection(mentors, direction);
-  assert.ok(rows.length >= 3);
-  for (const row of rows) {
-    assert.ok(row.matchedTags.length > 0);
-    assert.ok(row.matchedTags.length <= rows[0].matchedTags.length, "命中多的应排前面");
-    for (const tag of row.matchedTags) assert.ok(direction.tags.includes(tag));
-  }
-  assert.equal(rows[0].matchedTags.length, 2, "机器学习 + 另一个方向词的导师应排最前");
-  assert.deepEqual(
-    rows.filter((row) => row.matchedTags.length === 2).map((row) => row.mentor.name).sort(),
-    ["张毅", "柴合言"].sort(),
-  );
+  const [first, second] = direction.tags;
+  const rows = mentorsForDirection([
+    { ...mentors[0], directions: [first] },
+    { ...mentors[1], directions: [first, second, "无关方向"] },
+    { ...mentors[2], directions: ["无关方向"] },
+  ], direction);
+  assert.deepEqual(rows.map(({ mentor, matchedTags }) => [mentor.id, matchedTags]), [
+    [mentors[1].id, [first, second]],
+    [mentors[0].id, [first]],
+  ]);
 });

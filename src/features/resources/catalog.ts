@@ -62,7 +62,8 @@ export function allDirections(teachers: readonly Teacher[]): string[] {
  */
 export function matchInterests(teacher: Teacher, interests: readonly string[] = []): Omit<Match, "teacher"> {
   const requested = unique(interests.map((tag) => canonicalTag(tag)).filter(Boolean));
-  const matchedTags = requested.filter((tag) => teacher.directions.includes(tag));
+  const teacherTags = new Set(teacher.directions.map(canonicalTag));
+  const matchedTags = requested.filter((tag) => teacherTags.has(tag));
 
   return {
     matchedTags,
@@ -80,6 +81,7 @@ export function matchInterests(teacher: Teacher, interests: readonly string[] = 
  */
 export function searchTeachers(teachers: readonly Teacher[], options: SearchOptions = {}): Match[] {
   const { query = "", direction = "", college = "", undergraduateOnly = false, interests = [] } = options;
+  const selectedDirection = canonicalTag(direction);
 
   const terms = normalizeKeyword(query)
     .split(/\s+/u)
@@ -98,12 +100,13 @@ export function searchTeachers(teachers: readonly Teacher[], options: SearchOpti
           teacher.title ?? "",
           teacher.summary,
           ...teacher.directions,
+          ...teacher.directions.map(canonicalTag),
         ].join(" "),
       );
 
       return (
         terms.every((term) => haystack.includes(term)) &&
-        (!direction || teacher.directions.includes(canonicalTag(direction))) &&
+        (!selectedDirection || teacher.directions.some((tag) => canonicalTag(tag) === selectedDirection)) &&
         (!college || teacher.college === college) &&
         (!undergraduateOnly || teacher.recruitment.status === "页面欢迎本科生")
       );

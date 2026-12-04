@@ -12,6 +12,9 @@ import {
 } from "@/server/api/handlers/graduation-messages";
 import { jsonError } from "@/server/services/api-response";
 import { handleWorkflowGet, handleWorkflowPost } from "@/server/api/handlers/graduation-workflow";
+import {
+  handleStudentEmailRequest, handleStudentEmailVerify, handleStudentLogout,
+} from "@/server/api/handlers/student-email";
 
 /**
  * 统一 API 入口（catch-all）。
@@ -40,8 +43,10 @@ export async function GET(request: Request, { params }: RouteParams) {
     case "progress":
       return handleProgressGet(request);
     case "graduation/messages":
+      if (process.env.NODE_ENV === "production") return jsonError("NOT_FOUND", "接口不存在。");
       return handleGraduationMessagesGet(request);
     case "graduation/workflow":
+      if (process.env.NODE_ENV === "production") return jsonError("NOT_FOUND", "接口不存在。");
       return handleWorkflowGet(request);
     default:
       return jsonError("NOT_FOUND", "接口不存在。");
@@ -52,6 +57,12 @@ export async function POST(request: Request, { params }: RouteParams) {
   const { path } = await params;
 
   switch (path.join("/")) {
+    case "auth/email/request":
+      return handleStudentEmailRequest(request);
+    case "auth/email/verify":
+      return handleStudentEmailVerify(request);
+    case "auth/logout":
+      return handleStudentLogout(request);
     case "session":
       return handleSessionPost(request);
     case "assessment/next":
@@ -69,8 +80,10 @@ export async function POST(request: Request, { params }: RouteParams) {
     case "graduation/summary":
       return handleGraduationSummary(request);
     case "graduation/messages":
+      if (process.env.NODE_ENV === "production") return jsonError("NOT_FOUND", "接口不存在。");
       return handleGraduationMessagesPost(request);
     case "graduation/workflow":
+      if (process.env.NODE_ENV === "production") return jsonError("NOT_FOUND", "接口不存在。");
       return handleWorkflowPost(request);
     default:
       return jsonError("NOT_FOUND", "接口不存在。");

@@ -11,7 +11,7 @@ import {
   generateProgressSummary,
 } from "@/server/ai/graduation-coach";
 import { jsonError, jsonOk, toErrorResponse } from "@/server/services/api-response";
-import { readSession } from "@/server/services/identity";
+import { readStudentSession, studentTokenFromRequest } from "@/server/services/student-identity";
 
 /**
  * 学生进度 AI 的两个接口。
@@ -27,9 +27,9 @@ type InputResult =
   | { ok: false; response: Response };
 
 async function resolveInput(request: Request): Promise<InputResult> {
-  const resolved = await readSession(request.headers.get("cookie"));
+  const resolved = await readStudentSession(studentTokenFromRequest(request));
   if (!resolved) {
-    return { ok: false, response: jsonError("UNAUTHORIZED", "会话还没建立，请刷新页面后再试。") };
+    return { ok: false, response: jsonError("UNAUTHORIZED", "请先使用深大学生邮箱登录。") };
   }
 
   let body: unknown;
@@ -39,7 +39,9 @@ async function resolveInput(request: Request): Promise<InputResult> {
     return { ok: false, response: jsonError("BAD_REQUEST", "请求体不是合法的 JSON。") };
   }
 
-  const input = parseProgressAiInput(body);
+  const input = typeof body === "object" && body !== null && !Array.isArray(body)
+    ? parseProgressAiInput({ ...body, studentId: resolved.id.replaceAll("-", "") })
+    : null;
   if (!input) {
     return { ok: false, response: jsonError("BAD_REQUEST", "进度数据不完整或格式不正确。") };
   }

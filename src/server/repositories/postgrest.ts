@@ -197,6 +197,14 @@ async function request(
   return payload as unknown[];
 }
 
+export async function callPostgrestRpc(name: string, body: object): Promise<Row[]> {
+  const config = readPostgrestConfig();
+  if (!config) {
+    throw new RepositoryError("UPSTREAM_UNAVAILABLE", "学生认证数据服务尚未配置。");
+  }
+  return await request(config, "POST", buildPath(`rpc/${name}`, {}), body) as Row[];
+}
+
 export class PostgrestSessionRepository implements SessionRepository {
   private readonly config: PostgrestConfig;
 
@@ -236,6 +244,7 @@ export class PostgrestSessionRepository implements SessionRepository {
       buildPath(SESSION_TABLE, {
         select: SESSION_COLUMNS,
         token_hash: `eq.${tokenHash}`,
+        account_type: "in.(anonymous,demo)",
         limit: 1,
       }),
     );
@@ -247,7 +256,7 @@ export class PostgrestSessionRepository implements SessionRepository {
     await request(
       this.config,
       "DELETE",
-      buildPath(SESSION_TABLE, { token_hash: `eq.${tokenHash}` }),
+      buildPath(SESSION_TABLE, { token_hash: `eq.${tokenHash}`, account_type: "in.(anonymous,demo)" }),
     );
   }
 }

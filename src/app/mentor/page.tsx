@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { MentorWorkspace } from "@/features/graduation/mentor-workspace";
 
@@ -8,5 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function MentorPage() {
+  if (process.env.NODE_ENV === "production") notFound();
   return <MentorWorkspace />;
 }

@@ -86,17 +86,12 @@ export function validateDataset(catalog: unknown, knowledge: unknown): string[] 
 
     checkSource(teacher?.source);
 
-    // ==========================================
-    // 【终极放行版】彻底信任前端数据
-    // ==========================================
     const sourceRecord = asRecord(teacher?.source);
-    const sourceUrl = asText(sourceRecord?.url);
-    // 只要有链接，哪怕是个乱码，都不拦截
-    if (sourceUrl) {
-      // 啥也不查，直接放行
+    if (teacher?.isDemo !== false) errors.push(`真实资料不能标记为演示用户数据：${id}`);
+    if (asRecord(teacher?.recruitment)?.currentAvailability !== "unknown") {
+      errors.push(`未经确认的实时名额：${id}`);
     }
 
-    // 邮箱格式不拦截、名额不拦截，全都删掉了
     const email = asText(teacher?.publicEmail);
     if (email !== null && !/^[^\s@]+@szu\.edu\.cn$/.test(email)) errors.push(`邮箱格式错误：${id}`);
 

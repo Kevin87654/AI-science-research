@@ -14,9 +14,7 @@ import "server-only";
  * ## 本地导师总表（2026-12 新增）
  *
  * 《深大计软导师信息_终极总表》163 人的派生数据放在 `data/szu-mentors.local.json`，
- * **按辅导员要求不入库（见 .gitignore）**。这里在服务端读它，读不到就退回教师资料目录的
- * 10 人公开样本 —— 所以本地演示能看到 152 位有研究方向的导师，Vercel 上仍是公开样本，
- * 不会因为缺文件挂站。
+ * **按辅导员要求不入库（见 .gitignore）**。服务端读不到本地文件时，匹配页使用公开资料目录。
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,7 +30,7 @@ import knowledgeJson from "../../../data/research-faq.json";
 export interface TrustedDataset {
   readonly catalog: Catalog;
   readonly knowledge: Knowledge;
-  /** 「匹配我的导师」用的导师档案：优先本地总表，缺文件时退回 10 人公开样本。 */
+  /** 「匹配我的导师」用的导师档案：优先本地总表，缺文件时使用公开资料目录。 */
   readonly mentors: readonly MentorProfile[];
 }
 
@@ -61,7 +59,7 @@ function isMentorProfile(value: unknown): value is MentorProfile {
   return true;
 }
 
-/** 把 10 人公开样本折成同一种轻量档案，保证没有本地总表时页面也能看。 */
+/** 将公开目录转换成导师匹配使用的轻量档案。 */
 function mentorsFromCatalog(catalog: Catalog): MentorProfile[] {
   return catalog.teachers.map((teacher) => ({
     id: teacher.id,

@@ -19,8 +19,8 @@ const knowledge = JSON.parse(
   await readFile(new URL("../../../data/research-faq.json", import.meta.url), "utf8"),
 ) as Knowledge;
 
-test("真实数据完整：10位教师、12条FAQ、引用闭合", () => {
-  assert.equal(catalog.teachers.length, 10);
+test("扩充后的真实资料完整，FAQ 引用闭合", () => {
+  assert.ok(catalog.teachers.length >= 163);
   assert.equal(knowledge.faqs.length, 12);
   assert.deepEqual(validateDataset(catalog, knowledge), []);
 });
@@ -31,14 +31,16 @@ test("缺失来源会被校验拒绝", () => {
   assert.ok(validateDataset(catalog, copy).some((message) => message.includes("引用不存在")));
 });
 
-test("篡改、重复ID和危险来源被校验拒绝", () => {
+test("重复 ID、危险来源和误标的演示资料被校验拒绝", () => {
   const copy = structuredClone(catalog);
   copy.teachers[0].source.url = "javascript:alert(1)";
   copy.teachers[1].id = copy.teachers[0].id;
+  copy.teachers[1].isDemo = true;
 
   const errors = validateDataset(copy, knowledge);
   assert.ok(errors.some((message) => message.includes("URL无效")));
   assert.ok(errors.some((message) => message.includes("ID重复")));
+  assert.ok(errors.some((message) => message.includes("真实资料不能标记为演示用户数据")));
 });
 
 test("缺数组时给出单一明确错误；空数组按原行为放行", () => {

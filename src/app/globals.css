@@ -1397,6 +1397,24 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .login-form { display: grid; gap: 14px; }
 .login-form .form-actions { margin-top: 4px; }
 .login-error { margin: 0; padding: 10px 12px; font-size: 13.5px; }
+.email-suffix-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 4px;
+}
+.email-suffix-label { font-size: 12px; color: var(--faint); }
+.email-suffix-chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-quiet);
+  color: var(--muted);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.email-suffix-chip:hover { color: var(--ink); border-color: var(--ink); background: #fff; }
+.email-suffix-chip-active { border-color: var(--ink); background: var(--ink); color: #fff; }
+.email-suffix-chip-active:hover { background: var(--ink); color: #fff; }
 .login-hint { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--line-strong); background: var(--surface-quiet); }
 .login-hint-title { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .login-hint-line { margin: 0; font-size: 13px; color: var(--muted); }

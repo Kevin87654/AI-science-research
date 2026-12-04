@@ -3,6 +3,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { postJson } from "@/features/shared/api-client";
 
+const EMAIL_SUFFIXES = ["@mails.szu.edu.cn", "@email.szu.edu.cn"] as const;
+
+function applyEmailSuffix(current: string, suffix: string): string {
+  const trimmed = current.trim();
+  const atIndex = trimmed.indexOf("@");
+  const localPart = (atIndex >= 0 ? trimmed.slice(0, atIndex) : trimmed).trim();
+  return `${localPart}${suffix}`;
+}
+
 export function StudentEmailDialog({ onClose, onSuccess }: {
   onClose: () => void;
   onSuccess: () => void;
@@ -68,6 +77,12 @@ export function StudentEmailDialog({ onClose, onSuccess }: {
     else setError(result.message);
   }
 
+  function pickSuffix(suffix: string) {
+    setEmail((current) => applyEmailSuffix(current, suffix));
+    setError("");
+    input.current?.focus();
+  }
+
   return (
     <div className="modal-backdrop" onMouseDown={(event) => {
       if (!busy && event.target === event.currentTarget) onClose();
@@ -96,6 +111,23 @@ export function StudentEmailDialog({ onClose, onSuccess }: {
                 <input key="email" id="student-email" className="field-input" ref={input} type="email" autoComplete="email"
                   maxLength={100} required value={email} placeholder="学号@mails.szu.edu.cn"
                   onChange={(event) => setEmail(event.target.value)} />
+                <div className="email-suffix-row" role="group" aria-label="快速填充邮箱后缀">
+                  <span className="email-suffix-label">点击填充后缀</span>
+                  {EMAIL_SUFFIXES.map((suffix) => {
+                    const active = email.trim().toLowerCase().endsWith(suffix);
+                    return (
+                      <button
+                        key={suffix}
+                        type="button"
+                        className={active ? "email-suffix-chip email-suffix-chip-active" : "email-suffix-chip"}
+                        disabled={busy}
+                        onClick={() => pickSuffix(suffix)}
+                      >
+                        {suffix}
+                      </button>
+                    );
+                  })}
+                </div>
               </>
             )}
           </div>

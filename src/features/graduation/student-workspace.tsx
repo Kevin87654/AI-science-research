@@ -13,21 +13,17 @@
  * 14 个节点如果全部铺开，页面会变成一篇没人读完的长文。
  *
  * 数据现状：学校节点是常量；自建节点存在本机（`student-nodes.ts`），
- * 登录与落库都在下一轮，页面上有明确说明，不假装已经存到了服务器。
+ * 登录使用校园邮箱会话，个人节点仍保存在当前浏览器。
  */
 import { useEffect, useState } from "react";
 
 import type { Catalog, GraduationMilestone, StudentNode } from "@/contracts";
-import { findAccountById } from "@/features/auth/demo-accounts";
-import { useRoleSession } from "@/features/auth/use-role-session";
+import type { StudentIdentity } from "@/server/services/student-identity";
 import { useIsClient } from "@/features/shared/use-local-flow";
 import { NODE_NOTE_MAX, NODE_TITLE_MAX, validateNodeDraft } from "./node-rules";
-import { RoleGate } from "./role-gate";
 import { SCHOOL_MILESTONES } from "./school-milestones";
 import { StudentDock, type StudentView } from "./student-dock";
 import { addNode, nodesFor, removeNode } from "./student-nodes";
-import { ContactPanel } from "./contact-panel";
-import { mentorIdForStudent } from "./contact";
 import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
@@ -36,16 +32,10 @@ import { MentorMatch } from "@/features/matching/mentor-match";
 import type { MentorProfile } from "@/features/matching/mentor-types";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
-import { useMentorGroupsState } from "./use-mentor-groups";
 import { useStudentNodesState } from "./use-student-nodes";
-import { useWorkflow } from "./use-workflow";
-import { shanghaiDate, type MeetingRequest } from "./workflow-model";
 import { WorkspaceBar } from "./workspace-bar";
 
 type FormMessage = { kind: "error" | "ok"; text: string } | null;
-
-const CONTACT_LEAD =
-  "进度汇报、卡住的问题都可以直接发给导师。消息每 2 秒同步一次；演示版暂存在服务端内存，重启后会清空，接数据库后改为持久保存。";
 
 const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }> = {
   match: {
@@ -56,84 +46,28 @@ const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }
   timeline: {
     eyebrow: "毕业设计 · 进度",
     title: "毕设时间轴",
-    lead: "查看学院节点、个人记录和已确认的会面。",
+    lead: "查看学院节点和个人记录。",
   },
   "mentor-rag": {
     eyebrow: "导师资料",
     title: "导师资料问答",
     lead: "按方向、姓名检索导师的公开资料；每条结论都带上来源与核对日期，名额与课题不猜。",
   },
-  contact: {
-    eyebrow: "即时通信",
-    title: "联系导师",
-    lead: CONTACT_LEAD,
-  },
 };
-
-const MEETING_STATUS: Record<string, string> = {
-  confirmed: "会面已确认",
-  completed: "会面已完成",
-};
-
-function stampMeeting(value: string): string {
-  return new Intl.DateTimeFormat("zh-CN", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Shanghai",
-  }).format(new Date(value));
-}
-
-/** 把已确认 / 已完成的会面并进个人进度；会面节点只读，id 用 `meeting:` 前缀区分。 */
-function mergeMeetingNodes(
-  nodes: readonly StudentNode[],
-  meetings: readonly MeetingRequest[],
-): StudentNode[] {
-  const meetingNodes = meetings
-    .filter(
-      (meeting) =>
-        (meeting.status === "confirmed" || meeting.status === "completed") &&
-        meeting.proposals.length > 0,
-    )
-    .map((meeting) => {
-      const proposal = meeting.proposals[meeting.proposals.length - 1];
-      return {
-        id: `meeting:${meeting.id}`,
-        date: shanghaiDate(proposal.start),
-        title: `会面 · ${meeting.title}`,
-        note: `${stampMeeting(proposal.start)} · ${proposal.place} · ${MEETING_STATUS[meeting.status] ?? "会面"}`,
-        createdAt: meeting.updatedAt,
-      } satisfies StudentNode;
-    });
-
-  return [...nodes, ...meetingNodes].sort(
-    (a, b) => a.date.localeCompare(b.date) || a.createdAt.localeCompare(b.createdAt),
-  );
-}
 
 function StudentTimelineView({
-  accountId,
-  mentorId,
-  mentorName,
   nodes,
   next,
   today,
   composer,
   onRemove,
-  onOpenContact,
 }: {
-  accountId: string;
-  mentorId: string;
-  mentorName: string;
   nodes: readonly StudentNode[];
   next: GraduationMilestone | null;
   today: string;
   composer: React.ReactNode;
   onRemove: (nodeId: string) => void;
-  onOpenContact: () => void;
 }) {
-  const { state } = useWorkflow(accountId, mentorId, "student");
-  const timelineNodes = mergeMeetingNodes(nodes, state.meetings);
-
   return (
     <section className="timeline-section" aria-labelledby="timeline-title">
       <div className="section-head">
@@ -142,34 +76,23 @@ function StudentTimelineView({
           双轨时间轴
         </h2>
         <p className="section-note">
-          左半边是你自己记录的进度（已确认的会面也会并进来），右半边是学院统一节点，两条轨道绕着中间的「今天」转动。
+          左半边是你自己记录的进度，右半边是学院统一节点，两条轨道绕着中间的「今天」转动。
           两侧各显示 3 个节点，滚轮上下翻看；学院节点只保留日期、状态与标题，点击后在浮层里展开完整说明与材料清单。
         </p>
       </div>
 
       <OrbitTimeline
         milestones={SCHOOL_MILESTONES}
-        nodes={timelineNodes}
+        nodes={nodes}
         today={today}
         next={next}
         composer={composer}
-        assistant={
-          <ProgressAiPanel
-            studentId={accountId}
-            mentorId={mentorId}
-            mentorName={mentorName}
-            nodes={nodes}
-            today={today}
-            onOpenContact={onOpenContact}
-          />
-        }
-        onOpenMeeting={onOpenContact}
+        assistant={<ProgressAiPanel nodes={nodes} today={today} />}
         onRemove={onRemove}
       />
 
       <p className="gate-note">
-        演示版：自己记录的节点保存在本机浏览器里（换设备或清缓存会丢）。
-        接入登录与数据库后改为保存到你的账号下，学院节点仍由学院统一维护。
+        个人进度保存在当前浏览器，换设备或清除浏览器数据后需要重新记录。
       </p>
     </section>
   );
@@ -178,14 +101,14 @@ function StudentTimelineView({
 export function StudentWorkspace({
   catalog,
   mentors,
+  session,
 }: {
   catalog: Catalog;
   mentors: readonly MentorProfile[];
+  session: StudentIdentity;
 }) {
   const isClient = useIsClient();
-  const session = useRoleSession();
   const state = useStudentNodesState();
-  const groupsState = useMentorGroupsState();
 
   const [date, setDate] = useState("");
   const [title, setTitle] = useState("");
@@ -201,17 +124,11 @@ export function StudentWorkspace({
   }, [view]);
 
   if (!isClient) return <div className="workspace-loading" aria-busy="true" />;
-  if (!session || session.role !== "student") return <RoleGate role="student" />;
-
-  const account = findAccountById(session.accountId);
-  // 先取出来：`session` 是可能为 null 的联合类型，在事件回调里 TS 不会保留上面的类型收窄。
-  const accountId = session.accountId;
+  const accountId = session.id;
   const today = toLocalIsoDate(new Date());
   const nodes: StudentNode[] = nodesFor(state, accountId);
   const next = pickNextMilestone(SCHOOL_MILESTONES, today);
   const latest = latestByDate(nodes);
-  const mentorId = mentorIdForStudent(groupsState, accountId);
-  const mentor = findAccountById(mentorId);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -326,16 +243,11 @@ export function StudentWorkspace({
       </dl>
 
       <StudentTimelineView
-        accountId={accountId}
-        mentorId={mentorId}
-        mentorName={mentor?.name ?? "导师"}
         nodes={nodes}
         next={next}
         today={today}
         composer={composer}
-        onOpenContact={() => setView("contact")}
         onRemove={(nodeId) => {
-          if (nodeId.startsWith("meeting:")) return;
           removeNode(accountId, nodeId);
           setMessage(null);
         }}
@@ -349,9 +261,9 @@ export function StudentWorkspace({
 
       <WorkspaceBar
         role="student"
-        name={session.name}
-        accountId={session.accountId}
-        detail={account?.detail ?? ""}
+        name="学生"
+        accountId={session.email}
+        detail=""
       />
 
       <main id="main-content" className="container workspace-main">
@@ -373,19 +285,8 @@ export function StudentWorkspace({
           />
         ) : view === "timeline" ? (
           timelineBundle
-        ) : view === "mentor-rag" ? (
-          <TeacherDirectory catalog={catalog} />
         ) : (
-          <section className="contact-section" aria-label="联系导师">
-            <ContactPanel
-              role="student"
-              studentId={accountId}
-              studentName={session.name}
-              nodes={nodes}
-              mentorId={mentorId}
-              mentorName={mentor?.name ?? "导师"}
-            />
-          </section>
+          <TeacherDirectory catalog={catalog} />
         )}
       </main>
       <footer className="container site-footer">科研小助理 · 深圳大学酱味大鸡队呈现</footer>

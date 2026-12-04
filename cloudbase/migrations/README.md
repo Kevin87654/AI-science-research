@@ -29,6 +29,9 @@
 | `20260920161500` | `probe_tx_function` | 探针：函数内事务原子性 |
 | `20260920162000` | `probe_timeout_override` | 探针：验证 8 秒超时能否在函数内覆盖（结论：不能） |
 | **`20260920200000`** | **`init_sessions_progress`** | **业务表：`public.sessions` + `public.task_progress`** |
+| `20261204130000` | `student_email_auth` | 学生账号、验证码及学生会话 RPC |
+
+部署学生工作台前，在对应 CloudBase 环境应用学生认证迁移，并按 `.env.example` 配置验证码签名密钥、Resend API Key 和已验证的发信地址。使用两个深大学生邮箱域的测试邮箱各完成一次收码和登录。认证使用 PostgreSQL，缺少配置时接口返回服务不可用。
 
 > 前 7 条是**探针迁移**（2026-09-18 / 09-20 的探索阶段产物），没有对应的源文件放进 `scripts/migrations/` ——
 > 它们的内容、结论与清理 SQL 都记在《数据库接入探针记录》§11，探针对象本身也还留在库里供复现。

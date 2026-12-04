@@ -89,7 +89,7 @@ export function IdentityGate() {
       <main id="main-content" className="container gate-main">
         <h1 className="gate-title">选择你的身份</h1>
 
-        {session ? (
+        {session?.role === "mentor" && process.env.NODE_ENV !== "production" ? (
           <p className="gate-session">
             当前已登录：<strong>{session.name}</strong>（{ROLE_NAME[session.role]} · {session.accountId}）
             <button
@@ -105,6 +105,7 @@ export function IdentityGate() {
         <div className="gate-grid">
           {IDENTITIES.map((identity) => {
             const role = identity.key;
+            if (role === "mentor" && process.env.NODE_ENV === "production") return null;
             const body = (
               <>
                 <span className="gate-card-index">{identity.index}</span>
@@ -127,9 +128,9 @@ export function IdentityGate() {
               </>
             );
 
-            if (role === "newcomer") {
+            if (role === "newcomer" || role === "student") {
               return (
-                <Link className="gate-card" href="/assistant" key={identity.key}>
+                <Link className="gate-card" href={role === "student" ? "/student" : "/assistant"} key={identity.key}>
                   {body}
                 </Link>
               );

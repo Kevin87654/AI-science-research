@@ -9,10 +9,12 @@
  */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { LogoMark } from "@/components/logo";
 import type { Role } from "@/contracts";
 import { signOut } from "@/features/auth/session-store";
+import { postJson } from "@/features/shared/api-client";
 
 export function WorkspaceBar({
   role,
@@ -27,6 +29,25 @@ export function WorkspaceBar({
 }) {
   const router = useRouter();
   const roleName = role === "student" ? "大四学生" : "导师";
+  const [signingOut, setSigningOut] = useState(false);
+  const [error, setError] = useState("");
+
+  async function leave() {
+    if (role === "mentor") {
+      signOut();
+      router.replace("/");
+      return;
+    }
+    setSigningOut(true);
+    setError("");
+    const result = await postJson<{ signedOut: boolean }>("/api/auth/logout", {});
+    if (result.ok) {
+      window.location.replace("/");
+      return;
+    }
+    setSigningOut(false);
+    setError(result.message);
+  }
 
   return (
     <header className="workspace-top container">
@@ -53,13 +74,12 @@ export function WorkspaceBar({
         <button
           className="button-ghost"
           type="button"
-          onClick={() => {
-            signOut();
-            router.replace("/");
-          }}
+          disabled={signingOut}
+          onClick={() => void leave()}
         >
-          退出登录
+          {signingOut ? "正在退出…" : "退出登录"}
         </button>
+        {error && <span className="error-text" role="alert">{error}</span>}
       </div>
     </header>
   );

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 
+import { RoleGate } from "@/features/graduation/role-gate";
 import { StudentWorkspace } from "@/features/graduation/student-workspace";
 import { loadDataset } from "@/server/resources/dataset";
+import { readStudentSession, STUDENT_COOKIE_NAME } from "@/server/services/student-identity";
 
 export const metadata: Metadata = {
   title: "匹配我的导师",
@@ -14,8 +17,11 @@ export const metadata: Metadata = {
  */
 export const dynamic = "force-dynamic";
 
-export default function StudentPage() {
+export default async function StudentPage() {
+  const session = await readStudentSession((await cookies()).get(STUDENT_COOKIE_NAME)?.value);
+  if (!session) return <RoleGate role="student" />;
+
   const { catalog, mentors } = loadDataset();
 
-  return <StudentWorkspace catalog={catalog} mentors={mentors} />;
+  return <StudentWorkspace key={session.id} catalog={catalog} mentors={mentors} session={session} />;
 }

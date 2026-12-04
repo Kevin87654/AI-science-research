@@ -63,7 +63,7 @@ node --env-file=.env.local scripts/verify/identity-isolation.mjs [baseUrl]
 
 ---
 
-## 协作：提交与解惑
+## 开发环境协作演示
 
 「联系导师 / 联系学生」内新增正式提交、导师反馈与返修历史，以及按问题组织的解惑和按需会面确认。AI 汇总结果可以转为可编辑的正式提交，已确认会面会显示在个人进度。原普通聊天和学校时间轴保持原入口。
 
@@ -75,10 +75,10 @@ node --env-file=.env.local scripts/verify/identity-isolation.mjs [baseUrl]
 
 | 路由 | 做什么 |
 |---|---|
-| `/` | 身份入口：选「大四学生 / 导师 / 科研萌新」；前两个先登录再进工作台，第三个直接进 `/assistant` |
+| `/` | 身份入口。大四学生使用校园邮箱进入工作台，科研萌新可直接进入 `/assistant` |
 | `/assistant` | 科研小助理首页（原 `/`）：产品定位 + 两个入口（开始测评 / 成长首页）+ 三步流程卡 |
-| `/student` | 学生工作台：流态旋转时间轴（左「我的进度」/ 右「学院节点」，学院节点点开看详情）+ 联系导师；侧栏另有「兴趣课题探测」「导师资料问答」两个待开发入口 |
-| `/mentor` | 导师工作台：按学号/姓名搜索学生、加入小组、查看进度；「联系学生」与组内学生即时对话 |
+| `/student` | 学生工作台。使用深大学号邮箱验证码登录，可探索兴趣、匹配导师并查看毕设时间轴 |
+| `/mentor` | 导师工作台原型，仅在开发环境开放 |
 | `/assessment` | 科研认知测评：题库 15 题（9 核心 + 6 深入），一次一题、自适应出题，可回退改答、可展开「为什么问这一题」 |
 | `/profile` | 科研画像：阶段 + 状态总结、优势 / 待补能力两栏对照、兴趣标签、3 条优先行动、**画像依据** |
 | `/roadmap` | 学习路线：3 个阶段、6～8 项任务，每项带预计耗时与完成标准；4 种任务状态 + 备注 |
@@ -88,11 +88,7 @@ node --env-file=.env.local scripts/verify/identity-isolation.mjs [baseUrl]
 
 另有 `error.tsx` / `loading.tsx` / `not-found.tsx` 三个全局状态页。
 
-> **登录与数据现状（2026-11-12）**：`/student`、`/mentor` 需要登录，但**登录校验和账号仍是演示实现** ——
-> 账号写在 `src/features/auth/demo-accounts.ts`，登录态、学生节点、导师小组都存在浏览器 localStorage，清缓存即丢；
-> 联系消息存在**服务端进程内存**，重启即清空、多实例不共享。
-> 测试账号：学生 `20220001` / `student123`，导师 `T1001` / `mentor123`。
-> 接数据库的改造点与建议表结构见 [`docs/身份入口与毕设进度实现说明.md`](docs/身份入口与毕设进度实现说明.md)。
+> 学生首次通过邮箱验证即创建账号。部署前应用 [学生认证迁移](cloudbase/migrations/README.md)，并配置 [发信环境变量](.env.example)。个人时间轴记录仍保存在当前浏览器。
 
 ### 服务端接口（统一走 `/api/[...path]`）
 
@@ -105,9 +101,12 @@ node --env-file=.env.local scripts/verify/identity-isolation.mjs [baseUrl]
 | `POST /api/questions` | 科研问答；必带会话 |
 | `POST /api/sparks` | 奇思妙想分析；必带会话 |
 | `POST /api/entry-route` | 生成入门前置路线；必带会话 |
+| `POST /api/auth/email/request` | 向深大学号邮箱发验证码 |
+| `POST /api/auth/email/verify` | 校验验证码，首次验证时建号，签发学生会话 |
+| `POST /api/auth/logout` | 撤销学生会话 |
 | `POST /api/graduation/reminder` | 对照学院时间轴生成进度提醒；AI 失败回落规则提醒 |
 | `POST /api/graduation/summary` | 把学生阶段成果汇总成给导师的汇报；AI 失败回落规则汇总 |
-| `GET\|POST /api/graduation/messages` | 拉取 / 发送学生 ↔ 导师消息（前端 2 秒轮询） |
+| `GET\|POST /api/graduation/messages` | 学生与导师消息，仅在开发环境开放 |
 
 统一返回 `ApiResponse<T>`（`{ ok: true, data }` / `{ ok: false, error: { code, message, requestId } }`），
 错误码用业务枚举（`BAD_REQUEST` / `UNAUTHORIZED` / `FORBIDDEN` / `NOT_FOUND` / `CONFLICT` / `TIMEOUT` / `UPSTREAM_UNAVAILABLE` / `INTERNAL`），

@@ -14,15 +14,16 @@ import { useState } from "react";
 import { LogoLockup } from "@/components/logo";
 import type { Role } from "@/contracts";
 import { LoginDialog } from "@/features/auth/login-dialog";
+import { StudentEmailDialog } from "@/features/auth/student-email-dialog";
 
 const COPY: Record<Role, { role: string; purpose: string }> = {
-  student: { role: "学生", purpose: "查看毕业设计的学校节点，并记录你自己的进度。" },
+  student: { role: "学生", purpose: "使用深大学号邮箱登录，探索毕设方向、匹配导师并查看学院时间轴。" },
   mentor: { role: "导师", purpose: "搜索学生、组建小组，并查看组内学生的进度。" },
 };
 
 export function RoleGate({ role }: { role: Role }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(role === "student");
   const copy = COPY[role];
 
   return (
@@ -50,7 +51,12 @@ export function RoleGate({ role }: { role: Role }) {
         </div>
       </main>
 
-      {open ? (
+      {open && role === "student" ? (
+        <StudentEmailDialog onClose={() => setOpen(false)} onSuccess={() => {
+          setOpen(false);
+          router.refresh();
+        }} />
+      ) : open ? (
         <LoginDialog
           role={role}
           onClose={() => setOpen(false)}

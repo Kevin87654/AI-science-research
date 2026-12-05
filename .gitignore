@@ -41,6 +41,7 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.obsidian/
 .DS_Store
 Thumbs.db
 

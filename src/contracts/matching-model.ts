@@ -210,3 +210,52 @@ export interface MatchEngineOutput {
   /** 导师个性化契合度清单（按 FitScore 降序，绝不称为“导师排名”） */
   mentorMatches: MentorMatchResult[];
 }
+
+/** AI 能力结果来源：大模型实时生成或纯规则确定性降级 */
+export type MatchingAiSource = "ai" | "rule";
+
+/**
+ * 【在线赋能 1 输入】学生自由文本想法解析请求（POST /api/matching/parse-intent）
+ */
+export interface IntentParseRequest {
+  text: string;
+}
+
+/**
+ * 【在线赋能 1 输出】从大白话想法中解析出的结构化模型增益（始终有界，不覆盖交互面板主体）
+ */
+export interface IntentParseResult {
+  source: MatchingAiSource;
+  /** 仅允许落在 20 标准方向 ID 白名单内，权重 > 0 */
+  preferredDirections: DirectionPreference[];
+  /** 对 Prediger 2D 坐标的温和微调（单轴 |Δ| <= 0.30） */
+  predigerShift: { dx: number; dy: number };
+  /** 对施恩 8 锚的局部微调（单项 |Δ| <= 0.25） */
+  anchorBoost: Partial<Record<ScheinAnchorKey, number>>;
+  /** 一句话确认系统听懂了学生的核心想法 */
+  summary: string;
+}
+
+/**
+ * 【在线赋能 2 输入】单导师白盒匹配解读与联系提纲请求（POST /api/matching/explain）
+ */
+export interface MentorExplainRequest {
+  input: StudentMatchInput;
+  mentorId: string;
+}
+
+/**
+ * 【在线赋能 2 输出】基于白盒数学拆解生成的大白话解读、联系邮件草稿与面谈问题
+ */
+export interface MentorExplanation {
+  source: MatchingAiSource;
+  mentorId: string;
+  /** 80~180 字大白话匹配解读，严禁编造论文、名额或导师主观评价 */
+  matchNarrative: string;
+  /** 可直接修改使用的首次联系邮件草稿 */
+  outreachEmailDraft: string;
+  /** 3 个结合该方向与客观信号的破冰好问题 */
+  interviewQuestions: string[];
+  /** 固定合规免责提示 */
+  disclaimer: string;
+}

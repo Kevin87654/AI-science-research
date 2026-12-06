@@ -12,6 +12,7 @@ import {
 } from "@/server/api/handlers/graduation-messages";
 import { jsonError } from "@/server/services/api-response";
 import { handleWorkflowGet, handleWorkflowPost } from "@/server/api/handlers/graduation-workflow";
+import { handleMatchingExplain, handleMatchingParseIntent } from "@/server/api/handlers/matching";
 import {
   handleStudentDemoLogin, handleStudentEmailRequest, handleStudentEmailVerify, handleStudentLogout,
 } from "@/server/api/handlers/student-email";
@@ -81,6 +82,10 @@ export async function POST(request: Request, { params }: RouteParams) {
       return handleGraduationReminder(request);
     case "graduation/summary":
       return handleGraduationSummary(request);
+    case "matching/parse-intent":
+      return handleMatchingParseIntent(request);
+    case "matching/explain":
+      return handleMatchingExplain(request);
     case "graduation/messages":
       if (process.env.NODE_ENV === "production") return jsonError("NOT_FOUND", "接口不存在。");
       return handleGraduationMessagesPost(request);

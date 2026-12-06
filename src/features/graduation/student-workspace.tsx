@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * 大四学生工作台：选导师主链路 + 进度模块。
@@ -29,6 +29,7 @@ import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
 import { MentorMatch } from "@/features/matching/mentor-match";
+import type { SwipeRecord } from "@/features/matching/reigns-deck";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
 import { useStudentNodesState } from "./use-student-nodes";
@@ -111,7 +112,7 @@ export function StudentWorkspace({
   const [note, setNote] = useState("");
   const [message, setMessage] = useState<FormMessage>(null);
   const [view, setView] = useState<StudentView>("match");
-  const [deckAnswers, setDeckAnswers] = useState<{ accountId: string; answers: boolean[] } | null>(null);
+  const [deckRecords, setDeckRecords] = useState<{ accountId: string; records: SwipeRecord[] } | null>(null);
 
   // 切换侧栏视图后回到顶部：否则从很长的时间轴切到「联系导师」，
   // 会直接落在会话中间，连标题都看不到。
@@ -275,8 +276,8 @@ export function StudentWorkspace({
           <MentorMatch
             key={accountId}
             teachers={catalog.teachers}
-            answers={deckAnswers?.accountId === accountId ? deckAnswers.answers : []}
-            onAnswersChange={(answers) => setDeckAnswers({ accountId, answers })}
+            records={deckRecords?.accountId === accountId ? deckRecords.records : []}
+            onRecordsChange={(records) => setDeckRecords({ accountId, records })}
             onOpenDirectory={() => setView("mentor-rag")}
           />
         ) : view === "timeline" ? (

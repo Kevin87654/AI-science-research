@@ -1,26 +1,32 @@
 "use client";
 
 /**
- * 「匹配我的导师」主链路（v2：卡牌判断 → D20 揭晓 → 导师清单）。
+ * 「匹配我的导师」主链路（v3：13 张王权卡 → 冷探索 → 终局 PK → D20 揭晓）。
  *
- * 流程参考《Reigns 王权》的连续二选一：十张卡片逐张判断，答完折叠成
- * `StudentMatchInput`，交给确定性匹配引擎算出 20 个方向的契合度；
- * 再用现有的 D20 骰子演出「朝上的面」，最后展开该方向下按契合度排序的导师。
+ * 流程：
+ *  1. C0 定年级，C1–C10 做画面与两难判断，逐步塑形 Prediger 坐标与 8 锚；
+ *  2. 滑完 C10 后本地 0ms 跑一次冷探索，取 Top 方向生成 C11（主方向 PK）；
+ *  3. C11 选中后写入 0.65 权重，再生成 C12（同源 / 跨界）；C12 写入 0.35；
+ *  4. 13 张滑完 → D20 骰子揭晓 C11 选中的主方向 → 该方向下按契合度排的导师清单。
  *
- * 卡片内容与数值在 `card-deck.ts`（占位，待产品替换）；本组件只管流程与展示。
+ * 卡组、输入与轨迹全部由 `resolveReignsSession` 纯函数给出；本组件只管阶段状态与展示。
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { Teacher } from "@/contracts";
-import { buildStudentInput, DECK_SIZE } from "./card-deck";
 import { CardFlow } from "./card-flow";
 import { DiceRoll } from "./dice-roll";
 import { DirectionIcon } from "./direction-icons";
-import { MATCH_DIRECTIONS, pickFace } from "./interest-directions";import { ALL_MENTOR_PROFILES } from "./mentor-profiles";
+import { MATCH_DIRECTIONS, pickFace } from "./interest-directions";
+import { ALL_MENTOR_PROFILES } from "./mentor-profiles";
 import { runMatchEngine } from "./matching-engine";
 import { MATCHING_CONSTANTS, PREDIGER_QUADRANT_META, SCHEIN_ANCHOR_META } from "./model-config";
+import { TOTAL_CARDS } from "./reigns-cards";
+import type { SwipeRecord } from "./reigns-deck";
+import { resolveReignsSession } from "./reigns-session";
+import type { SwipeDirection } from "@/features/shared/use-swipe-decision";
 
-/** 一个方向最多展示多少位导师：同方向下可能有 30+ 人，全铺出来没人看得完。 */
+/** 一个方向最多展示多少位导师。 */
 const MAX_MENTORS = 8;
 
 type Stage = "cards" | "dice" | "result";
@@ -28,9 +34,9 @@ type Stage = "cards" | "dice" | "result";
 export interface MentorMatchProps {
   /** 公开教师目录：引擎返回的是脱敏画像，联系方式要按 mentorId 回查这里。 */
   teachers: readonly Teacher[];
-  /** 已完成的判断（用于切换侧栏后保留进度）。 */
-  answers?: readonly boolean[];
-  onAnswersChange: (answers: boolean[]) => void;
+  /** 已完成的滑动记录（用于切换侧栏后保留进度）。 */
+  records?: readonly SwipeRecord[];
+  onRecordsChange: (records: SwipeRecord[]) => void;
   onOpenDirectory: () => void;
 }
 
@@ -102,10 +108,14 @@ function MatchMentorCard({
   );
 }
 
-export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDirectory }: MentorMatchProps) {
-  const complete = answers.length >= DECK_SIZE;
-  const input = useMemo(() => (complete ? buildStudentInput(answers) : null), [answers, complete]);
-  const result = useMemo(() => (input ? runMatchEngine(input, ALL_MENTOR_PROFILES) : null), [input]);
+export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDirectory }: MentorMatchProps) {
+  const session = useMemo(() => resolveReignsSession(records), [records]);
+  const complete = records.length >= TOTAL_CARDS;
+  const finalInput = complete ? session.reduction.input : null;
+  const finalResult = useMemo(
+    () => (finalInput ? runMatchEngine(finalInput, ALL_MENTOR_PROFILES) : null),
+    [finalInput],
+  );
 
   const [chosenDirectionId, setChosenDirectionId] = useState<string | null>(null);
   const [face, setFace] = useState<number | null>(null);
@@ -113,49 +123,61 @@ export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDir
   const [stage, setStage] = useState<Stage>(complete ? "result" : "cards");
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
-  const topDirectionId = result?.directionRankings[0]?.directionId ?? null;
-  const activeDirectionId = chosenDirectionId ?? topDirectionId;
+  const card = session.cards[records.length] ?? null;
+  const mainDirectionId = session.mainDirectionId ?? finalResult?.directionRankings[0]?.directionId ?? null;
+  const activeDirectionId = chosenDirectionId ?? mainDirectionId;
   const direction = activeDirectionId
     ? MATCH_DIRECTIONS.find((entry) => entry.id === activeDirectionId) ?? null
     : null;
 
   const restricted = useMemo(() => {
-    if (!input || !activeDirectionId || !direction) return null;
+    if (!finalInput || !direction) return null;
     return runMatchEngine(
-      { ...input, options: { restrictToDirectionId: activeDirectionId, limit: MAX_MENTORS } },
+      { ...finalInput, options: { restrictToDirectionId: direction.id, limit: MAX_MENTORS } },
       ALL_MENTOR_PROFILES,
     );
-  }, [input, activeDirectionId, direction]);
+  }, [finalInput, direction]);
 
   const teacherById = useMemo(() => new Map(teachers.map((teacher) => [teacher.id, teacher])), [teachers]);
-  const inspirationPool = useMemo(
-    () => result?.directionRankings.filter((entry) => entry.isInspirationCandidate) ?? [],
-    [result],
-  );
-  const quadrant = result ? PREDIGER_QUADRANT_META[result.studentSummary.quadrantId] : null;
-  const anchors = result?.studentSummary.topAnchors ?? [];
+  const inspirationPool = session.inspirationDirectionIds;
+  const quadrant = finalResult ? PREDIGER_QUADRANT_META[finalResult.studentSummary.quadrantId] : null;
+  const anchors = finalResult?.studentSummary.topAnchors ?? [];
+  const preferred = finalInput?.preferredDirections ?? [];
 
   useEffect(() => {
     if (stage === "result") resultHeading.current?.focus();
   }, [stage, activeDirectionId]);
 
-  // 答完最后一张后进入骰子环节；回来时若已完成则直接看结果。
-  function answer(value: boolean) {
-    const next = [...answers, value];
-    onAnswersChange(next);
-    if (next.length >= DECK_SIZE) {
+  function swipe(side: SwipeDirection) {
+    if (!card) return;
+    const option = side === "left" ? card.left : card.right;
+    const next: SwipeRecord[] = [
+      ...records,
+      { cardId: card.id, side, resolvedDirectionId: option.effect.addDirection?.directionId },
+    ];
+    onRecordsChange(next);
+    if (next.length >= TOTAL_CARDS) {
       setFace(null);
       setRolling(false);
       setStage("dice");
     }
   }
 
-  function restart() {
+  function undo() {
+    if (records.length === 0) return;
+    onRecordsChange(records.slice(0, -1));
     setChosenDirectionId(null);
     setFace(null);
     setRolling(false);
     setStage("cards");
-    onAnswersChange([]);
+  }
+
+  function restart() {
+    onRecordsChange([]);
+    setChosenDirectionId(null);
+    setFace(null);
+    setRolling(false);
+    setStage("cards");
   }
 
   function roll() {
@@ -169,16 +191,24 @@ export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDir
   function drawInspiration() {
     if (inspirationPool.length === 0) return;
     const pick = inspirationPool[Math.floor(Math.random() * inspirationPool.length)];
-    setChosenDirectionId(pick.directionId);
+    setChosenDirectionId(pick);
     setFace(null);
     setRolling(false);
     setStage("dice");
   }
 
-  if (stage === "cards") {
+  if (stage === "cards" && card) {
     return (
       <div className="match">
-        <CardFlow answers={answers} onAnswer={answer} onRestart={restart} />
+        <CardFlow
+          records={records}
+          card={card}
+          total={TOTAL_CARDS}
+          meters={session.reduction.meters}
+          onSwipe={swipe}
+          onUndo={undo}
+          onRestart={restart}
+        />
       </div>
     );
   }
@@ -189,7 +219,7 @@ export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDir
         <section className="reveal-section" aria-labelledby="dice-heading">
           <header className="reveal-head">
             <div>
-              <p className="eyebrow">判断完成 · {DECK_SIZE} / {DECK_SIZE}</p>
+              <p className="eyebrow">判断完成 · {TOTAL_CARDS} / {TOTAL_CARDS}</p>
               <h2 className="reveal-title" id="dice-heading">
                 摇一次 D20，看看它指向哪里
               </h2>
@@ -214,16 +244,24 @@ export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDir
             />
           </div>
 
-          <p className="reveal-hint">点击骰子投掷；朝上的面就是这一轮的方向。</p>
+          <p className="reveal-hint">点击骰子投掷；朝上的面就是这一轮的主方向。</p>
         </section>
       </div>
     );
   }
 
-  if (!direction || !result) {
+  if (!direction) {
     return (
       <div className="match">
-        <CardFlow answers={answers} onAnswer={answer} onRestart={restart} />
+        <CardFlow
+          records={records}
+          card={card}
+          total={TOTAL_CARDS}
+          meters={session.reduction.meters}
+          onSwipe={swipe}
+          onUndo={undo}
+          onRestart={restart}
+        />
       </div>
     );
   }
@@ -248,6 +286,15 @@ export function MentorMatch({ teachers, answers = [], onAnswersChange, onOpenDir
             <p className="match-result-why">
               你的判断落在「{quadrant.name}」（{quadrant.axisSummary}），最在意的是
               {anchors.map((entry) => SCHEIN_ANCHOR_META[entry.key].shortLabel).join("、")}。
+            </p>
+          ) : null}
+
+          {preferred.length > 0 ? (
+            <p className="match-result-why">
+              终局意向：{preferred.map((entry) => {
+                const name = MATCH_DIRECTIONS.find((item) => item.id === entry.directionId)?.name ?? entry.directionId;
+                return `${name} ${Math.round(entry.weight * 100)}%`;
+              }).join(" · ")}
             </p>
           ) : null}
 

@@ -1,35 +1,32 @@
-"use client";
+﻿"use client";
 
 /**
- * 「是 / 否」卡牌交互（参考《Reigns 王权》的连续抉择，但视觉沿用本项目的纸感 + 墨线风格）。
+ * 《王权》式毕设卡牌：一张卡左/右两个选项，滑完 13 张出匹配结果。
  *
- * 只负责一张一张地收集答案：
- *  · 拖拽卡片左右移动，松手超过阈值即判定；
- *  · 也可以点下方的「否 / 是」按钮，或按 ← / → 键；
- *  · 卡片上方有四个实时指标（施恩第一梯队的 4 个职业锚），每答一张就跟着变化；
- *  · 卡片下方有一次性的「是/否」印章反馈，判定后飞出、下一张补位。
- * 全部答完后由父组件接管（算方向 → 摇骰子 → 出结果）。
+ * 组件只负责「展示当前卡 + 收集一次滑动」：
+ *  · 拖拽卡片（超过阈值判定）、点下方两个选项按钮、或按 ← / →；
+ *  · 顶部 4 条状态条由父组件用 `projectMeters` 算好传进来，卡片自身不碰模型；
+ *  · 支持逐张撤回（右侧「撤回」），也支持整局重来；
+ *  · 卡片与选项文案全部来自 `DeckCard`（固定卡 + 终局动态 PK 卡）。
  */
 import type { CSSProperties } from "react";
 
-import { useSwipeDecision } from "@/features/shared/use-swipe-decision";
+import { useSwipeDecision, type SwipeDirection } from "@/features/shared/use-swipe-decision";
 
-import { accumulateProfile, DECK_CARDS, type MatchCard } from "./card-deck";
+import { ACT_LABEL } from "./reigns-cards";
+import { METER_META, type DeckCard, type MeterKey, type SwipeRecord } from "./reigns-deck";
 
-interface MeterSpec {
-  key: "TF" | "CH" | "EC" | "SE";
-  label: string;
+export interface CardFlowProps {
+  records: readonly SwipeRecord[];
+  card: DeckCard | null;
+  total: number;
+  meters: Record<MeterKey, number>;
+  onSwipe: (side: SwipeDirection) => void;
+  onUndo: () => void;
+  onRestart: () => void;
 }
 
-/** 施恩 8 锚的第一梯队（约占 70% 权重），做成卡牌上方的四个实时指标。 */
-const METERS: readonly MeterSpec[] = [
-  { key: "TF", label: "硬核技术" },
-  { key: "CH", label: "前沿攻坚" },
-  { key: "EC", label: "创新造物" },
-  { key: "SE", label: "稳健落地" },
-];
-
-function MeterIcon({ anchor }: { anchor: MeterSpec["key"] }) {
+function MeterIcon({ icon }: { icon: "chip" | "spark" | "wand" | "shield" }) {
   const common = {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -39,7 +36,7 @@ function MeterIcon({ anchor }: { anchor: MeterSpec["key"] }) {
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
   };
-  if (anchor === "TF") {
+  if (icon === "chip") {
     return (
       <svg {...common}>
         <rect x="7" y="7" width="10" height="10" />
@@ -47,18 +44,18 @@ function MeterIcon({ anchor }: { anchor: MeterSpec["key"] }) {
       </svg>
     );
   }
-  if (anchor === "CH") {
-    return (
-      <svg {...common}>
-        <path d="M4 19l6-9 3 4 3-6 4 11z" />
-        <path d="M14 4v5l4-2" />
-      </svg>
-    );
-  }
-  if (anchor === "EC") {
+  if (icon === "spark") {
     return (
       <svg {...common}>
         <path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z" />
+      </svg>
+    );
+  }
+  if (icon === "wand") {
+    return (
+      <svg {...common}>
+        <path d="M4 20L16 8" />
+        <path d="M14 4l1.2 2.8L18 8l-2.8 1.2L14 12l-1.2-2.8L10 8l2.8-1.2z" />
       </svg>
     );
   }
@@ -74,7 +71,7 @@ function CardArt({ index }: { index: number }) {
   const shape = index % 3;
   return (
     <div className="deck-art" aria-hidden="true">
-      <span className="deck-art-no">{String(index + 1).padStart(2, "0")}</span>
+      <span className="deck-art-no">{String(index).padStart(2, "0")}</span>
       <svg viewBox="0 0 120 120" className="deck-art-glyph" fill="none" stroke="currentColor" strokeWidth={1.5}>
         {shape === 0 ? (
           <>
@@ -96,60 +93,63 @@ function CardArt({ index }: { index: number }) {
           </>
         )}
       </svg>
-      <span className="deck-art-note">卡片插画占位</span>
+      <span className="deck-art-note">插画占位</span>
     </div>
   );
 }
 
-export interface CardFlowProps {
-  answers: readonly boolean[];
-  onAnswer: (value: boolean) => void;
-  onRestart: () => void;
-}
-
-export function CardFlow({ answers, onAnswer, onRestart }: CardFlowProps) {
-  const index = answers.length;
-  const card = DECK_CARDS[index] ?? null;
+export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRestart }: CardFlowProps) {
+  const index = records.length;
   const { dx, dragging, leaving, commit, handlers } = useSwipeDecision({
     disabled: !card,
-    onDecide: (direction) => onAnswer(direction === "right"),
+    onDecide: (side) => onSwipe(side),
   });
 
   if (!card) return null;
 
-  const stampYes = Math.min(1, Math.max(0, dx / 110));
-  const stampNo = Math.min(1, Math.max(0, -dx / 110));
-  const profile = accumulateProfile(answers);
+  const stampLeft = Math.min(1, Math.max(0, -dx / 110));
+  const stampRight = Math.min(1, Math.max(0, dx / 110));
 
   return (
     <section className="deck-section" aria-labelledby="deck-heading">
       <div className="deck-status">
         <span role="status" aria-live="polite">
-          第 {String(index + 1).padStart(2, "0")} / {String(DECK_CARDS.length).padStart(2, "0")} 张
+          第 {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} 张
         </span>
         <ol className="deck-dots" aria-hidden="true">
-          {DECK_CARDS.map((item: MatchCard, dotIndex: number) => (
+          {Array.from({ length: total }, (_, dotIndex) => (
             <li
-              key={item.id}
+              key={dotIndex}
               className={
                 dotIndex < index ? "deck-dot is-done" : dotIndex === index ? "deck-dot is-current" : "deck-dot"
               }
             />
           ))}
         </ol>
-        <button type="button" className="button-ghost deck-restart" onClick={onRestart}>
-          重新开始
-        </button>
+        <div className="deck-status-actions">
+          <button
+            type="button"
+            className="button-ghost deck-undo"
+            onClick={onUndo}
+            disabled={index === 0 || Boolean(leaving)}
+          >
+            撤回
+          </button>
+          <button type="button" className="button-ghost deck-restart" onClick={onRestart}>
+            重新开始
+          </button>
+        </div>
       </div>
 
-      <div className="deck-meters" aria-label="当前判断画像">
-        {METERS.map(({ key, label }) => {
-          const value = Math.round(profile.anchors[key] * 100);
+      <div className="deck-meters" aria-label="当前状态">
+        {(Object.keys(METER_META) as MeterKey[]).map((key) => {
+          const meta = METER_META[key];
+          const value = meters[key];
           return (
-            <div className="deck-meter" key={key} role="img" aria-label={`${label} ${value}%`}>
+            <div className="deck-meter" key={key} role="img" aria-label={`${meta.label} ${value}%`}>
               <div className="deck-meter-head">
                 <span className="deck-meter-icon">
-                  <MeterIcon anchor={key} />
+                  <MeterIcon icon={meta.icon} />
                 </span>
                 <span className="deck-meter-value">{value}</span>
               </div>
@@ -157,7 +157,7 @@ export function CardFlow({ answers, onAnswer, onRestart }: CardFlowProps) {
                 <span className="deck-meter-fill" style={{ width: `${value}%` }} />
               </span>
               <span className="deck-meter-label" aria-hidden="true">
-                {label}
+                {meta.label}
               </span>
             </div>
           );
@@ -182,29 +182,28 @@ export function CardFlow({ answers, onAnswer, onRestart }: CardFlowProps) {
             {...handlers}
           >
             <div className="deck-card-head">
-              <span className="deck-scene">{card.scene}</span>
-              <span className="deck-tag">占位卡片</span>
+              <span className="deck-scene">{ACT_LABEL[card.act]}</span>
+              <span className="deck-tag">插画占位</span>
             </div>
 
-            <CardArt index={index} />
+            <CardArt index={index + 1} />
 
             <div className="deck-card-body">
               <h2 className="deck-statement" id="deck-heading">
-                {card.statement}
+                {card.prompt}
               </h2>
-              {card.note ? <p className="deck-note">{card.note}</p> : null}
             </div>
 
             <p className="deck-card-foot">
-              <span>← 否</span>
-              <span>是 →</span>
+              <span>← {card.left.label}</span>
+              <span>{card.right.label} →</span>
             </p>
 
-            <span className="deck-stamp deck-stamp-yes" style={{ opacity: stampYes }} aria-hidden="true">
-              是
+            <span className="deck-stamp deck-stamp-yes" style={{ opacity: stampRight }} aria-hidden="true">
+              {card.right.label}
             </span>
-            <span className="deck-stamp deck-stamp-no" style={{ opacity: stampNo }} aria-hidden="true">
-              否
+            <span className="deck-stamp deck-stamp-no" style={{ opacity: stampLeft }} aria-hidden="true">
+              {card.left.label}
             </span>
           </div>
         </div>
@@ -217,7 +216,11 @@ export function CardFlow({ answers, onAnswer, onRestart }: CardFlowProps) {
           onClick={() => commit("left")}
           disabled={Boolean(leaving)}
         >
-          <span className="deck-choice-key">←</span> 否
+          <span className="deck-choice-key">←</span>
+          <span className="deck-choice-text">
+            <span className="deck-choice-main">{card.left.label}</span>
+            <span className="deck-choice-sub">{card.left.detail}</span>
+          </span>
         </button>
         <button
           type="button"
@@ -225,10 +228,14 @@ export function CardFlow({ answers, onAnswer, onRestart }: CardFlowProps) {
           onClick={() => commit("right")}
           disabled={Boolean(leaving)}
         >
-          是 <span className="deck-choice-key">→</span>
+          <span className="deck-choice-text">
+            <span className="deck-choice-main">{card.right.label}</span>
+            <span className="deck-choice-sub">{card.right.detail}</span>
+          </span>
+          <span className="deck-choice-key">→</span>
         </button>
       </div>
-      <p className="deck-hint">拖拽卡片，或按键盘 ← / →，也可以直接点按钮。</p>
+      <p className="deck-hint">拖拽卡片，或按键盘 ← / →，也可以直接点按钮；选错了可以撤回上一张。</p>
     </section>
   );
 }

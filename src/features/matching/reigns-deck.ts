@@ -179,6 +179,49 @@ function applyEffect(state: ReductionState, effect: CardEffect): void {
   });
 }
 
+export interface MeterPreview {
+  /** 应用该选项后，顶部 4 状态条的新值（0–100 整数）。 */
+  next: Record<MeterKey, number>;
+  /** 相对当前 4 状态条的精确整数差值（正数加点、负数扣减、0 无变化）。 */
+  delta: Record<MeterKey, number>;
+}
+
+/**
+ * 预测对当前状态应用某选项效果后，顶部 4 状态条的新值与精确差值。
+ * 与 `reduceSwipesToMatchInput` 共用同一套钳位与投影规则，保证滑动未松手时的预览值与松手后 100% 一致。
+ */
+export function previewMeterDelta(
+  current: Pick<StudentMatchInput, "prediger" | "anchors">,
+  effect: CardEffect,
+): MeterPreview {
+  const before = projectMeters(current.prediger, current.anchors);
+  const nextPrediger: PredigerCoord = effect.predigerDelta
+    ? {
+        x: clamp(current.prediger.x + (effect.predigerDelta.x ?? 0), -1, 1),
+        y: clamp(current.prediger.y + (effect.predigerDelta.y ?? 0), -1, 1),
+      }
+    : { ...current.prediger };
+
+  const nextAnchors: ScheinAnchorVector = { ...current.anchors };
+  if (effect.anchorDelta) {
+    for (const [key, delta] of Object.entries(effect.anchorDelta)) {
+      const anchor = key as ScheinAnchorKey;
+      nextAnchors[anchor] = clamp(nextAnchors[anchor] + (delta ?? 0), ANCHOR_MIN, ANCHOR_MAX);
+    }
+  }
+
+  const next = projectMeters(nextPrediger, nextAnchors);
+  return {
+    next,
+    delta: {
+      hardcore: next.hardcore - before.hardcore,
+      explore: next.explore - before.explore,
+      craft: next.craft - before.craft,
+      steady: next.steady - before.steady,
+    },
+  };
+}
+
 /**
  * 把一串滑动记录归约为模型输入 + 轨迹 + 状态条。
  *

@@ -304,6 +304,7 @@ export function StudentWorkspace({
               }
             }}
             onOpenDirectory={() => setView("mentor-rag")}
+            onOpenProfileWorkbench={() => setView("profile-model")}
           />
         ) : view === "profile-model" ? (
           <ModelProfileWorkbench

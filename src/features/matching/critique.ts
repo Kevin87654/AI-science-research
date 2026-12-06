@@ -21,6 +21,11 @@ export const CRITIQUES: readonly CritiqueSpec[] = [
   { key: "inspiration", label: "想换一批跨界方向", hint: "从灵感池换一个高潜方向" },
 ];
 
+/** 纯画像偏好微调胶囊（跨界抽签由常驻 3D D20「灵感暴击」承载，避免重复入口）。 */
+export const PREFERENCE_CRITIQUES: readonly CritiqueSpec[] = CRITIQUES.filter(
+  (item) => item.key !== "inspiration",
+);
+
 const ANCHOR_MIN = 0.05;
 const ANCHOR_MAX = 0.95;
 

@@ -6,6 +6,7 @@ import {
   ANCHOR_MIN,
   METER_META,
   METER_WEIGHTS,
+  previewMeterDelta,
   projectMeters,
   reduceSwipesToMatchInput,
   type DeckCard,
@@ -204,5 +205,20 @@ test("状态条投影：权重行合计为 1，四个方向都能到 0 / 100 且
 
   for (const value of Object.values(projectMeters({ x: 3, y: -3 }, ones))) {
     assert.ok(value >= 0 && value <= 100, `状态条越界：${value}`);
+  }
+});
+
+test("previewMeterDelta：预览新值与差值与真实提交后的 reduceSwipesToMatchInput 完全一致", () => {
+  const before = reduceSwipesToMatchInput([], CARDS);
+  for (const card of CARDS) {
+    for (const side of ["left", "right"] as const) {
+      const option = side === "left" ? card.left : card.right;
+      const preview = previewMeterDelta(before.input, option.effect);
+      const committed = reduceSwipesToMatchInput([{ cardId: card.id, side }], CARDS);
+      assert.deepEqual(preview.next, committed.meters);
+      for (const key of Object.keys(METER_META) as MeterKey[]) {
+        assert.equal(preview.delta[key], committed.meters[key] - before.meters[key]);
+      }
+    }
   }
 });

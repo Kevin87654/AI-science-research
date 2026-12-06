@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { ScheinAnchorVector, StudentMatchInput } from "../../contracts/matching-model.ts";
-import { applyCritique, CRITIQUES } from "./critique.ts";
+import { applyCritique, CRITIQUES, PREFERENCE_CRITIQUES } from "./critique.ts";
+import { pickInspirationDirection } from "./inspiration-pick.ts";
 
 const BASE_ANCHORS: ScheinAnchorVector = {
   TF: 0.6, CH: 0.55, EC: 0.5, SE: 0.5, SV: 0.5, AU: 0.5, LS: 0.4, GM: 0.5,
@@ -70,4 +71,19 @@ test("越界时坐标与锚点都被钳位；灵感胶囊不画像微调", () =>
 
   const inspiration = applyCritique(extreme, "inspiration");
   assert.equal(inspiration, extreme, "灵感胶囊交给调用方换方向，不在这里改输入");
+});
+
+test("PREFERENCE_CRITIQUES 仅保留三枚偏好微调胶囊，不含灵感暴击", () => {
+  assert.deepEqual(
+    PREFERENCE_CRITIQUES.map((item) => item.key),
+    ["internship", "product", "frontier"],
+  );
+});
+
+test("pickInspirationDirection 支持排除当前方向，避免连抽重复", () => {
+  assert.equal(pickInspirationDirection([]), null);
+  assert.equal(pickInspirationDirection(["hci"], "hci"), "hci");
+  for (let i = 0; i < 20; i += 1) {
+    assert.equal(pickInspirationDirection(["hci", "vision"], "hci"), "vision");
+  }
 });

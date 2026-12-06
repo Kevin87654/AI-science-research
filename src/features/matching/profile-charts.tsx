@@ -8,7 +8,7 @@
  * 3. `AhpDonutChart` / `AnchorTierBarChart` / `TopsisTrackChart`：算法白盒透视可视化组件。
  */
 import { useId, useRef, useState } from "react";
-import type { PointerEvent, WheelEvent } from "react";
+import type { PointerEvent, ReactNode, WheelEvent } from "react";
 
 import type {
   EnrichedMentorProfile,
@@ -46,7 +46,14 @@ export interface PredigerStarMapProps {
   topMatches: readonly MentorMatchResult[];
   selectedMentorId: string | null;
   onSelectMentor: (mentorId: string) => void;
-  onPickCoord: (coord: PredigerCoord) => void;
+  /** 可选：提供时显示「开启坐标移动」开关，缺省则为只读浏览模式。 */
+  onPickCoord?: (coord: PredigerCoord) => void;
+  /** 可选：在只读模式下替换工具栏左侧区域（如全院 / 当前方向切换胶囊）。 */
+  toolbarLeft?: ReactNode;
+  /** 可选：王权 13 步探索轨迹折线，叠画在星图坐标系内。 */
+  trajectory?: readonly PredigerCoord[];
+  /** 可选：自定义图例右侧操作提示。 */
+  legendHint?: string;
 }
 
 const STAR_W = 980;
@@ -248,9 +255,13 @@ export function PredigerStarMap({
   selectedMentorId,
   onSelectMentor,
   onPickCoord,
+  toolbarLeft,
+  trajectory,
+  legendHint,
 }: PredigerStarMapProps) {
   const clipId = useId();
   const [allowMoveCoord, setAllowMoveCoord] = useState(false);
+  const canMoveCoord = Boolean(onPickCoord) && allowMoveCoord;
   const [camera, setCamera] = useState<CameraState>({
     mode: "follow",
     zoom: DEFAULT_FOCUS_ZOOM,
@@ -343,7 +354,7 @@ export function PredigerStarMap({
     const svgEl = event.currentTarget;
     svgEl.setPointerCapture(event.pointerId);
 
-    if (allowMoveCoord) {
+    if (canMoveCoord && onPickCoord) {
       // 坐标移动模式下先锁定当前视野中心，防止拖点时画布跟着跳动
       setCamera((prev) => {
         if (prev.mode === "free") return prev;
@@ -381,7 +392,7 @@ export function PredigerStarMap({
     if (!drag || drag.pointerId !== event.pointerId) return;
 
     const svgEl = event.currentTarget;
-    if (drag.kind === "move-coord") {
+    if (drag.kind === "move-coord" && onPickCoord) {
       drag.moved = true;
       onPickCoord(clientToData(event.clientX, event.clientY, svgEl));
       return;
@@ -433,7 +444,7 @@ export function PredigerStarMap({
   const axisX = projectX(0, view);
   const axisY = projectY(0, view);
 
-  const svgCursorClass = allowMoveCoord
+  const svgCursorClass = canMoveCoord
     ? styles.starSvgMove
     : isDragging
       ? styles.starSvgGrabbing
@@ -441,22 +452,30 @@ export function PredigerStarMap({
 
   const isFocusedView = camera.mode === "follow" && camera.zoom >= 1.8;
   const isOverview = camera.zoom <= 1.01;
+  const hasTrajectory = Boolean(trajectory && trajectory.length >= 2);
+  const trajectoryPoints = hasTrajectory
+    ? trajectory!.map((pt) => `${projectX(pt.x, view).toFixed(1)},${projectY(pt.y, view).toFixed(1)}`).join(" ")
+    : "";
 
   return (
     <div className={styles.chartFrame}>
-      {/* 星图顶部交互工具栏：坐标移动开关 + 聚焦/缩放控制 */}
+      {/* 星图顶部交互工具栏：坐标移动开关 / 自定义左侧控件 + 聚焦/缩放控制 */}
       <div className={styles.mapToolbar}>
-        <label
-          className={`${styles.mapModeToggle} ${allowMoveCoord ? styles.mapModeToggleActive : ""}`}
-        >
-          <input
-            type="checkbox"
-            className={styles.checkboxInput}
-            checked={allowMoveCoord}
-            onChange={(event) => setAllowMoveCoord(event.target.checked)}
-          />
-          <span>开启坐标移动（勾选后点击/拖拽可直接移动你的坐标）</span>
-        </label>
+        {onPickCoord ? (
+          <label
+            className={`${styles.mapModeToggle} ${allowMoveCoord ? styles.mapModeToggleActive : ""}`}
+          >
+            <input
+              type="checkbox"
+              className={styles.checkboxInput}
+              checked={allowMoveCoord}
+              onChange={(event) => setAllowMoveCoord(event.target.checked)}
+            />
+            <span>开启坐标移动（勾选后点击/拖拽可直接移动你的坐标）</span>
+          </label>
+        ) : (
+          <div>{toolbarLeft ?? null}</div>
+        )}
 
         <div className={styles.mapZoomGroup} aria-label="星图视野缩放控制">
           <button
@@ -815,6 +834,29 @@ export function PredigerStarMap({
             );
           })}
 
+          {/* 可选：王权 13 步探索轨迹折线 */}
+          {hasTrajectory && trajectory ? (
+            <g pointerEvents="none">
+              <polyline
+                points={trajectoryPoints}
+                fill="none"
+                stroke="#c9931c"
+                strokeWidth={2.2}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                opacity={0.78}
+              />
+              <circle
+                cx={projectX(trajectory[0].x, view)}
+                cy={projectY(trajectory[0].y, view)}
+                r={4.2}
+                fill="#ffffff"
+                stroke="#0b0d10"
+                strokeWidth={1.4}
+              />
+            </g>
+          ) : null}
+
           {/* 手动微调后标出自动测算原位 */}
           {isOverridden ? (
             <g>
@@ -872,10 +914,19 @@ export function PredigerStarMap({
           />
           全院其余有效导师（共 {mentors.length} 位）
         </span>
+        {hasTrajectory ? (
+          <span className={styles.legendItem}>
+            <span
+              className={styles.legendSwatch}
+              style={{ background: "#c9931c", borderColor: "#c9931c", height: 3 }}
+            />
+            探索轨迹（{Math.max(0, (trajectory?.length ?? 1) - 1)} 步）
+          </span>
+        ) : null}
         <span className={styles.legendStatus}>
-          {allowMoveCoord
+          {canMoveCoord
             ? "移动坐标模式：点击或拖动星图调整你的位置"
-            : "浏览模式：按住鼠标左键拖动平移视野，点击导师点切换对比"}
+            : legendHint ?? "浏览模式：按住鼠标左键拖动平移视野，点击导师点切换对比"}
         </span>
       </div>
     </div>

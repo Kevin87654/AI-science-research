@@ -23,7 +23,7 @@
  * 无障碍：整个舞台是一个 `<button>`，键盘可投；骰子 `aria-hidden`，结果由旁边
  * `role="status"` 播报。`prefers-reduced-motion` 下不播动画，直接摆出结果。
  */
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 
 import {
   D20_FACES,
@@ -56,6 +56,16 @@ export interface DiceRollProps {
   previewFace: number | null;
   disabled: boolean;
   rolling: boolean;
+  /** 可选按钮 ID（默认 `interest-dice-roll`）。 */
+  id?: string;
+  /** 紧凑模式：用于结算页「微调与灵感探索」常驻小舞台。 */
+  compact?: boolean;
+  /** 供外部 CTA 按钮（如「摇一次灵感暴击」）触发同一次物理翻滚。 */
+  buttonRef?: Ref<HTMLButtonElement>;
+  /** 自定义待投掷提示文案。 */
+  idleHint?: string;
+  /** 自定义已落面提示文案。 */
+  landedHint?: (directionName: string) => string;
   /**
    * 点击骰子时调用。父组件在这里决定这一轮的结果，并把骰面**返回**给骰子：
    * 骰子用它算终点姿态。父组件内部照常更新自己的结果状态。
@@ -65,7 +75,19 @@ export interface DiceRollProps {
   onSettled: () => void;
 }
 
-export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, onSettled }: DiceRollProps) {
+export function DiceRoll({
+  face,
+  previewFace,
+  disabled,
+  rolling,
+  id = "interest-dice-roll",
+  compact = false,
+  buttonRef,
+  idleHint,
+  landedHint,
+  onRequestRoll,
+  onSettled,
+}: DiceRollProps) {
   const [reduceMotion, setReduceMotion] = useState(false);
   const dieRef = useRef<HTMLSpanElement | null>(null);
   const quatRef = useRef<Quat>(IDLE_QUATERNION);
@@ -133,6 +155,7 @@ export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, 
 
     /* 先拿到结果，再启动动画：终点姿态和父组件的状态来自同一个骰面。 */
     const nextFace = onRequestRoll();
+    if (!Number.isInteger(nextFace) || nextFace < 1 || nextFace > 20) return;
     const target = quatFromMat3(rotationForFace(faceByNumber(nextFace)));
 
     if (reduceMotion) {
@@ -189,9 +212,10 @@ export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, 
 
   return (
     <button
+      ref={buttonRef}
       type="button"
-      id="interest-dice-roll"
-      className="dice-stage"
+      id={id}
+      className={compact ? "dice-stage dice-stage-compact" : "dice-stage"}
       data-state={state}
       onClick={handleClick}
       aria-disabled={rolling || disabled}
@@ -200,7 +224,7 @@ export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, 
           ? "骰子滚动中"
           : landedName
             ? `再投一次 D20 兴趣骰，当前朝上的面是「${landedName}」`
-            : "投掷并揭晓"
+            : idleHint ?? "投掷并揭晓"
       }
     >
       <span className="dice-aura" aria-hidden="true">
@@ -255,8 +279,12 @@ export function DiceRoll({ face, previewFace, disabled, rolling, onRequestRoll, 
         {rolling
           ? "骰子在滚……"
           : landedName
-            ? `${landedName} 朝上 · 点击再投`
-            : disabled ? "先分配兴趣点" : "投掷并揭晓"}
+            ? landedHint
+              ? landedHint(landedName)
+              : `${landedName} 朝上 · 点击再投`
+            : disabled
+              ? "暂不可投掷"
+              : idleHint ?? "投掷并揭晓"}
       </span>
     </button>
   );

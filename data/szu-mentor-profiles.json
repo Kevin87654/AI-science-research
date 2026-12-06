@@ -1,0 +1,7161 @@
+{
+  "schemaVersion": "1.1.0",
+  "generatedAt": "2026-12-06",
+  "sourceSummary": "由公开目录与本地深度总表离线脱敏融合生成（仅保留数学特征与客观标签，不含办公电话或未授权原文）",
+  "stats": {
+    "totalRecords": 163,
+    "eligibleCount": 141,
+    "confirmRequiredCount": 9,
+    "excludedCount": 13,
+    "l2ConfidenceCount": 146,
+    "l1ConfidenceCount": 4
+  },
+  "profiles": [
+    {
+      "mentorId": "szu-cs-huang-hui",
+      "name": "黄惠",
+      "title": "讲席教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.35,
+        "y": 0.7
+      },
+      "anchors": {
+        "TF": 0.955,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.28,
+        "SV": 0.65,
+        "AU": 0.785,
+        "LS": 0.1,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": true
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网明示高强度投入"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-guoliang",
+      "name": "陈国良",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "高性能计算"
+      ],
+      "prediger": {
+        "x": -0.82,
+        "y": 0.16
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.525,
+        "SE": 0.36,
+        "SV": 0.54,
+        "AU": 0.55,
+        "LS": 0.16,
+        "GM": 0.48
+      },
+      "baseAccessibilityScore": 0.8,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liang-zhongming",
+      "name": "梁中明",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "embodied",
+        "network",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "无线网络与移动系统",
+        "车联网"
+      ],
+      "prediger": {
+        "x": -0.6833,
+        "y": 0.188
+      },
+      "anchors": {
+        "TF": 0.9627,
+        "CH": 0.8687,
+        "EC": 0.65,
+        "SE": 0.42,
+        "SV": 0.4967,
+        "AU": 0.6167,
+        "LS": 0.284,
+        "GM": 0.4833
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yu-fei",
+      "name": "YU FEI",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "embodied",
+        "network"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "自主机器智能",
+        "具身智能",
+        "信息网络"
+      ],
+      "prediger": {
+        "x": -0.75,
+        "y": 0.4
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.96,
+        "EC": 0.65,
+        "SE": 0.34,
+        "SV": 0.475,
+        "AU": 0.625,
+        "LS": 0.23,
+        "GM": 0.475
+      },
+      "baseAccessibilityScore": 0.5,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ming-zhong",
+      "name": "明仲",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "se"
+      ],
+      "acmCategories": [
+        "SE"
+      ],
+      "rawDirections": [
+        "软件工程"
+      ],
+      "prediger": {
+        "x": 0.22,
+        "y": -0.312
+      },
+      "anchors": {
+        "TF": 0.856,
+        "CH": 0.712,
+        "EC": 0.765,
+        "SE": 0.85,
+        "SV": 0.67,
+        "AU": 0.58,
+        "LS": 0.744,
+        "GM": 0.97
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-liang-jie",
+      "name": "张良杰",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ai",
+        "se"
+      ],
+      "acmCategories": [
+        "CM",
+        "SE"
+      ],
+      "rawDirections": [
+        "服务计算",
+        "人工智能",
+        "AIGC"
+      ],
+      "prediger": {
+        "x": 0.02,
+        "y": 0.47
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9133,
+        "EC": 0.98,
+        "SE": 0.6567,
+        "SV": 0.6567,
+        "AU": 0.7933,
+        "LS": 0.4,
+        "GM": 0.81
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-huang-zhe-xue",
+      "name": "黄哲学",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "大数据领域"
+      ],
+      "prediger": {
+        "x": -0.15,
+        "y": 0.124
+      },
+      "anchors": {
+        "TF": 0.868,
+        "CH": 0.856,
+        "EC": 0.55,
+        "SE": 0.62,
+        "SV": 0.55,
+        "AU": 0.65,
+        "LS": 0.562,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-jiang-jian-min",
+      "name": "江健民",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "多媒体及其机器学习"
+      ],
+      "prediger": {
+        "x": 0.35,
+        "y": 0.504
+      },
+      "anchors": {
+        "TF": 0.788,
+        "CH": 0.796,
+        "EC": 0.895,
+        "SE": 0.545,
+        "SV": 0.685,
+        "AU": 0.825,
+        "LS": 0.597,
+        "GM": 0.515
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-mao-rui",
+      "name": "毛睿",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "通用大数据处理"
+      ],
+      "prediger": {
+        "x": -0.105,
+        "y": 0.088
+      },
+      "anchors": {
+        "TF": 0.911,
+        "CH": 0.832,
+        "EC": 0.61,
+        "SE": 0.6,
+        "SV": 0.67,
+        "AU": 0.65,
+        "LS": 0.494,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-jia-sen",
+      "name": "贾森",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "多模态大模型"
+      ],
+      "prediger": {
+        "x": 0.025,
+        "y": 0.965
+      },
+      "anchors": {
+        "TF": 0.865,
+        "CH": 0.98,
+        "EC": 0.935,
+        "SE": 0.325,
+        "SV": 0.59,
+        "AU": 0.85,
+        "LS": 0.35,
+        "GM": 0.475
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-yi",
+      "name": "王毅",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "chip"
+      ],
+      "acmCategories": [
+        "HW"
+      ],
+      "rawDirections": [
+        "智能芯片的存储管理"
+      ],
+      "prediger": {
+        "x": -1,
+        "y": 0.31
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.55,
+        "SE": 0.38,
+        "SV": 0.34,
+        "AU": 0.59,
+        "LS": 0.12,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": true,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密",
+        "官网欢迎本科生",
+        "欢迎大三提前进组"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-cui-lai-zhong",
+      "name": "崔来中",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "network"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "计算机网络"
+      ],
+      "prediger": {
+        "x": -0.65,
+        "y": 0.01
+      },
+      "anchors": {
+        "TF": 0.92,
+        "CH": 0.86,
+        "EC": 0.48,
+        "SE": 0.56,
+        "SV": 0.48,
+        "AU": 0.55,
+        "LS": 0.48,
+        "GM": 0.665
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-hu-rui-zhen",
+      "name": "胡瑞珍",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.15,
+        "y": 0.84
+      },
+      "anchors": {
+        "TF": 0.9,
+        "CH": 0.88,
+        "EC": 0.98,
+        "SE": 0.29,
+        "SV": 0.45,
+        "AU": 0.8,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wu-xiao-qun",
+      "name": "吴晓群",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "智能系统与复杂网络"
+      ],
+      "prediger": {
+        "x": -0.35,
+        "y": 0.385
+      },
+      "anchors": {
+        "TF": 0.9,
+        "CH": 0.92,
+        "EC": 0.59,
+        "SE": 0.495,
+        "SV": 0.53,
+        "AU": 0.635,
+        "LS": 0.45,
+        "GM": 0.745
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-zi-nan",
+      "name": "陈梓楠",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "database"
+      ],
+      "acmCategories": [
+        "CM",
+        "IS"
+      ],
+      "rawDirections": [
+        "数据科学",
+        "大数据管理"
+      ],
+      "prediger": {
+        "x": -0.055,
+        "y": -0.165
+      },
+      "anchors": {
+        "TF": 0.91,
+        "CH": 0.84,
+        "EC": 0.57,
+        "SE": 0.61,
+        "SV": 0.62,
+        "AU": 0.625,
+        "LS": 0.635,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-qi-hua",
+      "name": "周祺华",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "embodied"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO"
+      ],
+      "rawDirections": [
+        "边缘具身智能",
+        "端侧大模型"
+      ],
+      "prediger": {
+        "x": -0.41,
+        "y": 1
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.945,
+        "SE": 0.26,
+        "SV": 0.535,
+        "AU": 0.86,
+        "LS": 0.21,
+        "GM": 0.425
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密",
+        "生成式/原型创作",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-chao-qi",
+      "name": "陈超奇",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "机器学习"
+      ],
+      "prediger": {
+        "x": -0.215,
+        "y": 0.23
+      },
+      "anchors": {
+        "TF": 0.965,
+        "CH": 0.88,
+        "EC": 0.68,
+        "SE": 0.56,
+        "SV": 0.63,
+        "AU": 0.705,
+        "LS": 0.43,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-tian-yu",
+      "name": "王天雨",
+      "title": "特聘教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "chip"
+      ],
+      "acmCategories": [
+        "HW"
+      ],
+      "rawDirections": [
+        "存储系统与体系结构"
+      ],
+      "prediger": {
+        "x": -1,
+        "y": 0.26
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.695,
+        "SE": 0.44,
+        "SV": 0.34,
+        "AU": 0.575,
+        "LS": 0.1,
+        "GM": 0.465
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-xi-zhao",
+      "name": "王熙照",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "机器学习",
+        "不确定性建模"
+      ],
+      "prediger": {
+        "x": 0.01,
+        "y": 0.052
+      },
+      "anchors": {
+        "TF": 0.844,
+        "CH": 0.808,
+        "EC": 0.61,
+        "SE": 0.62,
+        "SV": 0.71,
+        "AU": 0.65,
+        "LS": 0.586,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-xuan",
+      "name": "杨烜",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "图像处理"
+      ],
+      "prediger": {
+        "x": -0.115,
+        "y": 0.4
+      },
+      "anchors": {
+        "TF": 0.835,
+        "CH": 0.72,
+        "EC": 0.795,
+        "SE": 0.62,
+        "SV": 0.74,
+        "AU": 0.65,
+        "LS": 0.42,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yan-qiao",
+      "name": "闫巧",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "security"
+      ],
+      "acmCategories": [
+        "SEC"
+      ],
+      "rawDirections": [
+        "网络安全"
+      ],
+      "prediger": {
+        "x": -0.565,
+        "y": -0.318
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.888,
+        "EC": 0.64,
+        "SE": 0.61,
+        "SV": 0.71,
+        "AU": 0.65,
+        "LS": 0.436,
+        "GM": 0.52
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-jian-yong",
+      "name": "陈剑勇",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "金融科技"
+      ],
+      "prediger": {
+        "x": -0.01,
+        "y": 0.729
+      },
+      "anchors": {
+        "TF": 0.933,
+        "CH": 0.98,
+        "EC": 0.725,
+        "SE": 0.505,
+        "SV": 0.79,
+        "AU": 0.72,
+        "LS": 0.482,
+        "GM": 0.54
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-huang-qiang",
+      "name": "黄强",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "chip"
+      ],
+      "acmCategories": [
+        "HW"
+      ],
+      "rawDirections": [
+        "嵌入式系统"
+      ],
+      "prediger": {
+        "x": -1,
+        "y": -0.15
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.79,
+        "EC": 0.65,
+        "SE": 0.62,
+        "SV": 0.34,
+        "AU": 0.52,
+        "LS": 0.18,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lu-ke-zhong",
+      "name": "陆克中",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "hpc",
+        "network",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "大数据计算理论",
+        "并行与分布式计算",
+        "无线传感器网络"
+      ],
+      "prediger": {
+        "x": -0.685,
+        "y": -0.2
+      },
+      "anchors": {
+        "TF": 0.905,
+        "CH": 0.7125,
+        "EC": 0.5325,
+        "SE": 0.675,
+        "SV": 0.4575,
+        "AU": 0.5875,
+        "LS": 0.4175,
+        "GM": 0.68
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhu-ying-ying",
+      "name": "朱映映",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ml",
+        "ai",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "计算机视觉",
+        "多媒体大数据挖掘"
+      ],
+      "prediger": {
+        "x": 0.1125,
+        "y": 0.45
+      },
+      "anchors": {
+        "TF": 0.94,
+        "CH": 0.88,
+        "EC": 0.98,
+        "SE": 0.725,
+        "SV": 0.6325,
+        "AU": 0.805,
+        "LS": 0.5375,
+        "GM": 0.47
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lai-zhi-hui",
+      "name": "赖志辉",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉与模式识别"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0.516
+      },
+      "anchors": {
+        "TF": 0.832,
+        "CH": 0.804,
+        "EC": 0.795,
+        "SE": 0.54,
+        "SV": 0.78,
+        "AU": 0.65,
+        "LS": 0.448,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-pan-wei-ke",
+      "name": "潘微科",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "recsys",
+        "ai"
+      ],
+      "acmCategories": [
+        "IS",
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "推荐系统"
+      ],
+      "prediger": {
+        "x": 0.4,
+        "y": -0.045
+      },
+      "anchors": {
+        "TF": 0.805,
+        "CH": 0.66,
+        "EC": 0.825,
+        "SE": 0.815,
+        "SV": 0.765,
+        "AU": 0.66,
+        "LS": 0.62,
+        "GM": 0.745
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wu-hui-si",
+      "name": "吴惠思",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": 0.04,
+        "y": 0.55
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9,
+        "EC": 0.98,
+        "SE": 0.66,
+        "SV": 0.82,
+        "AU": 0.75,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-fei",
+      "name": "陈飞",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "security"
+      ],
+      "acmCategories": [
+        "SEC"
+      ],
+      "rawDirections": [
+        "数据隐私与保护"
+      ],
+      "prediger": {
+        "x": -0.6,
+        "y": -0.388
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.948,
+        "EC": 0.7,
+        "SE": 0.75,
+        "SV": 0.71,
+        "AU": 0.7,
+        "LS": 0.516,
+        "GM": 0.52
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-xiao-jun",
+      "name": "陈小军",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "大数据",
+        "人工智能"
+      ],
+      "prediger": {
+        "x": 0.02,
+        "y": 0.59
+      },
+      "anchors": {
+        "TF": 0.88,
+        "CH": 0.93,
+        "EC": 0.83,
+        "SE": 0.525,
+        "SV": 0.685,
+        "AU": 0.835,
+        "LS": 0.585,
+        "GM": 0.475
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-du-zhi-hua",
+      "name": "杜智华",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "biomed"
+      ],
+      "acmCategories": [
+        "APP"
+      ],
+      "rawDirections": [
+        "生物信息与智能计算"
+      ],
+      "prediger": {
+        "x": 0.66,
+        "y": 0.274
+      },
+      "anchors": {
+        "TF": 0.893,
+        "CH": 0.906,
+        "EC": 0.78,
+        "SE": 0.63,
+        "SV": 0.98,
+        "AU": 0.67,
+        "LS": 0.532,
+        "GM": 0.42
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lin-qiu-zhen",
+      "name": "林秋镇",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "security",
+        "optimize"
+      ],
+      "acmCategories": [
+        "SEC",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "人工智能安全",
+        "强化学习"
+      ],
+      "prediger": {
+        "x": -0.29,
+        "y": 0.242
+      },
+      "anchors": {
+        "TF": 0.964,
+        "CH": 0.98,
+        "EC": 0.655,
+        "SE": 0.6,
+        "SV": 0.795,
+        "AU": 0.735,
+        "LS": 0.596,
+        "GM": 0.55
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liao-hao",
+      "name": "廖好",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "复杂性科学与人工智能"
+      ],
+      "prediger": {
+        "x": -0.045,
+        "y": 0.65
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.68,
+        "SV": 0.66,
+        "AU": 0.82,
+        "LS": 0.38,
+        "GM": 0.685
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-lu",
+      "name": "王璐",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "可穿戴计算"
+      ],
+      "prediger": {
+        "x": -0.445,
+        "y": 0.016
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.809,
+        "EC": 0.775,
+        "SE": 0.715,
+        "SV": 0.54,
+        "AU": 0.66,
+        "LS": 0.328,
+        "GM": 0.615
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-xu",
+      "name": "王旭",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "embodied",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "具身智能",
+        "3D视觉",
+        "图像视频通信"
+      ],
+      "prediger": {
+        "x": -0.5267,
+        "y": 0.1493
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.844,
+        "EC": 0.8333,
+        "SE": 0.72,
+        "SV": 0.6567,
+        "AU": 0.6833,
+        "LS": 0.3613,
+        "GM": 0.5483
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhong-sheng-hua",
+      "name": "钟圣华",
+      "title": "教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "hci",
+        "biomed"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC",
+        "APP"
+      ],
+      "rawDirections": [
+        "脑机接口",
+        "多模态大模型"
+      ],
+      "prediger": {
+        "x": 0.7233,
+        "y": 0.5913
+      },
+      "anchors": {
+        "TF": 0.8427,
+        "CH": 0.8687,
+        "EC": 0.98,
+        "SE": 0.56,
+        "SV": 0.98,
+        "AU": 0.8333,
+        "LS": 0.464,
+        "GM": 0.4833
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lei-hai-jun",
+      "name": "雷海军",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ml",
+        "ai",
+        "hpc",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "图像处理",
+        "大数据",
+        "物联网",
+        "高性能计算"
+      ],
+      "prediger": {
+        "x": -0.42,
+        "y": -0.05
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.708,
+        "EC": 0.799,
+        "SE": 0.756,
+        "SV": 0.614,
+        "AU": 0.694,
+        "LS": 0.378,
+        "GM": 0.571
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-luo-qiu-ming",
+      "name": "罗秋明",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "高性能计算"
+      ],
+      "prediger": {
+        "x": -0.9,
+        "y": 0.056
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.904,
+        "EC": 0.605,
+        "SE": 0.48,
+        "SV": 0.46,
+        "AU": 0.62,
+        "LS": 0.208,
+        "GM": 0.63
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yin-jian-fei",
+      "name": "尹剑飞",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "wireless",
+        "se",
+        "optimize"
+      ],
+      "acmCategories": [
+        "NET",
+        "SE",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "工业物联网",
+        "优化算法",
+        "软件工程"
+      ],
+      "prediger": {
+        "x": -0.23,
+        "y": -0.1573
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.7673,
+        "EC": 0.8967,
+        "SE": 0.8333,
+        "SV": 0.75,
+        "AU": 0.7433,
+        "LS": 0.508,
+        "GM": 0.8533
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liang-zheng-ping",
+      "name": "梁正平",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "机器视觉"
+      ],
+      "prediger": {
+        "x": -0.005,
+        "y": 0.456
+      },
+      "anchors": {
+        "TF": 0.972,
+        "CH": 0.844,
+        "EC": 0.98,
+        "SE": 0.705,
+        "SV": 0.7,
+        "AU": 0.845,
+        "LS": 0.458,
+        "GM": 0.425
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-cai-ye",
+      "name": "蔡晔",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "chip"
+      ],
+      "acmCategories": [
+        "CM",
+        "HW"
+      ],
+      "rawDirections": [
+        "处理器芯片设计",
+        "人工智能",
+        "电子设计自动化"
+      ],
+      "prediger": {
+        "x": -0.55,
+        "y": 0.035
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.78,
+        "EC": 0.79,
+        "SE": 0.74,
+        "SV": 0.56,
+        "AU": 0.62,
+        "LS": 0.28,
+        "GM": 0.61
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chu-ying",
+      "name": "储颖",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "图像质量评价",
+        "图像增强",
+        "图像识别"
+      ],
+      "prediger": {
+        "x": 0.04,
+        "y": 0.428
+      },
+      "anchors": {
+        "TF": 0.926,
+        "CH": 0.852,
+        "EC": 0.89,
+        "SE": 0.64,
+        "SV": 0.82,
+        "AU": 0.65,
+        "LS": 0.424,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-feng-yu-hong",
+      "name": "冯禹洪",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "并行分布式计算"
+      ],
+      "prediger": {
+        "x": -1,
+        "y": -0.39
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.79,
+        "EC": 0.57,
+        "SE": 0.81,
+        "SV": 0.34,
+        "AU": 0.55,
+        "LS": 0.3,
+        "GM": 0.7
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lu-ya-hui",
+      "name": "卢亚辉",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "大数据分析与应用"
+      ],
+      "prediger": {
+        "x": -0.14,
+        "y": 0.016
+      },
+      "anchors": {
+        "TF": 0.902,
+        "CH": 0.784,
+        "EC": 0.61,
+        "SE": 0.68,
+        "SV": 0.67,
+        "AU": 0.65,
+        "LS": 0.498,
+        "GM": 0.67
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-jun-jie",
+      "name": "李俊杰",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "nlp",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "智慧海关",
+        "自然语言处理",
+        "量化交易"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": 0.45
+      },
+      "anchors": {
+        "TF": 0.845,
+        "CH": 0.785,
+        "EC": 0.775,
+        "SE": 0.73,
+        "SV": 0.785,
+        "AU": 0.72,
+        "LS": 0.6,
+        "GM": 0.53
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-du-wen-feng",
+      "name": "杜文峰",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "ai",
+        "hpc",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "分布式智能计算",
+        "联邦机器学习",
+        "模型优化"
+      ],
+      "prediger": {
+        "x": -0.3625,
+        "y": 0.01
+      },
+      "anchors": {
+        "TF": 0.915,
+        "CH": 0.77,
+        "EC": 0.6575,
+        "SE": 0.8175,
+        "SV": 0.5075,
+        "AU": 0.66,
+        "LS": 0.5475,
+        "GM": 0.7225
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-yan-ran",
+      "name": "李炎然",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "紧框架理论分析",
+        "图像分析与处理"
+      ],
+      "prediger": {
+        "x": -0.08,
+        "y": 0.54
+      },
+      "anchors": {
+        "TF": 0.935,
+        "CH": 0.9,
+        "EC": 0.825,
+        "SE": 0.57,
+        "SV": 0.7,
+        "AU": 0.65,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wu-ding-ming",
+      "name": "吴定明",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "数据智能"
+      ],
+      "prediger": {
+        "x": -0.03,
+        "y": -0.3
+      },
+      "anchors": {
+        "TF": 0.865,
+        "CH": 0.67,
+        "EC": 0.695,
+        "SE": 0.89,
+        "SV": 0.67,
+        "AU": 0.7,
+        "LS": 0.71,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xiao-zhi-jiao",
+      "name": "肖志娇",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "cloud",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CSO",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "云计算",
+        "强化学习",
+        "进化计算"
+      ],
+      "prediger": {
+        "x": -0.5,
+        "y": -0.09
+      },
+      "anchors": {
+        "TF": 0.95,
+        "CH": 0.735,
+        "EC": 0.725,
+        "SE": 0.86,
+        "SV": 0.5,
+        "AU": 0.71,
+        "LS": 0.61,
+        "GM": 0.835
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xu-zhi-wu",
+      "name": "许智武",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "se"
+      ],
+      "acmCategories": [
+        "SE"
+      ],
+      "rawDirections": [
+        "程序分析和验证",
+        "软件测试"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": -0.434
+      },
+      "anchors": {
+        "TF": 0.832,
+        "CH": 0.604,
+        "EC": 0.72,
+        "SE": 0.84,
+        "SV": 0.55,
+        "AU": 0.58,
+        "LS": 0.728,
+        "GM": 0.935
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-feng",
+      "name": "刘凤",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "生物特征识别"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.352
+      },
+      "anchors": {
+        "TF": 0.929,
+        "CH": 0.828,
+        "EC": 0.82,
+        "SE": 0.69,
+        "SV": 0.58,
+        "AU": 0.65,
+        "LS": 0.436,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-xiao-yan",
+      "name": "张小燕",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics",
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "图像和视频内容生成",
+        "三维重建"
+      ],
+      "prediger": {
+        "x": 0.125,
+        "y": 0.636
+      },
+      "anchors": {
+        "TF": 0.897,
+        "CH": 0.874,
+        "EC": 0.98,
+        "SE": 0.495,
+        "SV": 0.525,
+        "AU": 0.84,
+        "LS": 0.388,
+        "GM": 0.4
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-che-yue-ling",
+      "name": "车越岭",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "智能网络与计算"
+      ],
+      "prediger": {
+        "x": -0.35,
+        "y": -0.035
+      },
+      "anchors": {
+        "TF": 0.87,
+        "CH": 0.71,
+        "EC": 0.67,
+        "SE": 0.845,
+        "SV": 0.53,
+        "AU": 0.685,
+        "LS": 0.65,
+        "GM": 0.64
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ma-xiao-liang",
+      "name": "马晓亮",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "optimize"
+      ],
+      "acmCategories": [
+        "THEORY"
+      ],
+      "rawDirections": [
+        "进化计算"
+      ],
+      "prediger": {
+        "x": -0.45,
+        "y": 0.75
+      },
+      "anchors": {
+        "TF": 0.8,
+        "CH": 0.88,
+        "EC": 0.45,
+        "SE": 0.56,
+        "SV": 0.52,
+        "AU": 0.72,
+        "LS": 0.62,
+        "GM": 0.695
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-ming-yang",
+      "name": "周明洋",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "复杂网络",
+        "人工智能",
+        "分布式联邦学习"
+      ],
+      "prediger": {
+        "x": -0.3983,
+        "y": 0.18
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9067,
+        "EC": 0.7617,
+        "SE": 0.7,
+        "SV": 0.4967,
+        "AU": 0.695,
+        "LS": 0.4033,
+        "GM": 0.72
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zou-yong-pan",
+      "name": "邹永攀",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "智能物联网",
+        "可穿戴计算",
+        "移动计算"
+      ],
+      "prediger": {
+        "x": -0.38,
+        "y": -0.388
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.758,
+        "EC": 0.86,
+        "SE": 0.76,
+        "SV": 0.78,
+        "AU": 0.6,
+        "LS": 0.316,
+        "GM": 0.615
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ma-li-jia",
+      "name": "马里佳",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "大模型",
+        "网络分析"
+      ],
+      "prediger": {
+        "x": -0.04,
+        "y": 0.426
+      },
+      "anchors": {
+        "TF": 0.9303,
+        "CH": 0.8707,
+        "EC": 0.98,
+        "SE": 0.62,
+        "SV": 0.7133,
+        "AU": 0.8433,
+        "LS": 0.4413,
+        "GM": 0.65
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xie-rui-tao",
+      "name": "谢瑞桃",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "cloud"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "边缘计算",
+        "云计算"
+      ],
+      "prediger": {
+        "x": -0.77,
+        "y": -0.334
+      },
+      "anchors": {
+        "TF": 0.972,
+        "CH": 0.734,
+        "EC": 0.6,
+        "SE": 0.68,
+        "SV": 0.44,
+        "AU": 0.58,
+        "LS": 0.408,
+        "GM": 0.87
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xie-wei-cheng",
+      "name": "解为成",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人脸表情分析"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.57
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9,
+        "EC": 0.965,
+        "SE": 0.65,
+        "SV": 0.58,
+        "AU": 0.765,
+        "LS": 0.44,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xu-peng-fei",
+      "name": "徐鹏飞",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "计算机图形学",
+        "人机交互"
+      ],
+      "prediger": {
+        "x": 0.7,
+        "y": 0.743
+      },
+      "anchors": {
+        "TF": 0.786,
+        "CH": 0.772,
+        "EC": 0.98,
+        "SE": 0.48,
+        "SV": 0.835,
+        "AU": 0.85,
+        "LS": 0.574,
+        "GM": 0.465
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-hao-di",
+      "name": "张昊迪",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能"
+      ],
+      "prediger": {
+        "x": -0.05,
+        "y": 0.64
+      },
+      "anchors": {
+        "TF": 0.975,
+        "CH": 0.98,
+        "EC": 0.84,
+        "SE": 0.54,
+        "SV": 0.58,
+        "AU": 0.78,
+        "LS": 0.42,
+        "GM": 0.615
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-yu",
+      "name": "周宇",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "计算智能",
+        "多媒体信息处理"
+      ],
+      "prediger": {
+        "x": 0.4,
+        "y": 0.628
+      },
+      "anchors": {
+        "TF": 0.831,
+        "CH": 0.822,
+        "EC": 0.98,
+        "SE": 0.59,
+        "SV": 0.7,
+        "AU": 0.845,
+        "LS": 0.544,
+        "GM": 0.54
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-gao-can",
+      "name": "高灿",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "multimodal",
+        "ml",
+        "biomed"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "机器学习",
+        "计算机视觉",
+        "多模态异常检测",
+        "医学大模型"
+      ],
+      "prediger": {
+        "x": 0.2225,
+        "y": 0.398
+      },
+      "anchors": {
+        "TF": 0.9585,
+        "CH": 0.8945,
+        "EC": 0.98,
+        "SE": 0.6775,
+        "SV": 0.83,
+        "AU": 0.82,
+        "LS": 0.4765,
+        "GM": 0.4175
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-he-ying",
+      "name": "贺颖",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "embodied",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "具身智能",
+        "大语言模型",
+        "多模态大模型",
+        "强化学习",
+        "智能网联车"
+      ],
+      "prediger": {
+        "x": -0.36,
+        "y": 0.772
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.5,
+        "SV": 0.6767,
+        "AU": 0.8333,
+        "LS": 0.2227,
+        "GM": 0.5917
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-luo-sheng",
+      "name": "罗胜",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "计算机通信网络"
+      ],
+      "prediger": {
+        "x": -0.35,
+        "y": 0.125
+      },
+      "anchors": {
+        "TF": 0.8,
+        "CH": 0.74,
+        "EC": 0.59,
+        "SE": 0.655,
+        "SV": 0.53,
+        "AU": 0.635,
+        "LS": 0.55,
+        "GM": 0.64
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xie-wu-yuan",
+      "name": "谢伍媛",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics",
+        "vision",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉",
+        "图形图像处理",
+        "人工智能"
+      ],
+      "prediger": {
+        "x": 0.0867,
+        "y": 0.21
+      },
+      "anchors": {
+        "TF": 0.8867,
+        "CH": 0.71,
+        "EC": 0.9217,
+        "SE": 0.79,
+        "SV": 0.6567,
+        "AU": 0.69,
+        "LS": 0.5467,
+        "GM": 0.4
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xu-meng",
+      "name": "徐萌",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "图像目标识别"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.396
+      },
+      "anchors": {
+        "TF": 0.887,
+        "CH": 0.804,
+        "EC": 0.78,
+        "SE": 0.74,
+        "SV": 0.58,
+        "AU": 0.72,
+        "LS": 0.488,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": true,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "官网欢迎本科生",
+        "欢迎大三提前进组"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yao-junmei",
+      "name": "姚俊梅",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "智能物联网",
+        "移动计算"
+      ],
+      "prediger": {
+        "x": -0.62,
+        "y": -0.54
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.62,
+        "EC": 0.77,
+        "SE": 0.87,
+        "SV": 0.54,
+        "AU": 0.65,
+        "LS": 0.48,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-lei",
+      "name": "张磊",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "cloud",
+        "network",
+        "wireless",
+        "hci"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET",
+        "HCC"
+      ],
+      "rawDirections": [
+        "多媒体网络与系统",
+        "移动计算",
+        "边缘计算"
+      ],
+      "prediger": {
+        "x": -0.1775,
+        "y": 0.056
+      },
+      "anchors": {
+        "TF": 0.882,
+        "CH": 0.724,
+        "EC": 0.8325,
+        "SE": 0.6375,
+        "SV": 0.71,
+        "AU": 0.7025,
+        "LS": 0.493,
+        "GM": 0.57
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-jun-yang",
+      "name": "陈俊扬",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "可信智能体"
+      ],
+      "prediger": {
+        "x": 0.26,
+        "y": 0.724
+      },
+      "anchors": {
+        "TF": 0.938,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.52,
+        "SV": 0.76,
+        "AU": 0.85,
+        "LS": 0.292,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-jiang-chang-kun",
+      "name": "江常坤",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "智能网络与系统"
+      ],
+      "prediger": {
+        "x": -0.35,
+        "y": 0.313
+      },
+      "anchors": {
+        "TF": 0.876,
+        "CH": 0.872,
+        "EC": 0.59,
+        "SE": 0.585,
+        "SV": 0.53,
+        "AU": 0.635,
+        "LS": 0.514,
+        "GM": 0.64
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-pan-hao-yuan",
+      "name": "潘浩源",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "network",
+        "optimize"
+      ],
+      "acmCategories": [
+        "NET",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "通信网络",
+        "智能决策"
+      ],
+      "prediger": {
+        "x": -0.43,
+        "y": 0.18
+      },
+      "anchors": {
+        "TF": 0.865,
+        "CH": 0.81,
+        "EC": 0.57,
+        "SE": 0.71,
+        "SV": 0.62,
+        "AU": 0.635,
+        "LS": 0.6,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-qin",
+      "name": "章秦",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "图计算学习"
+      ],
+      "prediger": {
+        "x": -0.15,
+        "y": 0.04
+      },
+      "anchors": {
+        "TF": 0.935,
+        "CH": 0.88,
+        "EC": 0.61,
+        "SE": 0.67,
+        "SV": 0.55,
+        "AU": 0.65,
+        "LS": 0.55,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-yang",
+      "name": "周漾",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.15,
+        "y": 0.8
+      },
+      "anchors": {
+        "TF": 0.9,
+        "CH": 0.88,
+        "EC": 0.96,
+        "SE": 0.29,
+        "SV": 0.45,
+        "AU": 0.77,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-gang",
+      "name": "刘刚",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "高性能计算"
+      ],
+      "prediger": {
+        "x": -0.985,
+        "y": -0.234
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.904,
+        "EC": 0.55,
+        "SE": 0.61,
+        "SV": 0.34,
+        "AU": 0.55,
+        "LS": 0.228,
+        "GM": 0.48
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-hong",
+      "name": "周虹",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "数据可视化"
+      ],
+      "prediger": {
+        "x": 0.39,
+        "y": 0.566
+      },
+      "anchors": {
+        "TF": 0.852,
+        "CH": 0.784,
+        "EC": 0.94,
+        "SE": 0.37,
+        "SV": 0.69,
+        "AU": 0.7,
+        "LS": 0.448,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-dai-tao",
+      "name": "戴涛",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "multimodal",
+        "ml",
+        "biomed"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "机器视觉感知与增强",
+        "AIGC检测",
+        "大模型检索",
+        "时间序列分析",
+        "医学影像分析"
+      ],
+      "prediger": {
+        "x": 0.0675,
+        "y": 0.52
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.965,
+        "SE": 0.6775,
+        "SV": 0.75,
+        "AU": 0.83,
+        "LS": 0.3725,
+        "GM": 0.4175
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": true,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-huang-yao-dong",
+      "name": "黄耀东",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "cloud",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "边缘计算",
+        "移动计算"
+      ],
+      "prediger": {
+        "x": -0.66,
+        "y": -0.375
+      },
+      "anchors": {
+        "TF": 0.885,
+        "CH": 0.65,
+        "EC": 0.625,
+        "SE": 0.71,
+        "SV": 0.49,
+        "AU": 0.59,
+        "LS": 0.44,
+        "GM": 0.725
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-jia",
+      "name": "王佳",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能与智能系统"
+      ],
+      "prediger": {
+        "x": 0.15,
+        "y": 0.616
+      },
+      "anchors": {
+        "TF": 0.832,
+        "CH": 0.884,
+        "EC": 0.775,
+        "SE": 0.52,
+        "SV": 0.78,
+        "AU": 0.72,
+        "LS": 0.508,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-shu",
+      "name": "杨术",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "cloud",
+        "network",
+        "security"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO",
+        "NET",
+        "SEC"
+      ],
+      "rawDirections": [
+        "下一代互联网",
+        "5G边缘计算",
+        "区块链",
+        "人工智能与大模型网络"
+      ],
+      "prediger": {
+        "x": -0.6075,
+        "y": -0.006
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9035,
+        "EC": 0.8125,
+        "SE": 0.725,
+        "SV": 0.5375,
+        "AU": 0.695,
+        "LS": 0.347,
+        "GM": 0.7275
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-qi",
+      "name": "张琦",
+      "title": "副教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "三维视觉"
+      ],
+      "prediger": {
+        "x": -0.23,
+        "y": 0.63
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9,
+        "EC": 0.98,
+        "SE": 0.62,
+        "SV": 0.66,
+        "AU": 0.83,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ma-chen-lin",
+      "name": "马晨琳",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "chip"
+      ],
+      "acmCategories": [
+        "HW"
+      ],
+      "rawDirections": [
+        "智能芯片的存储管理"
+      ],
+      "prediger": {
+        "x": -1,
+        "y": 0.016
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.964,
+        "EC": 0.65,
+        "SE": 0.58,
+        "SV": 0.34,
+        "AU": 0.52,
+        "LS": 0.128,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-yang",
+      "name": "张洋",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ml",
+        "chip"
+      ],
+      "acmCategories": [
+        "CM",
+        "HW"
+      ],
+      "rawDirections": [
+        "忆阻类脑计算系统",
+        "深度学习",
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": -0.4,
+        "y": 0.1847
+      },
+      "anchors": {
+        "TF": 0.9577,
+        "CH": 0.8787,
+        "EC": 0.6667,
+        "SE": 0.5867,
+        "SV": 0.5033,
+        "AU": 0.6067,
+        "LS": 0.414,
+        "GM": 0.3833
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-long-ya-qian",
+      "name": "龙亚谦",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "remote"
+      ],
+      "acmCategories": [
+        "APP"
+      ],
+      "rawDirections": [
+        "高光谱遥感"
+      ],
+      "prediger": {
+        "x": -0.13,
+        "y": -0.198
+      },
+      "anchors": {
+        "TF": 0.814,
+        "CH": 0.788,
+        "EC": 0.595,
+        "SE": 0.55,
+        "SV": 0.87,
+        "AU": 0.58,
+        "LS": 0.486,
+        "GM": 0.42
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-han",
+      "name": "刘涵",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "nlp",
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "机器学习",
+        "自然语言处理"
+      ],
+      "prediger": {
+        "x": 0.17,
+        "y": 0.413
+      },
+      "anchors": {
+        "TF": 0.826,
+        "CH": 0.857,
+        "EC": 0.695,
+        "SE": 0.58,
+        "SV": 0.72,
+        "AU": 0.685,
+        "LS": 0.539,
+        "GM": 0.615
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-jing-yuan",
+      "name": "杨景媛",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": 0.04,
+        "y": 0.75
+      },
+      "anchors": {
+        "TF": 0.88,
+        "CH": 0.9,
+        "EC": 0.92,
+        "SE": 0.51,
+        "SV": 0.82,
+        "AU": 0.77,
+        "LS": 0.5,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-song-bai",
+      "name": "刘松柏",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "security",
+        "optimize"
+      ],
+      "acmCategories": [
+        "SEC",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "人工智能安全",
+        "优化"
+      ],
+      "prediger": {
+        "x": -0.25,
+        "y": -0.04
+      },
+      "anchors": {
+        "TF": 0.97,
+        "CH": 0.8,
+        "EC": 0.79,
+        "SE": 0.81,
+        "SV": 0.835,
+        "AU": 0.745,
+        "LS": 0.64,
+        "GM": 0.55
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xiong-wei-dan",
+      "name": "熊卫丹",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.27,
+        "y": 0.6
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.88,
+        "EC": 0.98,
+        "SE": 0.5,
+        "SV": 0.57,
+        "AU": 0.82,
+        "LS": 0.46,
+        "GM": 0.465
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-qiu-dan",
+      "name": "张秋丹",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "深度学习"
+      ],
+      "prediger": {
+        "x": -0.265,
+        "y": 0.13
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.88,
+        "EC": 0.79,
+        "SE": 0.7,
+        "SV": 0.51,
+        "AU": 0.8,
+        "LS": 0.53,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-shu-yu",
+      "name": "张书瑜",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "remote"
+      ],
+      "acmCategories": [
+        "APP"
+      ],
+      "rawDirections": [
+        "遥感图像智能识别"
+      ],
+      "prediger": {
+        "x": -0.25,
+        "y": -0.264
+      },
+      "anchors": {
+        "TF": 0.857,
+        "CH": 0.764,
+        "EC": 0.72,
+        "SE": 0.68,
+        "SV": 0.75,
+        "AU": 0.7,
+        "LS": 0.558,
+        "GM": 0.42
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lv-chen-lei",
+      "name": "吕辰雷",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.15,
+        "y": 0.68
+      },
+      "anchors": {
+        "TF": 0.955,
+        "CH": 0.88,
+        "EC": 0.98,
+        "SE": 0.4,
+        "SV": 0.45,
+        "AU": 0.77,
+        "LS": 0.4,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-heng-zhi",
+      "name": "王恒之",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "embodied",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET"
+      ],
+      "rawDirections": [
+        "群智感知",
+        "具身智能"
+      ],
+      "prediger": {
+        "x": -0.66,
+        "y": 0.275
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.815,
+        "SE": 0.45,
+        "SV": 0.525,
+        "AU": 0.7,
+        "LS": 0.24,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-sun-zhi-da",
+      "name": "孙智达",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hci"
+      ],
+      "acmCategories": [
+        "HCC"
+      ],
+      "rawDirections": [
+        "人机交互"
+      ],
+      "prediger": {
+        "x": 1,
+        "y": 0.432
+      },
+      "anchors": {
+        "TF": 0.739,
+        "CH": 0.688,
+        "EC": 0.98,
+        "SE": 0.66,
+        "SV": 0.98,
+        "AU": 0.85,
+        "LS": 0.716,
+        "GM": 0.58
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhao-yang",
+      "name": "赵阳",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "biomed"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "深度学习",
+        "生物医学智能信息处理"
+      ],
+      "prediger": {
+        "x": 0.335,
+        "y": 0.179
+      },
+      "anchors": {
+        "TF": 0.893,
+        "CH": 0.881,
+        "EC": 0.705,
+        "SE": 0.655,
+        "SV": 0.91,
+        "AU": 0.685,
+        "LS": 0.597,
+        "GM": 0.435
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-luo-xiao-ling",
+      "name": "罗笑玲",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ml",
+        "biomed"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "医学图像处理",
+        "深度学习"
+      ],
+      "prediger": {
+        "x": 0.25,
+        "y": 0.4933
+      },
+      "anchors": {
+        "TF": 0.9,
+        "CH": 0.9633,
+        "EC": 0.785,
+        "SE": 0.56,
+        "SV": 0.8933,
+        "AU": 0.82,
+        "LS": 0.5567,
+        "GM": 0.4067
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": true,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生",
+        "欢迎大三提前进组",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-fu-xi-you",
+      "name": "符喜优",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "multimodal",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能图像处理",
+        "多模态图像大模型"
+      ],
+      "prediger": {
+        "x": -0.05,
+        "y": 0.7287
+      },
+      "anchors": {
+        "TF": 0.889,
+        "CH": 0.968,
+        "EC": 0.9767,
+        "SE": 0.54,
+        "SV": 0.5867,
+        "AU": 0.8167,
+        "LS": 0.4027,
+        "GM": 0.4333
+      },
+      "baseAccessibilityScore": 0.85,
+      "recruitmentTier": "undergrad_mentioned",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-geng-hui",
+      "name": "李庚辉",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "最优化理论与方法",
+        "运筹优化",
+        "演化计算与机器学习"
+      ],
+      "prediger": {
+        "x": -0.3,
+        "y": 0.325
+      },
+      "anchors": {
+        "TF": 0.79,
+        "CH": 0.79,
+        "EC": 0.5,
+        "SE": 0.62,
+        "SV": 0.535,
+        "AU": 0.685,
+        "LS": 0.635,
+        "GM": 0.515
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "基于标准研究方向先验建档"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-sun-yu-xi",
+      "name": "孙玉玺",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ai",
+        "remote"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "多模态大模型",
+        "遥感图像"
+      ],
+      "prediger": {
+        "x": -0.0667,
+        "y": 0.3267
+      },
+      "anchors": {
+        "TF": 0.855,
+        "CH": 0.8167,
+        "EC": 0.98,
+        "SE": 0.65,
+        "SV": 0.6433,
+        "AU": 0.8533,
+        "LS": 0.4833,
+        "GM": 0.4567
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "支持本科生竞赛",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-guo-tao",
+      "name": "郭韬",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "多模态大模型",
+        "智能体",
+        "联邦学习"
+      ],
+      "prediger": {
+        "x": -0.025,
+        "y": 0.439
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.72,
+        "SV": 0.575,
+        "AU": 0.875,
+        "LS": 0.467,
+        "GM": 0.6
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-dong-sheng",
+      "name": "王东升",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "机器学习"
+      ],
+      "prediger": {
+        "x": -0.15,
+        "y": -0.21
+      },
+      "anchors": {
+        "TF": 0.89,
+        "CH": 0.73,
+        "EC": 0.71,
+        "SE": 0.91,
+        "SV": 0.55,
+        "AU": 0.76,
+        "LS": 0.75,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "官网欢迎本科生",
+        "支持本科生竞赛",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-mao-bing",
+      "name": "卯丙",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "network"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "智能系统与网络"
+      ],
+      "prediger": {
+        "x": -0.19,
+        "y": 0.125
+      },
+      "anchors": {
+        "TF": 0.8,
+        "CH": 0.74,
+        "EC": 0.65,
+        "SE": 0.615,
+        "SV": 0.69,
+        "AU": 0.635,
+        "LS": 0.55,
+        "GM": 0.525
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wang-yi-le",
+      "name": "王祎乐",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "nlp"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "自然语言处理"
+      ],
+      "prediger": {
+        "x": 0.37,
+        "y": 0.69
+      },
+      "anchors": {
+        "TF": 0.875,
+        "CH": 0.93,
+        "EC": 0.855,
+        "SE": 0.55,
+        "SV": 0.77,
+        "AU": 0.72,
+        "LS": 0.48,
+        "GM": 0.48
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wei-jun",
+      "name": "魏军",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": 0.04,
+        "y": 0.71
+      },
+      "anchors": {
+        "TF": 0.88,
+        "CH": 0.96,
+        "EC": 0.81,
+        "SE": 0.51,
+        "SV": 0.82,
+        "AU": 0.65,
+        "LS": 0.44,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-ruo-yu",
+      "name": "李若愚",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "security"
+      ],
+      "acmCategories": [
+        "SEC"
+      ],
+      "rawDirections": [
+        "数据驱动的网络空间安全"
+      ],
+      "prediger": {
+        "x": -0.45,
+        "y": -0.12
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.96,
+        "EC": 0.82,
+        "SE": 0.67,
+        "SV": 0.75,
+        "AU": 0.82,
+        "LS": 0.52,
+        "GM": 0.52
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": true,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生",
+        "欢迎大三提前进组"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-du-gang",
+      "name": "刘杜钢",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "recsys"
+      ],
+      "acmCategories": [
+        "CM",
+        "IS"
+      ],
+      "rawDirections": [
+        "广告营销推荐",
+        "大模型应用"
+      ],
+      "prediger": {
+        "x": 0.515,
+        "y": 0.166
+      },
+      "anchors": {
+        "TF": 0.887,
+        "CH": 0.874,
+        "EC": 0.98,
+        "SE": 0.81,
+        "SV": 0.815,
+        "AU": 0.76,
+        "LS": 0.538,
+        "GM": 0.685
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-gu-zheng",
+      "name": "顾峥",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "媒体智能生成"
+      ],
+      "prediger": {
+        "x": 0.26,
+        "y": 1
+      },
+      "anchors": {
+        "TF": 0.85,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.31,
+        "SV": 0.76,
+        "AU": 0.85,
+        "LS": 0.32,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-tan-qi",
+      "name": "谭崎",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "security"
+      ],
+      "acmCategories": [
+        "CM",
+        "SEC"
+      ],
+      "rawDirections": [
+        "数据隐私安全",
+        "联邦学习",
+        "人工智能安全"
+      ],
+      "prediger": {
+        "x": -0.3,
+        "y": -0.219
+      },
+      "anchors": {
+        "TF": 0.942,
+        "CH": 0.884,
+        "EC": 0.645,
+        "SE": 0.77,
+        "SV": 0.65,
+        "AU": 0.65,
+        "LS": 0.603,
+        "GM": 0.485
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "官网欢迎本科生",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chai-heyan",
+      "name": "柴合言",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能",
+        "多智能体社交模拟"
+      ],
+      "prediger": {
+        "x": 0.185,
+        "y": 0.895
+      },
+      "anchors": {
+        "TF": 0.92,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.525,
+        "SV": 0.75,
+        "AU": 0.85,
+        "LS": 0.39,
+        "GM": 0.66
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-xue-qi",
+      "name": "李雪琪",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "recsys"
+      ],
+      "acmCategories": [
+        "IS"
+      ],
+      "rawDirections": [
+        "推荐系统"
+      ],
+      "prediger": {
+        "x": 0.69,
+        "y": -0.108
+      },
+      "anchors": {
+        "TF": 0.784,
+        "CH": 0.688,
+        "EC": 0.88,
+        "SE": 0.73,
+        "SV": 0.79,
+        "AU": 0.67,
+        "LS": 0.696,
+        "GM": 0.62
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-meng-ke",
+      "name": "李梦柯",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.61
+      },
+      "anchors": {
+        "TF": 0.935,
+        "CH": 0.9,
+        "EC": 0.865,
+        "SE": 0.62,
+        "SV": 0.58,
+        "AU": 0.705,
+        "LS": 0.44,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-yi",
+      "name": "张毅",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "世界模型",
+        "多模态学习"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": 0.92
+      },
+      "anchors": {
+        "TF": 0.905,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.46,
+        "SV": 0.6,
+        "AU": 0.93,
+        "LS": 0.38,
+        "GM": 0.6
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-lei",
+      "name": "李磊",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "nlp",
+        "recsys"
+      ],
+      "acmCategories": [
+        "CM",
+        "IS"
+      ],
+      "rawDirections": [
+        "推荐系统",
+        "自然语言处理"
+      ],
+      "prediger": {
+        "x": 0.59,
+        "y": 0.216
+      },
+      "anchors": {
+        "TF": 0.842,
+        "CH": 0.809,
+        "EC": 0.98,
+        "SE": 0.8,
+        "SV": 0.84,
+        "AU": 0.745,
+        "LS": 0.638,
+        "GM": 0.55
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xing-zheng",
+      "name": "邢正",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "ml",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "计算机视觉",
+        "优化方法",
+        "统计学习",
+        "无监督学习"
+      ],
+      "prediger": {
+        "x": -0.1467,
+        "y": 0.334
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.9227,
+        "EC": 0.8183,
+        "SE": 0.77,
+        "SV": 0.67,
+        "AU": 0.7333,
+        "LS": 0.542,
+        "GM": 0.61
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xie-liang",
+      "name": "谢良",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "security",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CM",
+        "SEC",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "联邦学习优化与应用",
+        "博弈论与智能无人系统安全"
+      ],
+      "prediger": {
+        "x": -0.19,
+        "y": 0.204
+      },
+      "anchors": {
+        "TF": 0.9563,
+        "CH": 0.9427,
+        "EC": 0.6467,
+        "SE": 0.6333,
+        "SV": 0.7667,
+        "AU": 0.7233,
+        "LS": 0.6287,
+        "GM": 0.5167
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-fang-shan-cheng",
+      "name": "方山城",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "多模态大模型",
+        "图像/视频生成"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": 0.92
+      },
+      "anchors": {
+        "TF": 0.905,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.42,
+        "SV": 0.6,
+        "AU": 0.88,
+        "LS": 0.32,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-hui-jie",
+      "name": "刘慧杰",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "多模态学习与数据挖掘"
+      ],
+      "prediger": {
+        "x": 0.135,
+        "y": 0.393
+      },
+      "anchors": {
+        "TF": 0.926,
+        "CH": 0.922,
+        "EC": 0.98,
+        "SE": 0.67,
+        "SV": 0.735,
+        "AU": 0.865,
+        "LS": 0.539,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-su-xiao-xin",
+      "name": "苏晓鑫",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc",
+        "network",
+        "optimize"
+      ],
+      "acmCategories": [
+        "CSO",
+        "NET",
+        "THEORY"
+      ],
+      "rawDirections": [
+        "分布式训练",
+        "通信优化"
+      ],
+      "prediger": {
+        "x": -0.6333,
+        "y": 0.1487
+      },
+      "anchors": {
+        "TF": 0.959,
+        "CH": 0.9013,
+        "EC": 0.52,
+        "SE": 0.6233,
+        "SV": 0.46,
+        "AU": 0.6567,
+        "LS": 0.5293,
+        "GM": 0.6867
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-han-zi-yan",
+      "name": "韩紫燕",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "ml",
+        "database"
+      ],
+      "acmCategories": [
+        "CM",
+        "IS"
+      ],
+      "rawDirections": [
+        "数据质量",
+        "数据智能体",
+        "数据治理",
+        "规则挖掘"
+      ],
+      "prediger": {
+        "x": -0.0833,
+        "y": 0.1433
+      },
+      "anchors": {
+        "TF": 0.945,
+        "CH": 0.9133,
+        "EC": 0.7783,
+        "SE": 0.6933,
+        "SV": 0.5333,
+        "AU": 0.7483,
+        "LS": 0.5767,
+        "GM": 0.7467
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "系统架构/统筹建模",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-qiang",
+      "name": "刘强",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "remote"
+      ],
+      "acmCategories": [
+        "CM",
+        "APP"
+      ],
+      "rawDirections": [
+        "多模态遥感图像生成",
+        "大场景遥感图像实时变化检测"
+      ],
+      "prediger": {
+        "x": -0.19,
+        "y": 0.396
+      },
+      "anchors": {
+        "TF": 0.857,
+        "CH": 0.864,
+        "EC": 0.86,
+        "SE": 0.455,
+        "SV": 0.635,
+        "AU": 0.78,
+        "LS": 0.333,
+        "GM": 0.435
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lin-rong-hao",
+      "name": "林镕灏",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "nlp",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "多模态学习",
+        "情感计算"
+      ],
+      "prediger": {
+        "x": 0.64,
+        "y": 0.8673
+      },
+      "anchors": {
+        "TF": 0.8247,
+        "CH": 0.8927,
+        "EC": 0.98,
+        "SE": 0.4167,
+        "SV": 0.93,
+        "AU": 0.9117,
+        "LS": 0.472,
+        "GM": 0.5033
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作",
+        "支持本科生竞赛"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xu-ting-ting",
+      "name": "徐婷婷",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "network"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "计算机网络系统"
+      ],
+      "prediger": {
+        "x": -0.65,
+        "y": -0.062
+      },
+      "anchors": {
+        "TF": 0.896,
+        "CH": 0.812,
+        "EC": 0.48,
+        "SE": 0.56,
+        "SV": 0.48,
+        "AU": 0.6,
+        "LS": 0.564,
+        "GM": 0.55
+      },
+      "baseAccessibilityScore": 0.65,
+      "recruitmentTier": "grad_only_confirmed",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-wei-jian",
+      "name": "陈伟健",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal",
+        "nlp"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "大模型",
+        "智能体",
+        "知识图谱"
+      ],
+      "prediger": {
+        "x": 0.175,
+        "y": 0.778
+      },
+      "anchors": {
+        "TF": 0.866,
+        "CH": 0.947,
+        "EC": 0.98,
+        "SE": 0.55,
+        "SV": 0.625,
+        "AU": 0.835,
+        "LS": 0.444,
+        "GM": 0.465
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-han-song",
+      "name": "张汉松",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "multimodal"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "多模态大模型"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": 0.848
+      },
+      "anchors": {
+        "TF": 0.881,
+        "CH": 0.98,
+        "EC": 0.98,
+        "SE": 0.41,
+        "SV": 0.6,
+        "AU": 0.88,
+        "LS": 0.304,
+        "GM": 0.45
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhou-hua-yi",
+      "name": "周华毅",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision",
+        "embodied"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO"
+      ],
+      "rawDirections": [
+        "具身机器人操作",
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": -0.475,
+        "y": 0.783
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.98,
+        "EC": 0.9,
+        "SE": 0.35,
+        "SV": 0.645,
+        "AU": 0.73,
+        "LS": 0.174,
+        "GM": 0.375
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作",
+        "科研深造导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-tian-wei",
+      "name": "田伟",
+      "title": "助理教授",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "database"
+      ],
+      "acmCategories": [
+        "CM",
+        "IS"
+      ],
+      "rawDirections": [
+        "时空大数据管理",
+        "城市计算"
+      ],
+      "prediger": {
+        "x": -0.175,
+        "y": -0.357
+      },
+      "anchors": {
+        "TF": 0.941,
+        "CH": 0.792,
+        "EC": 0.585,
+        "SE": 0.76,
+        "SV": 0.5,
+        "AU": 0.575,
+        "LS": 0.599,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-fang",
+      "name": "杨芳",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "se"
+      ],
+      "acmCategories": [
+        "SE"
+      ],
+      "rawDirections": [
+        "计算机应用"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": -0.67
+      },
+      "anchors": {
+        "TF": 0.835,
+        "CH": 0.49,
+        "EC": 0.78,
+        "SE": 0.98,
+        "SV": 0.55,
+        "AU": 0.58,
+        "LS": 0.78,
+        "GM": 0.82
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-yan-hong",
+      "name": "李延红",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "database"
+      ],
+      "acmCategories": [
+        "IS"
+      ],
+      "rawDirections": [
+        "数据库技术"
+      ],
+      "prediger": {
+        "x": -0.315,
+        "y": -0.68
+      },
+      "anchors": {
+        "TF": 0.895,
+        "CH": 0.62,
+        "EC": 0.585,
+        "SE": 0.82,
+        "SV": 0.41,
+        "AU": 0.555,
+        "LS": 0.62,
+        "GM": 0.68
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-yan",
+      "name": "张艳",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "hpc"
+      ],
+      "acmCategories": [
+        "CSO"
+      ],
+      "rawDirections": [
+        "并行计算"
+      ],
+      "prediger": {
+        "x": -0.985,
+        "y": -0.15
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.82,
+        "EC": 0.45,
+        "SE": 0.52,
+        "SV": 0.34,
+        "AU": 0.55,
+        "LS": 0.28,
+        "GM": 0.48
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-bai-jian-cong",
+      "name": "白鉴聪",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "optimize"
+      ],
+      "acmCategories": [
+        "THEORY"
+      ],
+      "rawDirections": [
+        "智能优化算法"
+      ],
+      "prediger": {
+        "x": -0.33,
+        "y": 0.63
+      },
+      "anchors": {
+        "TF": 0.855,
+        "CH": 0.85,
+        "EC": 0.555,
+        "SE": 0.67,
+        "SV": 0.64,
+        "AU": 0.72,
+        "LS": 0.62,
+        "GM": 0.765
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-zhi",
+      "name": "李志",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "network",
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "传感器网络结构"
+      ],
+      "prediger": {
+        "x": -0.585,
+        "y": -0.325
+      },
+      "anchors": {
+        "TF": 0.955,
+        "CH": 0.635,
+        "EC": 0.77,
+        "SE": 0.76,
+        "SV": 0.65,
+        "AU": 0.63,
+        "LS": 0.41,
+        "GM": 0.525
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-cai-shu-bin",
+      "name": "蔡树彬",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "nlp",
+        "se"
+      ],
+      "acmCategories": [
+        "CM",
+        "SE"
+      ],
+      "rawDirections": [
+        "软件工程",
+        "知识工程"
+      ],
+      "prediger": {
+        "x": 0.18,
+        "y": -0.24
+      },
+      "anchors": {
+        "TF": 0.905,
+        "CH": 0.605,
+        "EC": 0.9,
+        "SE": 0.98,
+        "SV": 0.68,
+        "AU": 0.7,
+        "LS": 0.7,
+        "GM": 0.8
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "官网欢迎本科生"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-mao-fei-qiao",
+      "name": "毛斐巧",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ai",
+        "se",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "SE",
+        "HCC"
+      ],
+      "rawDirections": [
+        "智能化软件工程",
+        "智能计算",
+        "多媒体感知"
+      ],
+      "prediger": {
+        "x": 0.42,
+        "y": 0.2227
+      },
+      "anchors": {
+        "TF": 0.8737,
+        "CH": 0.7173,
+        "EC": 0.98,
+        "SE": 0.8133,
+        "SV": 0.77,
+        "AU": 0.845,
+        "LS": 0.6613,
+        "GM": 0.8533
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-zhi-hong",
+      "name": "张志宏",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "se"
+      ],
+      "acmCategories": [
+        "SE"
+      ],
+      "rawDirections": [
+        "数据结构"
+      ],
+      "prediger": {
+        "x": 0.1,
+        "y": -0.55
+      },
+      "anchors": {
+        "TF": 0.78,
+        "CH": 0.52,
+        "EC": 0.72,
+        "SE": 0.88,
+        "SV": 0.55,
+        "AU": 0.58,
+        "LS": 0.78,
+        "GM": 0.82
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "基于标准研究方向先验建档"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ruan-yuan",
+      "name": "阮元",
+      "title": "讲师",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "数字图像处理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0.4
+      },
+      "anchors": {
+        "TF": 0.78,
+        "CH": 0.72,
+        "EC": 0.795,
+        "SE": 0.62,
+        "SV": 0.78,
+        "AU": 0.65,
+        "LS": 0.5,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-xie-ke",
+      "name": "谢科",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机图形学"
+      ],
+      "prediger": {
+        "x": 0.31,
+        "y": 0.712
+      },
+      "anchors": {
+        "TF": 0.864,
+        "CH": 0.808,
+        "EC": 0.98,
+        "SE": 0.35,
+        "SV": 0.61,
+        "AU": 0.785,
+        "LS": 0.436,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-huang-peng-di",
+      "name": "黄鹏頔",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics",
+        "wireless"
+      ],
+      "acmCategories": [
+        "CM",
+        "NET"
+      ],
+      "rawDirections": [
+        "智能感知",
+        "三维点云处理"
+      ],
+      "prediger": {
+        "x": -0.07,
+        "y": 0.071
+      },
+      "anchors": {
+        "TF": 0.98,
+        "CH": 0.759,
+        "EC": 0.9,
+        "SE": 0.605,
+        "SV": 0.715,
+        "AU": 0.65,
+        "LS": 0.338,
+        "GM": 0.54
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "工程实战/产学研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-rukhsana-afroz-ruby",
+      "name": "Rukhsana Afroz Ruby",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "network",
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "下一代无线网络的管理和优化"
+      ],
+      "prediger": {
+        "x": -0.525,
+        "y": -0.159
+      },
+      "anchors": {
+        "TF": 0.852,
+        "CH": 0.749,
+        "EC": 0.565,
+        "SE": 0.61,
+        "SV": 0.53,
+        "AU": 0.575,
+        "LS": 0.498,
+        "GM": 0.675
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-guo-qing",
+      "name": "杨国庆",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "graphics"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "点云处理"
+      ],
+      "prediger": {
+        "x": 0.35,
+        "y": 0.45
+      },
+      "anchors": {
+        "TF": 0.8,
+        "CH": 0.7,
+        "EC": 0.925,
+        "SE": 0.45,
+        "SV": 0.65,
+        "AU": 0.7,
+        "LS": 0.5,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-yang",
+      "name": "刘洋",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "智能检测"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": -0.3
+      },
+      "anchors": {
+        "TF": 0.78,
+        "CH": 0.65,
+        "EC": 0.725,
+        "SE": 0.62,
+        "SV": 0.78,
+        "AU": 0.6,
+        "LS": 0.52,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-mingjiang-liang",
+      "name": "MINGJIANG LIANG",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "计算机视觉"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.516
+      },
+      "anchors": {
+        "TF": 0.832,
+        "CH": 0.804,
+        "EC": 0.72,
+        "SE": 0.54,
+        "SV": 0.58,
+        "AU": 0.65,
+        "LS": 0.448,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-sun-xu-dong",
+      "name": "孙旭东",
+      "title": "副研究员",
+      "eligibility": "eligible",
+      "directionIds": [
+        "ml",
+        "hpc"
+      ],
+      "acmCategories": [
+        "CM",
+        "CSO"
+      ],
+      "rawDirections": [
+        "分布式大数据计算系统"
+      ],
+      "prediger": {
+        "x": -0.59,
+        "y": -0.285
+      },
+      "anchors": {
+        "TF": 0.965,
+        "CH": 0.73,
+        "EC": 0.58,
+        "SE": 0.8,
+        "SV": 0.425,
+        "AU": 0.6,
+        "LS": 0.445,
+        "GM": 0.685
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "工程实战/产学研导向",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-jing",
+      "name": "张晶",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "科研助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-liu-xue-mei",
+      "name": "刘雪梅",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "行政助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-he-bin-qi",
+      "name": "何斌棋",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [
+        "ai"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "人工智能"
+      ],
+      "prediger": {
+        "x": -0.05,
+        "y": 0.5
+      },
+      "anchors": {
+        "TF": 0.78,
+        "CH": 0.8,
+        "EC": 0.7,
+        "SE": 0.55,
+        "SV": 0.58,
+        "AU": 0.72,
+        "LS": 0.52,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-jia-min",
+      "name": "李佳敏",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "财务助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-mo-yin-ru",
+      "name": "莫茵茹",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "行政助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-qian-ting",
+      "name": "陈倩婷",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "研究助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.45,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-tao-wei",
+      "name": "陶炜",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "财务助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.4,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-chen-ying",
+      "name": "陈瑛",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "行政助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-xuan-ting",
+      "name": "张媗婷",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "行政助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhang-xin-qi",
+      "name": "张鑫琦",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "行政助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-li-ru-zheng",
+      "name": "黎儒正",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "研究助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-yang-li-na",
+      "name": "杨立娜",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [],
+      "acmCategories": [],
+      "rawDirections": [
+        "研究助理"
+      ],
+      "prediger": {
+        "x": 0,
+        "y": 0
+      },
+      "anchors": {
+        "TF": 0.5,
+        "CH": 0.5,
+        "EC": 0.5,
+        "SE": 0.5,
+        "SV": 0.5,
+        "AU": 0.5,
+        "LS": 0.5,
+        "GM": 0.5
+      },
+      "baseAccessibilityScore": 0.35,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wen-jia-jun",
+      "name": "文嘉俊",
+      "title": "研究/辅助管理",
+      "eligibility": "excluded",
+      "eligibilityNote": "非本科毕设指导教师岗位（研究/辅助管理或无教学科研方向），已由资格网关剔除。",
+      "directionIds": [
+        "vision"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "模式识别与视频分析"
+      ],
+      "prediger": {
+        "x": -0.2,
+        "y": 0.4
+      },
+      "anchors": {
+        "TF": 0.78,
+        "CH": 0.72,
+        "EC": 0.72,
+        "SE": 0.62,
+        "SV": 0.58,
+        "AU": 0.65,
+        "LS": 0.5,
+        "GM": 0.35
+      },
+      "baseAccessibilityScore": 1,
+      "recruitmentTier": "undergrad_welcome",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": true,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L1_direction_prior",
+      "evidenceTags": [
+        "非指导教师岗位（已过滤）"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-khan-siraj",
+      "name": "Khan Siraj",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "graphics",
+        "hci"
+      ],
+      "acmCategories": [
+        "CM",
+        "HCC"
+      ],
+      "rawDirections": [
+        "大脑媒体可视化"
+      ],
+      "prediger": {
+        "x": 0.7,
+        "y": 0.425
+      },
+      "anchors": {
+        "TF": 0.71,
+        "CH": 0.64,
+        "EC": 0.96,
+        "SE": 0.59,
+        "SV": 0.835,
+        "AU": 0.75,
+        "LS": 0.61,
+        "GM": 0.615
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-hussain-israr",
+      "name": "Hussain Israr",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "biomed"
+      ],
+      "acmCategories": [
+        "APP"
+      ],
+      "rawDirections": [
+        "乳腺肿瘤智能检测诊断算法"
+      ],
+      "prediger": {
+        "x": 0.66,
+        "y": 0.25
+      },
+      "anchors": {
+        "TF": 0.72,
+        "CH": 0.75,
+        "EC": 0.68,
+        "SE": 0.55,
+        "SV": 0.98,
+        "AU": 0.62,
+        "LS": 0.52,
+        "GM": 0.42
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zheng-wei-ling",
+      "name": "郑蔚玲",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "network",
+        "wireless"
+      ],
+      "acmCategories": [
+        "NET"
+      ],
+      "rawDirections": [
+        "传感器网络"
+      ],
+      "prediger": {
+        "x": -0.745,
+        "y": -0.275
+      },
+      "anchors": {
+        "TF": 0.9,
+        "CH": 0.665,
+        "EC": 0.565,
+        "SE": 0.69,
+        "SV": 0.49,
+        "AU": 0.575,
+        "LS": 0.41,
+        "GM": 0.675
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-lin-wu",
+      "name": "林武",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "optimize"
+      ],
+      "acmCategories": [
+        "THEORY"
+      ],
+      "rawDirections": [
+        "演化计算"
+      ],
+      "prediger": {
+        "x": -0.45,
+        "y": 0.75
+      },
+      "anchors": {
+        "TF": 0.8,
+        "CH": 0.88,
+        "EC": 0.45,
+        "SE": 0.52,
+        "SV": 0.52,
+        "AU": 0.72,
+        "LS": 0.62,
+        "GM": 0.58
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "基于标准研究方向先验建档"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-rasha-khaled-musaed-al-huthaifi",
+      "name": "Rasha Khaled Musaed AL-Huthaifi",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "ml"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "Federated Learning"
+      ],
+      "prediger": {
+        "x": -0.025,
+        "y": 0.052
+      },
+      "anchors": {
+        "TF": 0.899,
+        "CH": 0.808,
+        "EC": 0.64,
+        "SE": 0.66,
+        "SV": 0.75,
+        "AU": 0.65,
+        "LS": 0.506,
+        "GM": 0.565
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "交叉应用/社会赋能",
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-huang-qiao-juan",
+      "name": "黄俏娟",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "multimodal",
+        "nlp"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "知识图谱与AI智能体协同技术"
+      ],
+      "prediger": {
+        "x": 0.295,
+        "y": 0.73
+      },
+      "anchors": {
+        "TF": 0.735,
+        "CH": 0.815,
+        "EC": 0.98,
+        "SE": 0.55,
+        "SV": 0.745,
+        "AU": 0.85,
+        "LS": 0.48,
+        "GM": 0.685
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "交叉应用/社会赋能",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-ahmed-diefy-ahmed-salem",
+      "name": "AHMED DIEFY AHMED SALEM",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "biomed"
+      ],
+      "acmCategories": [
+        "APP"
+      ],
+      "rawDirections": [
+        "EEG-based visual semantics decoding"
+      ],
+      "prediger": {
+        "x": 0.5,
+        "y": 0.436
+      },
+      "anchors": {
+        "TF": 0.772,
+        "CH": 0.834,
+        "EC": 0.705,
+        "SE": 0.47,
+        "SV": 0.95,
+        "AU": 0.675,
+        "LS": 0.468,
+        "GM": 0.42
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "顶会顶刊/基金科研导向",
+        "生成式/原型创作"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-zhao-yi-fan",
+      "name": "赵一帆",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "nlp"
+      ],
+      "acmCategories": [
+        "CM"
+      ],
+      "rawDirections": [
+        "不确定性推理"
+      ],
+      "prediger": {
+        "x": 0.25,
+        "y": 0.55
+      },
+      "anchors": {
+        "TF": 0.72,
+        "CH": 0.75,
+        "EC": 0.75,
+        "SE": 0.6,
+        "SV": 0.65,
+        "AU": 0.72,
+        "LS": 0.58,
+        "GM": 0.48
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "基于标准研究方向先验建档"
+      ]
+    },
+    {
+      "mentorId": "szu-cs-wu-xi-ming",
+      "name": "伍曦明",
+      "title": "博士后",
+      "eligibility": "confirm_required",
+      "eligibilityNote": "博士后：建议确认是否具备独立本科毕设指导资格，或由所在课题组教授联合指导。",
+      "directionIds": [
+        "network",
+        "hci"
+      ],
+      "acmCategories": [
+        "NET",
+        "HCC"
+      ],
+      "rawDirections": [
+        "多媒体网络通信"
+      ],
+      "prediger": {
+        "x": -0.015,
+        "y": 0.185
+      },
+      "anchors": {
+        "TF": 0.775,
+        "CH": 0.63,
+        "EC": 0.835,
+        "SE": 0.705,
+        "SV": 0.61,
+        "AU": 0.76,
+        "LS": 0.57,
+        "GM": 0.68
+      },
+      "baseAccessibilityScore": 0.3,
+      "recruitmentTier": "unspecified",
+      "objectiveSignals": {
+        "earlyUndergradWelcome": false,
+        "competitionFriendly": false,
+        "highIntensityWarning": false
+      },
+      "profileConfidence": "L2_public_evidence",
+      "evidenceTags": [
+        "底层系统/硬件紧密",
+        "系统架构/统筹建模",
+        "生成式/原型创作"
+      ]
+    }
+  ]
+}

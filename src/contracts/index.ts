@@ -11,6 +11,7 @@ export type * from "./common";
 export type * from "./graduation";
 export type * from "./identity";
 export type * from "./knowledge";
+export type * from "./matching-model";
 export type * from "./profile";
 export type * from "./progress";
 export type * from "./roadmap";

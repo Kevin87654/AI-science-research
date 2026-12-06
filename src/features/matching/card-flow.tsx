@@ -9,11 +9,11 @@
  *  · 支持逐张撤回（右侧「撤回」），也支持整局重来；
  *  · 卡片与选项文案全部来自 `DeckCard`（固定卡 + 终局动态 PK 卡）。
  */
+import Image from "next/image";
 import type { CSSProperties } from "react";
 
 import { useSwipeDecision, type SwipeDirection } from "@/features/shared/use-swipe-decision";
 
-import { ACT_LABEL } from "./reigns-cards";
 import { METER_META, type DeckCard, type MeterKey, type SwipeRecord } from "./reigns-deck";
 
 export interface CardFlowProps {
@@ -67,37 +67,6 @@ function MeterIcon({ icon }: { icon: "chip" | "spark" | "wand" | "shield" }) {
   );
 }
 
-function CardArt({ index }: { index: number }) {
-  const shape = index % 3;
-  return (
-    <div className="deck-art" aria-hidden="true">
-      <span className="deck-art-no">{String(index).padStart(2, "0")}</span>
-      <svg viewBox="0 0 120 120" className="deck-art-glyph" fill="none" stroke="currentColor" strokeWidth={1.5}>
-        {shape === 0 ? (
-          <>
-            <circle cx="60" cy="60" r="34" />
-            <path d="M60 26v68M26 60h68" />
-            <circle cx="60" cy="60" r="4" fill="currentColor" />
-          </>
-        ) : shape === 1 ? (
-          <>
-            <rect x="28" y="28" width="64" height="64" />
-            <path d="M28 60h64M60 28v64" />
-            <circle cx="60" cy="60" r="9" />
-          </>
-        ) : (
-          <>
-            <path d="M60 22l38 66H22z" />
-            <path d="M60 50l17 30H43z" />
-            <circle cx="60" cy="72" r="3.5" fill="currentColor" />
-          </>
-        )}
-      </svg>
-      <span className="deck-art-note">插画占位</span>
-    </div>
-  );
-}
-
 export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRestart }: CardFlowProps) {
   const index = records.length;
   const { dx, dragging, leaving, commit, handlers } = useSwipeDecision({
@@ -107,11 +76,13 @@ export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRest
 
   if (!card) return null;
 
+  const choiceDetailClass = card.act === "final_pk" ? "deck-choice-sub" : "sr-only";
   const stampLeft = Math.min(1, Math.max(0, -dx / 110));
   const stampRight = Math.min(1, Math.max(0, dx / 110));
 
   return (
     <section className="deck-section" aria-labelledby="deck-heading">
+      <h2 className="sr-only" id="deck-heading">{card.prompt}</h2>
       <div className="deck-status">
         <span role="status" aria-live="polite">
           第 {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} 张
@@ -164,8 +135,8 @@ export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRest
         })}
       </div>
 
-      <div className="deck-stage">
-        <div className="deck-stack">
+      <div className="deck-stage deck-stage-illustrated">
+        <div className="deck-stack deck-stack-illustrated">
           <div className="deck-card deck-card-ghost deck-card-ghost-2" aria-hidden="true" />
           <div className="deck-card deck-card-ghost deck-card-ghost-1" aria-hidden="true" />
           <div
@@ -181,23 +152,16 @@ export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRest
             }
             {...handlers}
           >
-            <div className="deck-card-head">
-              <span className="deck-scene">{ACT_LABEL[card.act]}</span>
-              <span className="deck-tag">插画占位</span>
+            <div className="deck-art" aria-hidden="true">
+              <Image
+                src={`/matching/reigns/${card.illustrationKey ?? card.id}.webp`}
+                alt=""
+                fill
+                unoptimized
+                loading="eager"
+                draggable={false}
+              />
             </div>
-
-            <CardArt index={index + 1} />
-
-            <div className="deck-card-body">
-              <h2 className="deck-statement" id="deck-heading">
-                {card.prompt}
-              </h2>
-            </div>
-
-            <p className="deck-card-foot">
-              <span>← {card.left.label}</span>
-              <span>{card.right.label} →</span>
-            </p>
 
             <span className="deck-stamp deck-stamp-yes" style={{ opacity: stampRight }} aria-hidden="true">
               {card.right.label}
@@ -219,7 +183,7 @@ export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRest
           <span className="deck-choice-key">←</span>
           <span className="deck-choice-text">
             <span className="deck-choice-main">{card.left.label}</span>
-            <span className="deck-choice-sub">{card.left.detail}</span>
+            <span className={choiceDetailClass}>{card.left.detail}</span>
           </span>
         </button>
         <button
@@ -230,12 +194,12 @@ export function CardFlow({ records, card, total, meters, onSwipe, onUndo, onRest
         >
           <span className="deck-choice-text">
             <span className="deck-choice-main">{card.right.label}</span>
-            <span className="deck-choice-sub">{card.right.detail}</span>
+            <span className={choiceDetailClass}>{card.right.detail}</span>
           </span>
           <span className="deck-choice-key">→</span>
         </button>
       </div>
-      <p className="deck-hint">拖拽卡片，或按键盘 ← / →，也可以直接点按钮；选错了可以撤回上一张。</p>
+      <p className="deck-hint">可以先看几秒。左右滑、点按钮或按方向键选择，也可以撤回上一张。</p>
     </section>
   );
 }

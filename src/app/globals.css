@@ -2581,18 +2581,36 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 /* =============================================================
    王权式「是 / 否」卡牌 + D20 揭晓
    ============================================================= */
-.deck-section { margin-top: 30px; }
-.deck-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.deck-title { margin: 6px 0 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
+.deck-section { margin-top: 24px; }
 .deck-restart { flex: none; }
 .deck-status {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px;
-  margin-top: 18px; font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 10px;
+  width: min(430px, 100%); margin-inline: auto;
+  font-family: ui-monospace, Consolas, monospace; font-size: 11px;
   letter-spacing: 0.14em; color: var(--faint);
 }
 .deck-status > span { white-space: nowrap; }
-.deck-dots { display: flex; gap: 5px; list-style: none; margin: 0; padding: 0; }
-.deck-dot { width: 18px; height: 3px; background: var(--line); }
+.deck-meters {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  width: min(430px, 100%); margin: 12px auto 10px; padding: 10px 14px;
+  border: 1px solid var(--line); background: var(--surface);
+}
+.deck-meter { display: grid; gap: 5px; min-width: 0; }
+.deck-meter-head { display: flex; align-items: center; gap: 6px; }
+.deck-meter-icon { display: inline-flex; color: var(--ink); }
+.deck-meter-icon svg { width: 16px; height: 16px; }
+.deck-meter-value {
+  margin-left: auto; font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px; color: var(--ink);
+}
+.deck-meter-track { display: block; height: 5px; border: 1px solid var(--line-strong); background: var(--surface-quiet); }
+.deck-meter-fill { display: block; height: 100%; background: var(--ink); transition: width 320ms var(--ease, ease); }
+.deck-meter-label {
+  font-family: ui-monospace, Consolas, monospace; font-size: 9px; letter-spacing: 0.02em;
+  color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.deck-dots { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.deck-dot { width: 12px; height: 3px; background: var(--line); }
 .deck-dot.is-done { background: var(--ink); }
 .deck-dot.is-current { background: var(--accent); border: 1px solid var(--ink); height: 8px; }
 
@@ -2703,8 +2721,10 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .deck-statement { font-size: 18px; }
   .deck-art-glyph { width: 78px; height: 78px; }
   .deck-choice { height: 50px; }
-  .deck-dot { width: 13px; }
-  .deck-dots { gap: 4px; }
+  .deck-status { gap: 6px 8px; font-size: 10px; letter-spacing: 0.1em; }
+  .deck-dot { width: 8px; }
+  .deck-dots { gap: 3px; }
+  .deck-restart { font-size: 12px; padding: 4px 8px; }
   .reveal-dice .dice-stage { min-height: 360px; }
   .reveal-dice .d20-viewport { height: 300px; }
 }

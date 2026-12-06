@@ -126,12 +126,26 @@ export function buildStudentInput(
   if (answers.length !== cards.length) {
     throw new Error(`答案数量 ${answers.length} 与卡片数量 ${cards.length} 不一致`);
   }
+  return accumulateProfile(answers, cards);
+}
 
+/**
+ * 只累积前 N 张卡的答案，返回当前画像（供卡牌上方的实时指标条使用）。
+ *
+ * 与 `buildStudentInput` 共用同一套累加与钳位逻辑，所以「看到第 3 张时的画像」
+ * 与「答到第 3 张时最终会得到的画像」永远不会出现两套算法。
+ */
+export function accumulateProfile(
+  answers: readonly boolean[],
+  cards: readonly MatchCard[] = DECK_CARDS,
+): Pick<StudentMatchInput, "prediger" | "anchors"> {
+  const limit = Math.min(answers.length, cards.length);
   let x = ZERO_POINT.x;
   let y = ZERO_POINT.y;
   const anchors = blankAnchors();
 
-  cards.forEach((card, index) => {
+  for (let index = 0; index < limit; index++) {
+    const card = cards[index];
     const sign = answers[index] ? 1 : -1;
     x += (card.effect.prediger?.x ?? 0) * sign;
     y += (card.effect.prediger?.y ?? 0) * sign;
@@ -140,7 +154,7 @@ export function buildStudentInput(
       const anchor = key as ScheinAnchorKey;
       anchors[anchor] += (delta ?? 0) * sign;
     }
-  });
+  }
 
   return {
     prediger: {

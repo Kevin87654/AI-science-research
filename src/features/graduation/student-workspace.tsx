@@ -36,11 +36,10 @@ import { WorkspaceBar } from "./workspace-bar";
 
 type FormMessage = { kind: "error" | "ok"; text: string } | null;
 
-const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }> = {
+const HERO: Record<StudentView, { eyebrow: string; title: string; lead?: string }> = {
   match: {
     eyebrow: "毕业设计 · 选导师",
     title: "匹配我的导师",
-    lead: "十张卡片，逐张判断「是 / 否」。判断完由 D20 揭晓最贴近你的方向，再看契合导师与课题灵感。",
   },
   timeline: {
     eyebrow: "毕业设计 · 进度",
@@ -269,7 +268,7 @@ export function StudentWorkspace({
           <h1 className="workspace-title" id="student-title">
             {HERO[view].title}
           </h1>
-          <p className="workspace-lead">{HERO[view].lead}</p>
+          {HERO[view].lead ? <p className="workspace-lead">{HERO[view].lead}</p> : null}
         </section>
 
         {view === "match" ? (

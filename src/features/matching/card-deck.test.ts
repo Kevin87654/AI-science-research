@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { ALL_MENTOR_PROFILES } from "./mentor-profiles.ts";
-import { buildStudentInput, DECK_CARDS, DECK_SIZE } from "./card-deck.ts";
+import { accumulateProfile, buildStudentInput, DECK_CARDS, DECK_SIZE } from "./card-deck.ts";
 import { runMatchEngine } from "./matching-engine.ts";
 
 const ALL_YES = Array.from({ length: DECK_SIZE }, () => true);
@@ -27,6 +27,25 @@ test("全部答「是」与全部答「否」互为镜像，坐标与 8 锚都�
 test("漏答或多答时拒绝折叠，避免把半轮答案当成完整体验", () => {
   assert.throws(() => buildStudentInput(ALL_YES.slice(0, DECK_SIZE - 1)));
   assert.throws(() => buildStudentInput([...ALL_YES, true]));
+});
+
+test("实时指标与最终画像共用同一套累加：空答案从 0.5 起，答满等于 buildStudentInput", () => {
+  const empty = accumulateProfile([]);
+  assert.deepEqual(empty.prediger, { x: 0, y: 0 });
+  assert.equal(empty.anchors.TF, 0.5);
+  assert.equal(empty.anchors.SE, 0.5);
+
+  const first = accumulateProfile([true]);
+  assert.equal(first.anchors.TF, 0.6);
+  assert.equal(first.prediger.x, -0.5);
+
+  const second = accumulateProfile([true, false]);
+  assert.equal(second.anchors.TF, 0.6);
+  assert.equal(second.anchors.CH, 0.4);
+  assert.equal(second.prediger.y, -0.4);
+
+  // 答满后与正式输入完全一致。
+  assert.deepEqual(accumulateProfile(ALL_YES), buildStudentInput(ALL_YES));
 });
 
 test("卡组声明合法：每条卡只含已知的 8 锚与双轴偏移，且偏移量在合理范围", () => {

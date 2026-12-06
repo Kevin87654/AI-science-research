@@ -282,6 +282,11 @@ export function rankDirections(
       fitScore: topsis.fitScore,
       s1Interest: roundTo(s1, 4),
       s2Anchor: roundTo(s2, 4),
+      topsis: {
+        dPlus: roundTo(topsis.dPlus, 4),
+        dMinus: roundTo(topsis.dMinus, 4),
+        closeness: roundTo(topsis.closeness, 4),
+      },
       isInspirationCandidate: false,
     };
   }).sort((a, b) => b.fitScore - a.fitScore || a.face - b.face);
@@ -468,6 +473,11 @@ export function runMatchEngine(
           s2Anchor: roundTo(s2, 4),
           s3Domain: s3 === null ? null : roundTo(s3, 4),
           s4Accessibility: roundTo(s4, 4),
+        },
+        topsis: {
+          dPlus: roundTo(topsis.dPlus, 4),
+          dMinus: roundTo(topsis.dMinus, 4),
+          closeness: roundTo(topsis.closeness, 4),
         },
         matchedDirectionIds,
         topAlignedAnchors,

@@ -2611,7 +2611,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   font-family: ui-monospace, Consolas, monospace; font-size: 9px; letter-spacing: 0.02em;
   color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.deck-dots { display: flex; gap: 3px; list-style: none; margin: 0; padding: 0; }
+.deck-dots { display: flex; flex: 1; justify-content: center; gap: 3px; list-style: none; margin: 0; padding: 0; }
 .deck-dot { width: 11px; height: 3px; background: var(--line); }
 .deck-dot.is-done { background: var(--ink); }
 .deck-dot.is-current { background: var(--accent); border: 1px solid var(--ink); height: 8px; }
@@ -2731,7 +2731,14 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .deck-choice { min-height: 56px; padding: 6px 8px; }
   .deck-choice-main { font-size: 13.5px; }
   .deck-choice-sub { font-size: 9.5px; }
-  .deck-status { gap: 6px 8px; font-size: 10px; letter-spacing: 0.1em; }
+  .deck-status {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "progress actions" "dots dots";
+    gap: 8px 8px; font-size: 10px; letter-spacing: 0.1em;
+  }
+  .deck-status > span { grid-area: progress; }
+  .deck-status-actions { grid-area: actions; justify-self: end; }
+  .deck-dots { grid-area: dots; justify-content: flex-start; }
   .deck-dot { width: 8px; }
   .deck-dots { gap: 2px; }
   .deck-undo, .deck-restart { font-size: 11px; padding: 3px 5px; }

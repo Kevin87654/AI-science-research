@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 /**
  * 「匹配我的导师」主链路（v3：13 张王权卡 → 冷探索 → 终局 PK → D20 揭晓）。
@@ -13,14 +13,19 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import type { Teacher } from "@/contracts";
+import type { MentorMatchResult, StudentMatchInput, Teacher } from "@/contracts";
+import { AnchorRadar } from "./anchor-radar";
 import { CardFlow } from "./card-flow";
+import { applyCritique, CRITIQUES, type CritiqueKey } from "./critique";
 import { DiceRoll } from "./dice-roll";
 import { DirectionIcon } from "./direction-icons";
+import { pickInspirationDirection } from "./inspiration-pick";
 import { MATCH_DIRECTIONS, pickFace } from "./interest-directions";
 import { ALL_MENTOR_PROFILES } from "./mentor-profiles";
 import { runMatchEngine } from "./matching-engine";
 import { MATCHING_CONSTANTS, PREDIGER_QUADRANT_META, SCHEIN_ANCHOR_META } from "./model-config";
+import { MentorDrawer } from "./mentor-drawer";
+import { ResearchMap } from "./research-map";
 import { TOTAL_CARDS } from "./reigns-cards";
 import type { SwipeRecord } from "./reigns-deck";
 import { resolveReignsSession } from "./reigns-session";
@@ -44,9 +49,11 @@ export interface MentorMatchProps {
 function MatchMentorCard({
   match,
   teacher,
+  onExplain,
 }: {
-  match: ReturnType<typeof runMatchEngine>["mentorMatches"][number];
+  match: MentorMatchResult;
   teacher: Teacher | undefined;
+  onExplain: () => void;
 }) {
   const recruitment = teacher?.recruitment.note || teacher?.recruitment.status || "官网未提及招生说明";
 
@@ -103,6 +110,9 @@ function MatchMentorCard({
         ) : (
           <span className="match-teacher-link is-muted">主页未收录</span>
         )}
+        <button type="button" className="match-teacher-link mentor-explain-link" onClick={onExplain}>
+          看匹配解读 →
+        </button>
       </div>
     </li>
   );
@@ -118,31 +128,55 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
   );
 
   const [chosenDirectionId, setChosenDirectionId] = useState<string | null>(null);
+  const [critiqueKey, setCritiqueKey] = useState<CritiqueKey | null>(null);
+  const [critiqueInput, setCritiqueInput] = useState<StudentMatchInput | null>(null);
+  const [explainMatch, setExplainMatch] = useState<MentorMatchResult | null>(null);
   const [face, setFace] = useState<number | null>(null);
   const [rolling, setRolling] = useState(false);
   const [stage, setStage] = useState<Stage>(complete ? "result" : "cards");
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   const card = session.cards[records.length] ?? null;
+  const effectiveInput = critiqueInput ?? finalInput;
+  const effectiveResult = useMemo(
+    () => (effectiveInput ? runMatchEngine(effectiveInput, ALL_MENTOR_PROFILES) : null),
+    [effectiveInput],
+  );
   const mainDirectionId = session.mainDirectionId ?? finalResult?.directionRankings[0]?.directionId ?? null;
-  const activeDirectionId = chosenDirectionId ?? mainDirectionId;
+  const chipDirectionId = critiqueInput ? effectiveResult?.directionRankings[0]?.directionId ?? null : null;
+  const activeDirectionId = chosenDirectionId ??
+    chipDirectionId ??
+    mainDirectionId ??
+    effectiveResult?.directionRankings[0]?.directionId ??
+    null;
   const direction = activeDirectionId
     ? MATCH_DIRECTIONS.find((entry) => entry.id === activeDirectionId) ?? null
     : null;
 
   const restricted = useMemo(() => {
-    if (!finalInput || !direction) return null;
+    if (!effectiveInput || !direction) return null;
     return runMatchEngine(
-      { ...finalInput, options: { restrictToDirectionId: direction.id, limit: MAX_MENTORS } },
+      { ...effectiveInput, options: { restrictToDirectionId: direction.id, limit: MAX_MENTORS } },
       ALL_MENTOR_PROFILES,
     );
-  }, [finalInput, direction]);
+  }, [effectiveInput, direction]);
 
   const teacherById = useMemo(() => new Map(teachers.map((teacher) => [teacher.id, teacher])), [teachers]);
   const inspirationPool = session.inspirationDirectionIds;
-  const quadrant = finalResult ? PREDIGER_QUADRANT_META[finalResult.studentSummary.quadrantId] : null;
-  const anchors = finalResult?.studentSummary.topAnchors ?? [];
+  const quadrant = effectiveResult ? PREDIGER_QUADRANT_META[effectiveResult.studentSummary.quadrantId] : null;
+  const anchors = effectiveResult?.studentSummary.topAnchors ?? [];
+  const anchorRanking = effectiveInput
+    ? (Object.entries(effectiveInput.anchors) as Array<[keyof StudentMatchInput["anchors"], number]>)
+      .sort((left, right) => right[1] - left[1])
+    : [];
   const preferred = finalInput?.preferredDirections ?? [];
+  const topAnchorLabels = anchorRanking
+    .slice(0, 2)
+    .map(([key]) => SCHEIN_ANCHOR_META[key].shortLabel)
+    .join("、");
+  const weakestAnchorLabel = anchorRanking.length > 0
+    ? SCHEIN_ANCHOR_META[anchorRanking[anchorRanking.length - 1][0]].shortLabel
+    : "";
 
   useEffect(() => {
     if (stage === "result") resultHeading.current?.focus();
@@ -167,6 +201,9 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
     if (records.length === 0) return;
     onRecordsChange(records.slice(0, -1));
     setChosenDirectionId(null);
+    setCritiqueKey(null);
+    setCritiqueInput(null);
+    setExplainMatch(null);
     setFace(null);
     setRolling(false);
     setStage("cards");
@@ -175,6 +212,9 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
   function restart() {
     onRecordsChange([]);
     setChosenDirectionId(null);
+    setCritiqueKey(null);
+    setCritiqueInput(null);
+    setExplainMatch(null);
     setFace(null);
     setRolling(false);
     setStage("cards");
@@ -189,12 +229,34 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
   }
 
   function drawInspiration() {
-    if (inspirationPool.length === 0) return;
-    const pick = inspirationPool[Math.floor(Math.random() * inspirationPool.length)];
+    const pick = pickInspirationDirection(inspirationPool);
+    if (!pick) return;
     setChosenDirectionId(pick);
+    setCritiqueKey(null);
+    setCritiqueInput(null);
     setFace(null);
     setRolling(false);
     setStage("dice");
+  }
+
+  function pickCritique(key: CritiqueKey) {
+    if (!finalInput) return;
+    if (key === "inspiration") {
+      const pick = pickInspirationDirection(inspirationPool);
+      if (!pick) return;
+      setChosenDirectionId(pick);
+      setCritiqueKey(null);
+      setCritiqueInput(null);
+      return;
+    }
+    if (critiqueKey === key) {
+      setCritiqueKey(null);
+      setCritiqueInput(null);
+      return;
+    }
+    setChosenDirectionId(null);
+    setCritiqueKey(key);
+    setCritiqueInput(applyCritique(finalInput, key));
   }
 
   if (stage === "cards" && card) {
@@ -326,6 +388,73 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
         </div>
       </section>
 
+      <section className="portrait-section" aria-labelledby="portrait-heading">
+        <header className="portrait-head">
+          <div>
+            <p className="eyebrow">毕设自画像 · 探索轨迹</p>
+            <h2 className="section-title" id="portrait-heading">
+              你更像个什么方向的选手
+            </h2>
+          </div>
+          <p className="section-note">
+            8 锚与坐标都来自刚才的 13 步判断；星图上的折线就是这次探索的轨迹。
+          </p>
+        </header>
+
+        {effectiveInput ? (
+          <>
+            <div className="portrait-grid">
+              <article className="portrait-panel">
+                <header className="portrait-panel-head">
+                  <h3>施恩 8 锚自画像</h3>
+                  <span>0.05–0.95</span>
+                </header>
+                <AnchorRadar anchors={effectiveInput.anchors} />
+                <p className="portrait-note">
+                  主导：{topAnchorLabels} · 最弱：{weakestAnchorLabel}
+                </p>
+              </article>
+
+              <article className="portrait-panel">
+                <header className="portrait-panel-head">
+                  <h3>科研星图与探索轨迹</h3>
+                  <span>{TOTAL_CARDS} 步</span>
+                </header>
+                <ResearchMap
+                  trajectory={session.reduction.trajectory}
+                  finalCoord={effectiveInput.prediger}
+                  activeDirectionId={direction.id}
+                  mentors={(restricted?.mentorMatches ?? []).slice(0, 5)}
+                />
+                <p className="portrait-note">
+                  坐标（{effectiveInput.prediger.x.toFixed(2)}，{effectiveInput.prediger.y.toFixed(2)}）；连线是主方向下 Top 5 导师，仅示意相对位置。
+                </p>
+              </article>
+            </div>
+
+            <div className="critique-row" role="group" aria-label="快速微调">
+              <span className="critique-label">不满意？点一下微调：</span>
+              {CRITIQUES.map((critique) => {
+                const active = critiqueKey === critique.key;
+                const disabled = critique.key === "inspiration" && inspirationPool.length === 0;
+                return (
+                  <button
+                    key={critique.key}
+                    type="button"
+                    className={active ? "critique-chip is-active" : "critique-chip"}
+                    aria-pressed={active}
+                    disabled={disabled}
+                    title={critique.hint}
+                    onClick={() => pickCritique(critique.key)}
+                  >
+                    {critique.label}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        ) : null}
+      </section>
       <section className="match-teachers" aria-labelledby="match-teachers-heading">
         <header className="match-section-head">
           <div>
@@ -343,7 +472,12 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
         {restricted && restricted.mentorMatches.length > 0 ? (
           <ul className="match-teacher-list">
             {restricted.mentorMatches.map((match) => (
-              <MatchMentorCard key={match.mentorId} match={match} teacher={teacherById.get(match.mentorId)} />
+              <MatchMentorCard
+                key={match.mentorId}
+                match={match}
+                teacher={teacherById.get(match.mentorId)}
+                onExplain={() => setExplainMatch(match)}
+              />
             ))}
           </ul>
         ) : (
@@ -375,6 +509,16 @@ export function MentorMatch({ teachers, records = [], onRecordsChange, onOpenDir
           正式课题以学院论文平台「学生选题 → 课题报名」页里的信息为准；联系导师前请自行核实名额与要求。
         </p>
       </section>
+
+      {explainMatch && effectiveInput ? (
+        <MentorDrawer
+          mentorId={explainMatch.mentorId}
+          teacher={teacherById.get(explainMatch.mentorId)}
+          match={explainMatch}
+          input={effectiveInput}
+          onClose={() => setExplainMatch(null)}
+        />
+      ) : null}
     </div>
   );
 }

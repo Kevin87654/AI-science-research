@@ -29,7 +29,11 @@ import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
 import { MentorMatch } from "@/features/matching/mentor-match";
+import { ModelProfileWorkbench } from "@/features/matching/profile-workbench";
+import { reignsReductionToSourceContribution } from "@/features/matching/profile-aggregator";
+import { defaultMatchingProfileStore } from "@/features/matching/profile-store";
 import type { SwipeRecord } from "@/features/matching/reigns-deck";
+import { resolveReignsSession } from "@/features/matching/reigns-session";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
 import { useStudentNodesState } from "./use-student-nodes";
@@ -41,6 +45,10 @@ const HERO: Record<StudentView, { eyebrow: string; title: string; lead?: string 
   match: {
     eyebrow: "毕业设计 · 选导师",
     title: "匹配我的导师",
+  },
+  "profile-model": {
+    eyebrow: "兴趣与匹配模型",
+    title: "我的兴趣画像",
   },
   timeline: {
     eyebrow: "毕业设计 · 进度",
@@ -277,8 +285,32 @@ export function StudentWorkspace({
             key={accountId}
             teachers={catalog.teachers}
             records={deckRecords?.accountId === accountId ? deckRecords.records : []}
-            onRecordsChange={(records) => setDeckRecords({ accountId, records })}
+            onRecordsChange={(records) => {
+              setDeckRecords({ accountId, records });
+              if (records.length > 0) {
+                const resolved = resolveReignsSession(records);
+                defaultMatchingProfileStore.saveSource(
+                  accountId,
+                  reignsReductionToSourceContribution(resolved.reduction),
+                );
+                if (resolved.reduction.input.studentGrade) {
+                  defaultMatchingProfileStore.saveGrade(
+                    accountId,
+                    resolved.reduction.input.studentGrade,
+                  );
+                }
+              } else {
+                defaultMatchingProfileStore.deleteSource(accountId, "reigns-cards");
+              }
+            }}
             onOpenDirectory={() => setView("mentor-rag")}
+          />
+        ) : view === "profile-model" ? (
+          <ModelProfileWorkbench
+            key={accountId}
+            accountId={accountId}
+            teachers={catalog.teachers}
+            onBackToMatch={() => setView("match")}
           />
         ) : view === "timeline" ? (
           timelineBundle

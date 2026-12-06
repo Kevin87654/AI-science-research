@@ -1078,25 +1078,65 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .gate-session-link:hover { border-bottom-color: var(--ink); border-bottom-width: 2px; }
 
-/* 身份入口：一张卡、左右两个去向（学生 / 科研小助理） */
+/* 身份入口：问题居中放大在上，卡片居中，两个选项分列左右 */
 .identity-main {
-  flex: 1; display: grid; justify-items: center; align-content: start;
+  flex: 1; display: flex; flex-direction: column; align-items: center;
   padding-block: 40px 36px;
 }
-.identity-deck { width: min(440px, 100%); margin-top: 10px; }
-.identity-deck .deck-stack { aspect-ratio: 4 / 4.55; }
-.identity-deck .deck-stamp-left { left: 18px; transform: rotate(11deg); }
-.identity-deck .deck-stamp-right { right: 18px; transform: rotate(-11deg); }
-.identity-art { min-height: 168px; }
-.identity-choice {
-  display: grid; place-items: center; align-content: center; gap: 2px;
-  height: 64px; max-width: 200px; text-align: center;
+.identity-head { max-width: 760px; text-align: center; }
+.identity-question {
+  margin: 14px 0 0; font-size: clamp(26px, 3.6vw, 42px);
+  line-height: 1.2; letter-spacing: -0.03em;
 }
-.identity-choice-main { font-size: 15px; line-height: 1.3; }
-.identity-choice-sub {
+.identity-question::after {
+  content: ""; display: block; width: 46px; height: 3px;
+  margin: 16px auto 0; background: var(--accent-deep);
+}
+.identity-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px) minmax(0, 1fr);
+  align-items: center; gap: clamp(14px, 3vw, 40px);
+  width: 100%; max-width: 980px; margin-top: 34px;
+}
+.identity-card-stage { width: 100%; max-width: 430px; margin: 0 auto; }
+.identity-card-stage .deck-stack { aspect-ratio: 4 / 4.5; }
+.identity-card-stage .deck-stamp-left { left: 18px; transform: rotate(11deg); }
+.identity-card-stage .deck-stamp-right { right: 18px; transform: rotate(-11deg); }
+.identity-art { min-height: 172px; }
+.identity-card-body { display: grid; align-content: center; }
+.identity-card-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--faint); }
+
+.identity-side {
+  display: grid; align-content: center; gap: 6px;
+  padding: 16px 14px; border: 1px solid transparent; background: rgba(244, 245, 240, 0.66);
+  cursor: pointer; transition: transform 220ms var(--ease, ease), background 220ms ease, border-color 220ms ease;
+}
+.identity-side-left { justify-items: end; justify-self: end; text-align: right; }
+.identity-side-right { justify-items: start; justify-self: start; text-align: left; }
+.identity-side-key {
   font-family: ui-monospace, Consolas, monospace; font-size: 10px;
-  letter-spacing: 0.06em; color: var(--faint);
+  letter-spacing: 0.18em; color: var(--faint);
+  animation: identityBreathe 3.4s ease-in-out infinite;
 }
+.identity-side-right .identity-side-key { animation-name: identityBreatheRight; animation-delay: 0.6s; }
+.identity-side-label { font-size: clamp(16px, 1.7vw, 21px); font-weight: 750; line-height: 1.35; }
+.identity-side-sub { font-size: 11.5px; color: var(--muted); }
+.identity-side-left:hover, .identity-side-left:focus-visible {
+  background: var(--accent-a25); border-color: var(--ink); transform: translateX(-6px);
+}
+.identity-side-right:hover, .identity-side-right:focus-visible {
+  background: var(--accent-a25); border-color: var(--ink); transform: translateX(6px);
+}
+.identity-side.is-active { background: var(--accent); border-color: var(--ink); }
+.identity-side:disabled { opacity: 0.6; cursor: default; }
+@keyframes identityBreathe {
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(-3px); }
+}
+@keyframes identityBreatheRight {
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(3px); }
+}
+.identity-hint { margin: 22px 0 0; text-align: center; font-size: 12px; color: var(--faint); }
 .identity-mentor {
   display: flex; align-items: baseline; gap: 8px;
   margin: 24px 0 0; font-size: 12.5px; color: var(--faint);
@@ -1416,6 +1456,19 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
    ------------------------------------------------------------- */
 @media (hover: none), (max-width: 900px) {
   .identity-main { padding-block: 26px 28px; }
+  .identity-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "card card" "left right";
+    gap: 12px; margin-top: 22px;
+  }
+  .identity-card-stage { grid-area: card; }
+  .identity-side-left { grid-area: left; }
+  .identity-side-right { grid-area: right; }
+  .identity-side {
+    padding: 12px; border-color: var(--line); background: var(--surface);
+    justify-items: center; justify-self: stretch; text-align: center;
+  }
+  .identity-side:hover, .identity-side:focus-visible { transform: none; }
 
   .workspace-top { flex-wrap: wrap; padding-block: 16px 14px; }
   .workspace-actions { margin-left: auto; }
@@ -1449,7 +1502,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 @media (max-width: 680px) {
   .gate-badge { display: none; }
-  .identity-deck { margin-top: 20px; }
   .workspace-actions { width: 100%; }
   .workspace-actions .button-ghost { flex: 1; }
   .section-head { margin-bottom: 18px; }

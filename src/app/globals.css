@@ -2719,6 +2719,22 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   font-family: ui-monospace, Consolas, monospace; font-size: 9.5px; color: var(--faint);
 }
 
+.deck-stage.deck-stage-illustrated { width: min(620px, 100%); }
+.deck-stack-illustrated { aspect-ratio: auto; }
+.deck-stack-illustrated .deck-card-front {
+  position: relative;
+  display: block;
+  padding: clamp(8px, 2vw, 14px);
+}
+.deck-stack-illustrated .deck-art {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-quiet);
+}
+.deck-stack-illustrated .deck-art img { object-fit: contain; pointer-events: none; }
+
 .deck-card-body { min-height: 0; }
 .deck-statement {
   margin: 2px 0 0; font-size: clamp(18px, 1.6vw, 22px);

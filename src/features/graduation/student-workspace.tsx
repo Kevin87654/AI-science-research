@@ -3,7 +3,8 @@
 /**
  * 大四学生工作台：选导师主链路 + 进度模块。
  *
- * 「匹配我的导师」包括兴趣加点、试炼、投掷和推荐。毕设时间轴有独立的侧栏入口。
+ * 「匹配我的导师」是「十张卡片判断 → D20 揭晓方向 → 契合导师清单」的主链路。
+ * 毕设时间轴有独立的侧栏入口。
  *
  * 时间轴本身仍是一块舞台：
  *   · 左半边 = **学生自己记的**进度（可增删，落在本机）；
@@ -27,9 +28,7 @@ import { addNode, nodesFor, removeNode } from "./student-nodes";
 import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
-import { INITIAL_INTEREST_BUILD, type InterestBuild } from "@/features/matching/interest-build";
 import { MentorMatch } from "@/features/matching/mentor-match";
-import type { MentorProfile } from "@/features/matching/mentor-types";
 
 import { formatIsoDate, latestByDate, pickNextMilestone, toLocalIsoDate } from "./timeline-meta";
 import { useStudentNodesState } from "./use-student-nodes";
@@ -41,7 +40,7 @@ const HERO: Record<StudentView, { eyebrow: string; title: string; lead: string }
   match: {
     eyebrow: "毕业设计 · 选导师",
     title: "匹配我的导师",
-    lead: "按兴趣加点，也可以闯关获取奖励。选择一个候选方向，投掷后查看匹配导师和课题灵感。",
+    lead: "十张卡片，逐张判断「是 / 否」。判断完由 D20 揭晓最贴近你的方向，再看契合导师与课题灵感。",
   },
   timeline: {
     eyebrow: "毕业设计 · 进度",
@@ -100,11 +99,9 @@ function StudentTimelineView({
 
 export function StudentWorkspace({
   catalog,
-  mentors,
   session,
 }: {
   catalog: Catalog;
-  mentors: readonly MentorProfile[];
   session: StudentIdentity;
 }) {
   const isClient = useIsClient();
@@ -115,7 +112,7 @@ export function StudentWorkspace({
   const [note, setNote] = useState("");
   const [message, setMessage] = useState<FormMessage>(null);
   const [view, setView] = useState<StudentView>("match");
-  const [interest, setInterest] = useState<{ accountId: string; build: InterestBuild } | null>(null);
+  const [deckAnswers, setDeckAnswers] = useState<{ accountId: string; answers: boolean[] } | null>(null);
 
   // 切换侧栏视图后回到顶部：否则从很长的时间轴切到「联系导师」，
   // 会直接落在会话中间，连标题都看不到。
@@ -278,9 +275,9 @@ export function StudentWorkspace({
         {view === "match" ? (
           <MentorMatch
             key={accountId}
-            mentors={mentors}
-            build={interest?.accountId === accountId ? interest.build : INITIAL_INTEREST_BUILD}
-            onBuildChange={(build) => setInterest({ accountId, build })}
+            teachers={catalog.teachers}
+            answers={deckAnswers?.accountId === accountId ? deckAnswers.answers : []}
+            onAnswersChange={(answers) => setDeckAnswers({ accountId, answers })}
             onOpenDirectory={() => setView("mentor-rag")}
           />
         ) : view === "timeline" ? (

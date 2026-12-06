@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 
 import { IdentityGate } from "@/features/welcome/identity-gate";
 
 export const metadata: Metadata = {
   title: "选择你的身份",
-  description: "大四学生追踪毕业设计进度，导师查看组内学生，科研萌新继续用科研小助理。",
+  description: "在寻找导师？左滑用深大学号邮箱登录学生工作台，右滑继续用科研小助理。",
 };
 
 /**

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* =============================================================
    科研小助理 · 视觉系统 v5（2026-09-22 第四次调整）
@@ -1066,7 +1066,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .gate-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-block: 26px 8px; }
 .gate-badge { background: rgba(255, 255, 255, 0.72); }
 .gate-main { flex: 1; padding-block: 54px 36px; }
-.gate-title { font-size: clamp(46px, 8vw, 96px); margin: 0 0 18px; }
 
 .gate-session {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
@@ -1079,39 +1078,30 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .gate-session-link:hover { border-bottom-color: var(--ink); border-bottom-width: 2px; }
 
-/*
-   三张身份卡：一张卡 = 一个入口。
-   用 <button> / <a> 本身当卡片（而不是"卡片 + 覆盖链接"），
-   因为这里没有需要保留的网格内边距问题，整块可点最直接。
-*/
-.gate-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 44px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(2px);
+/* 身份入口：一张卡、左右两个去向（学生 / 科研小助理） */
+.identity-main {
+  flex: 1; display: grid; justify-items: center; align-content: start;
+  padding-block: 40px 36px;
 }
-.gate-card {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  padding: 34px 30px 28px; border: 0; border-right: 1px solid var(--line);
-  /* 背景那棵树在第三张卡后面正好是深色的树干，卡片底色要够实，否则字会被压掉 */
-  background: rgba(255, 255, 255, 0.94); color: inherit; font: inherit; text-align: left;
-  text-decoration: none; cursor: pointer;
-  transition: background 0.2s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
+.identity-deck { width: min(440px, 100%); margin-top: 10px; }
+.identity-deck .deck-stack { aspect-ratio: 4 / 4.55; }
+.identity-deck .deck-stamp-left { left: 18px; transform: rotate(11deg); }
+.identity-deck .deck-stamp-right { right: 18px; transform: rotate(-11deg); }
+.identity-art { min-height: 168px; }
+.identity-choice {
+  display: grid; place-items: center; align-content: center; gap: 2px;
+  height: 64px; max-width: 200px; text-align: center;
 }
-.gate-card:last-child { border-right: 0; }
-.gate-card::after {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
-  background: var(--accent-deep); opacity: 0; transition: opacity 0.2s ease;
+.identity-choice-main { font-size: 15px; line-height: 1.3; }
+.identity-choice-sub {
+  font-family: ui-monospace, Consolas, monospace; font-size: 10px;
+  letter-spacing: 0.06em; color: var(--faint);
 }
-.gate-card:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 12px 30px rgba(11, 13, 16, 0.08); z-index: 1; }
-.gate-card:hover::after { opacity: 1; }
-.gate-card-index { font-family: ui-monospace, Consolas, monospace; font-size: 13px; letter-spacing: 0.18em; color: var(--faint); }
-.gate-card-role { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
-.gate-card-en { font-size: 10px; font-weight: 600; letter-spacing: 0.26em; color: var(--faint); }
-.gate-card-desc { flex: 1; margin-top: 6px; font-size: 15.5px; line-height: 1.7; color: var(--muted); }
-.gate-card-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.gate-chip { border: 1px solid var(--line); padding: 3px 10px; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, 0.72); }
-.gate-card-cta { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 15px; font-weight: 700; }
-.gate-note { margin: 22px 0 0; max-width: 760px; font-size: 13px; line-height: 1.7; color: var(--faint); }
+.identity-mentor {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 24px 0 0; font-size: 12.5px; color: var(--faint);
+}
+.identity-mentor .gate-session-link { font-size: 12.5px; }
 
 /* 「返回身份选择」：科研小助理首页顶部那一条 */
 .identity-back { margin: 24px 0 0; }
@@ -1425,11 +1415,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
    窄屏
    ------------------------------------------------------------- */
 @media (hover: none), (max-width: 900px) {
-  .gate-main { padding-block: 36px 28px; }
-  .gate-grid { grid-template-columns: 1fr; margin-top: 32px; }
-  .gate-card { border-right: 0; border-bottom: 1px solid var(--line); padding: 26px 22px; }
-  .gate-card:last-child { border-bottom: 0; }
-  .gate-card:hover { transform: none; box-shadow: none; }
+  .identity-main { padding-block: 26px 28px; }
 
   .workspace-top { flex-wrap: wrap; padding-block: 16px 14px; }
   .workspace-actions { margin-left: auto; }
@@ -1463,7 +1449,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 @media (max-width: 680px) {
   .gate-badge { display: none; }
-  .gate-card-role { font-size: 24px; }
+  .identity-deck { margin-top: 20px; }
   .workspace-actions { width: 100%; }
   .workspace-actions .button-ghost { flex: 1; }
   .section-head { margin-bottom: 18px; }
@@ -2593,87 +2579,136 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .match-topics-foot { margin: 0; padding: 10px 20px; border-top: 1px solid var(--line-soft); font-size: 11.5px; line-height: 1.6; color: var(--faint); }
 
 /* =============================================================
-   兴趣加点、试炼与 D20 预览
+   王权式「是 / 否」卡牌 + D20 揭晓
    ============================================================= */
-.interest-layout {
-  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start; gap: 24px; margin-top: 30px;
+.deck-section { margin-top: 30px; }
+.deck-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.deck-title { margin: 6px 0 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
+.deck-restart { flex: none; }
+.deck-status {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px;
+  margin-top: 18px; font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+  letter-spacing: 0.14em; color: var(--faint);
 }
-.interest-heading {
-  display: flex; align-items: baseline; justify-content: space-between;
-  flex-wrap: wrap; gap: 4px 12px; margin-bottom: 10px;
-}
-.interest-heading h2, .interest-quest-board h3 { margin: 0; font-size: 17px; }
-.interest-heading p, .interest-feedback {
-  margin: 0; color: var(--muted); font-size: 13px;
-}
-.interest-preview { position: sticky; top: 16px; }
-.interest-preview .dice-stage { min-height: 340px; }
-.interest-preview .d20-viewport { height: 300px; }
-.interest-preview .dice-stage[aria-disabled="true"]:not([data-state="rolling"]) { cursor: default; }
-.interest-preview .interest-actions { margin-top: 12px; }
-.interest-preview .interest-actions svg { width: 16px; height: 16px; flex: none; }
-.interest-setup .attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.interest-setup .attr-card { align-items: start; grid-template-columns: 24px minmax(0, 1fr); gap: 6px 9px; }
-.interest-setup .attr-controls { grid-column: 2; }
-.interest-setup .attr-controls button { width: 36px; height: 36px; }
-.interest-setup .attr-controls button:enabled {
-  background: var(--surface); color: var(--ink); cursor: pointer;
-}
-.interest-setup .attr-controls button:enabled:hover,
-.interest-actions button[aria-pressed="true"] { background: var(--accent); color: var(--ink); }
-.interest-quests { margin-top: 22px; }
-.interest-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.interest-actions .button-secondary { display: inline-flex; align-items: center; gap: 5px; }
-.interest-actions button:disabled { opacity: .55; cursor: default; }
-.interest-feedback:not(:empty) { margin-block: 8px; font-weight: 650; color: var(--ink); }
-.interest-quest-board { margin-top: 10px; padding: 14px; border: 1px solid var(--line); background: var(--surface-quiet); }
-.interest-quest-board p { margin: 6px 0 10px; color: var(--muted); font-size: 14px; }
-.interest-quest-slots { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
-.interest-quest-slots li { border-bottom: 1px solid var(--line-strong); padding: 4px 8px; font-size: 13px; }
-.interest-readings { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
-.interest-readings .button-secondary { display: grid; justify-items: center; gap: 4px; min-width: 44px; padding: 5px; }
-.interest-reading-bar { display: flex; align-items: end; height: 46px; width: 14px; }
-.interest-reading-bar span { width: 100%; background: var(--ink); }
-.interest-quests .section-note, .interest-preview .section-note { margin-top: 10px; }
+.deck-status > span { white-space: nowrap; }
+.deck-dots { display: flex; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.deck-dot { width: 18px; height: 3px; background: var(--line); }
+.deck-dot.is-done { background: var(--ink); }
+.deck-dot.is-current { background: var(--accent); border: 1px solid var(--ink); height: 8px; }
 
-@media (max-width: 860px) {
-  .interest-layout { grid-template-columns: minmax(0, 1fr); }
-  .interest-preview { position: static; }
+.deck-stage { width: min(430px, 100%); margin: 16px auto 0; }
+.deck-stack { position: relative; aspect-ratio: 3 / 4.1; }
+.deck-card {
+  position: absolute; inset: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1.45fr) auto auto; gap: 12px;
+  padding: 16px 16px 14px; background: var(--surface); border: 1px solid var(--ink);
 }
+.deck-card-ghost { pointer-events: none; background: var(--surface-quiet); }
+.deck-card-ghost-1 { transform: translateY(9px) rotate(-1.2deg); }
+.deck-card-ghost-2 { transform: translateY(18px) rotate(1.5deg); }
+.deck-card-front {
+  cursor: grab; touch-action: pan-y; user-select: none;
+  box-shadow: 10px 10px 0 rgba(11, 13, 16, 0.08);
+  will-change: transform;
+  animation: deckIn 220ms var(--ease, ease);
+}
+@keyframes deckIn {
+  from { opacity: 0.35; translate: 0 12px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+.deck-card-front[data-dragging] { cursor: grabbing; }
+.deck-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.deck-scene {
+  font-family: ui-monospace, Consolas, monospace; font-size: 10px;
+  letter-spacing: 0.2em; color: var(--faint);
+}
+.deck-tag { padding: 2px 6px; border: 1px solid var(--line-strong); font-size: 10.5px; color: var(--muted); }
+
+.deck-art {
+  position: relative; display: grid; place-items: center; min-height: 150px;
+  border: 1px dashed var(--line-strong); overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 9px, rgba(11, 13, 16, 0.035) 9px 10px),
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 233, 163, 0.2), rgba(255, 233, 163, 0) 62%),
+    var(--surface-quiet);
+}
+.deck-art-no {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: ui-monospace, Consolas, monospace; font-weight: 800;
+  font-size: clamp(92px, 11vw, 148px); line-height: 1; letter-spacing: -0.04em;
+  color: rgba(11, 13, 16, 0.09); pointer-events: none;
+}
+.deck-art-glyph {
+  position: relative; width: clamp(96px, 11vw, 138px); height: auto;
+  color: var(--ink); opacity: 0.55;
+}
+.deck-art-note {
+  position: absolute; right: 10px; bottom: 8px;
+  font-family: ui-monospace, Consolas, monospace; font-size: 9.5px; color: var(--faint);
+}
+
+.deck-card-body { min-height: 0; }
+.deck-statement {
+  margin: 2px 0 0; font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.55; letter-spacing: -0.01em;
+}
+.deck-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.deck-card-foot {
+  display: flex; justify-content: space-between; margin: 0; padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--faint);
+}
+.deck-stamp {
+  position: absolute; top: 44%; padding: 4px 14px; border: 3px solid var(--ink);
+  background: rgba(242, 243, 238, 0.88); font-size: 26px; font-weight: 800;
+  letter-spacing: 0.14em; pointer-events: none;
+}
+.deck-stamp-yes { right: 20px; transform: rotate(-12deg); }
+.deck-stamp-no { left: 20px; transform: rotate(12deg); }
+
+.deck-choices { display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+.deck-choice {
+  flex: 1 1 0; max-width: 190px; height: 54px;
+  border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 16px; cursor: pointer;
+}
+.deck-choice:hover { background: var(--accent); }
+.deck-choice-no:hover { background: var(--surface-quiet); }
+.deck-choice:disabled { opacity: 0.6; cursor: default; }
+.deck-choice-key { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--faint); }
+.deck-hint { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--faint); }
+
+.reveal-section { margin-top: 30px; }
+.reveal-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.reveal-title { margin: 6px 0 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; }
+.reveal-note {
+  margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+  letter-spacing: 0.08em; color: var(--muted);
+}
+.reveal-dice { width: min(560px, 100%); margin: 18px auto 0; }
+.reveal-dice .dice-stage { min-height: 420px; }
+.reveal-dice .d20-viewport { height: 360px; }
+.reveal-hint { margin: 10px 0 0; text-align: center; font-size: 12px; color: var(--faint); }
+
+.match-reasons { display: grid; gap: 5px; list-style: none; margin: 10px 0 0; padding: 0; }
+.match-reasons li { position: relative; padding-left: 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.match-reasons li::before {
+  content: ""; position: absolute; left: 0; top: 0.62em;
+  width: 5px; height: 5px; background: var(--ink);
+}
+.match-disclaimer { margin: 16px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--faint); }
+
 @media (max-width: 520px) {
-  .interest-setup .attr-card { padding-inline: 10px; }
-  .interest-setup .attr-controls button { width: 44px; height: 44px; }
-  .interest-preview .dice-stage { min-height: 300px; }
-  .interest-preview .d20-viewport { height: 265px; }
+  .deck-stage { width: 100%; }
+  .deck-statement { font-size: 18px; }
+  .deck-art-glyph { width: 78px; height: 78px; }
+  .deck-choice { height: 50px; }
+  .deck-dot { width: 13px; }
+  .deck-dots { gap: 4px; }
+  .reveal-dice .dice-stage { min-height: 360px; }
+  .reveal-dice .d20-viewport { height: 300px; }
 }
 
-.attr-grid {
-  list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-}
-.attr-card {
-  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px;
-  padding: 16px 16px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  background: var(--surface); min-width: 0;
-}
-.attr-icon { width: 26px; height: 26px; color: var(--ink); }
-.attr-card-body { min-width: 0; }
-.attr-card-title { margin: 0; font-size: 16.5px; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 7px; }
-.attr-card-text { margin: 4px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
-.attr-bar {
-  margin-top: 9px; height: 7px; border: 1px solid var(--line);
-  background: repeating-linear-gradient(90deg, transparent 0 7px, var(--line-soft) 7px 8px);
-}
-.attr-bar span { display: block; height: 100%; background: var(--ink); }
-.attr-card-meta { margin: 5px 0 0; font-family: ui-monospace, Consolas, monospace; font-size: 9.5px; line-height: 1.7; color: var(--faint); }
-.attr-controls { display: flex; gap: 4px; }
-.attr-controls button {
-  width: 24px; height: 24px; display: grid; place-items: center;
-  border: 1px solid var(--line); background: var(--surface-quiet); color: var(--faint);
-  font-size: 14px; line-height: 1; cursor: not-allowed;
-}
 .timeline-moved .stat-row { margin-top: 18px; }
 
 /* ---- 骰子动画关键帧 ---- */
@@ -2718,7 +2753,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 /* ---- 响应式 ---- */
 @media (max-width: 1080px) {
   .dice-layout { grid-template-columns: minmax(0, 1fr); }
-  .attr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .match-steps { flex-wrap: wrap; }
@@ -2729,7 +2763,6 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .match-topic-list { grid-template-columns: minmax(0, 1fr); }
   .match-topic { border-right: 0; border-bottom: 1px solid var(--line); }
   .match-topic:last-child { border-bottom: 0; }
-  .attr-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   .dice-stage { min-height: 440px; }

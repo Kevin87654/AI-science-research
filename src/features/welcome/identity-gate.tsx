@@ -1,19 +1,16 @@
 "use client";
 
 /**
- * 首页：身份入口。
+ * 首页：身份入口（Reigns 式单张卡）。
  *
- * 原来的 `/` 是科研小助理的首页，现在整站从「选身份」开始：
- *   · 大四学生 → 登录 → `/student`（毕设进度追踪，双时间轴）
- *   · 导师     → 登录 → `/mentor`（搜索并添加学生、查看组内进度）
- *   · 科研萌新 → 免登录 → `/assistant`（原来那套测评 / 路线 / 资料 / 问答）
+ * 整站只有一道选择：屏幕上是一张卡片，问「你是否在寻找导师？」——
+ *   · 左滑 / 点左边 → 学生登录（`/student`，未登录时那边会自动弹深大邮箱登录框）；
+ *   · 右滑 / 点右边 → 科研小助理（`/assistant`，免登录，保留原有探索功能）。
  *
- * 换成「入口页」而不是在原有首页上加三个按钮，是因为**三种身份的下一步完全是三个地方**，
- * 混在一屏里会让第一次来的人不知道该点哪个 —— 与首页原来"先测评"的那条引导思路一致。
- *
- * 已登录用户再点同类卡片时直接进入，不再要求登录一次。
+ * 之前的三张身份卡（学生 / 导师 / 科研萌新）收敛成这一张：新用户第一眼只需要回答
+ * 一个问题，不用先理解三种身份分别是什么；导师入口在生产环境本来就隐藏，这里只在
+ * 非生产环境保留一个小链接，方便开发与演示。
  */
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -21,134 +18,146 @@ import { LogoLockup } from "@/components/logo";
 import type { Role } from "@/contracts";
 import { LoginDialog } from "@/features/auth/login-dialog";
 import { useRoleSession } from "@/features/auth/use-role-session";
-
-interface IdentityCard {
-  key: Role | "newcomer";
-  index: string;
-  title: string;
-  en: string;
-  /** 部分卡片（如科研萌新）不需要描述文案。 */
-  description?: string;
-  meta: string[];
-  cta: string;
-}
-
-const IDENTITIES: readonly IdentityCard[] = [
-  {
-    key: "student",
-    index: "01",
-    title: "大四学生",
-    en: "GRADUATING STUDENT",
-    description: "深大计软学生毕设管理工具入口",
-    meta: ["需要登录", "双时间轴", "可自行添加节点"],
-    cta: "登录并追踪进度",
-  },
-  {
-    key: "mentor",
-    index: "02",
-    title: "导师",
-    en: "MENTOR",
-    description: "课题组学生管理终端入口",
-    meta: ["需要登录", "小组管理", "组内进度"],
-    cta: "登录并管理学生",
-  },
-  {
-    key: "newcomer",
-    index: "03",
-    title: "科研萌新",
-    en: "NEWCOMER",
-    meta: ["无需登录", "原有功能"],
-    cta: "直接进入",
-  },
-];
+import { useSwipeDecision } from "@/features/shared/use-swipe-decision";
 
 const ENTRY_PATH: Record<Role, string> = { student: "/student", mentor: "/mentor" };
-
-const ROLE_NAME: Record<Role, string> = { student: "大四学生", mentor: "导师" };
 
 export function IdentityGate() {
   const router = useRouter();
   const session = useRoleSession();
   const [pendingRole, setPendingRole] = useState<Role | null>(null);
+  const [navigating, setNavigating] = useState(false);
 
-  function enterAs(role: Role) {
-    // 已用同一身份登录过就直接进，不再弹一次窗。
-    if (session?.role === role) {
-      router.push(ENTRY_PATH[role]);
-      return;
-    }
-    setPendingRole(role);
-  }
+  const { dx, dragging, leaving, commit, handlers } = useSwipeDecision({
+    disabled: navigating || pendingRole !== null,
+    onDecide: (direction) => {
+      setNavigating(true);
+      router.push(direction === "left" ? "/student" : "/assistant");
+    },
+  });
+
+  const stampStudent = Math.min(1, Math.max(0, -dx / 110));
+  const stampAssistant = Math.min(1, Math.max(0, dx / 110));
 
   return (
-    <div className="gate">
+    <div className="gate identity-gate">
       <header className="gate-top container">
         <LogoLockup size={40} />
       </header>
 
-      <main id="main-content" className="container gate-main">
-        <h1 className="gate-title">选择你的身份</h1>
+      <main id="main-content" className="container identity-main">
+        <section className="deck-section identity-deck" aria-labelledby="identity-question">
+          <div className="deck-status">
+            <span>身份入口 · 1 / 1</span>
+            <span>左右滑动选择</span>
+          </div>
 
-        {session?.role === "mentor" && process.env.NODE_ENV !== "production" ? (
-          <p className="gate-session">
-            当前已登录：<strong>{session.name}</strong>（{ROLE_NAME[session.role]} · {session.accountId}）
+          <div className="deck-stage">
+            <div className="deck-stack">
+              <div className="deck-card deck-card-ghost deck-card-ghost-1" aria-hidden="true" />
+              <div
+                className="deck-card deck-card-front identity-card"
+                data-dragging={dragging || undefined}
+                data-leaving={leaving ?? undefined}
+                style={{
+                  transform: `translateX(${dx}px) rotate(${dx / 30}deg)`,
+                  transition: dragging ? "none" : "transform 190ms var(--ease, ease)",
+                }}
+                {...handlers}
+              >
+                <div className="deck-card-head">
+                  <span className="deck-scene">身份入口</span>
+                  <span className="deck-tag">左右滑</span>
+                </div>
+
+                <div className="deck-art identity-art" aria-hidden="true">
+                  <span className="deck-art-no">?</span>
+                  <svg
+                    viewBox="0 0 120 120"
+                    className="deck-art-glyph"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                  >
+                    <path d="M60 20v80" />
+                    <path d="M36 34h40l12 9-12 9H36z" />
+                    <path d="M84 70H44l-12 9 12 9h40z" />
+                    <circle cx="60" cy="20" r="3.5" fill="currentColor" />
+                  </svg>
+                  <span className="deck-art-note">两个入口示意</span>
+                </div>
+
+                <div className="deck-card-body">
+                  <h1 className="deck-statement" id="identity-question">
+                    你是否在寻找导师？
+                  </h1>
+                  <p className="deck-note">
+                    左滑：学生登录，用深大学号邮箱进入毕设工作台。右滑：科研小助理，免登录继续原来的探索。
+                  </p>
+                </div>
+
+                <p className="deck-card-foot">
+                  <span>← 学生登录</span>
+                  <span>科研小助理 →</span>
+                </p>
+
+                <span
+                  className="deck-stamp deck-stamp-left"
+                  style={{ opacity: stampStudent }}
+                  aria-hidden="true"
+                >
+                  学生
+                </span>
+                <span
+                  className="deck-stamp deck-stamp-right"
+                  style={{ opacity: stampAssistant }}
+                  aria-hidden="true"
+                >
+                  小助理
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="deck-choices">
             <button
-              className="gate-session-link"
               type="button"
-              onClick={() => router.push(ENTRY_PATH[session.role])}
+              className="deck-choice identity-choice"
+              onClick={() => commit("left")}
+              disabled={Boolean(leaving) || navigating}
             >
-              继续进入 →
+              <span className="identity-choice-main">是，我在找导师</span>
+              <span className="identity-choice-sub">学生登录 · 需要深大邮箱</span>
             </button>
+            <button
+              type="button"
+              className="deck-choice identity-choice"
+              onClick={() => commit("right")}
+              disabled={Boolean(leaving) || navigating}
+            >
+              <span className="identity-choice-main">否，先随便看看</span>
+              <span className="identity-choice-sub">科研小助理 · 免登录</span>
+            </button>
+          </div>
+          <p className="deck-hint">左滑学生登录 · 右滑科研小助理，也可以按键盘 ← / →。</p>
+        </section>
+
+        {process.env.NODE_ENV !== "production" ? (
+          <p className="identity-mentor">
+            <span>导师身份？</span>
+            <button
+              type="button"
+              className="gate-session-link"
+              onClick={() => {
+                if (session?.role === "mentor") router.push("/mentor");
+                else setPendingRole("mentor");
+              }}
+            >
+              登录管理学生 →
+            </button>
+            {session?.role === "mentor" ? <span>（当前：{session.name}）</span> : null}
           </p>
         ) : null}
-
-        <div className="gate-grid">
-          {IDENTITIES.map((identity) => {
-            const role = identity.key;
-            if (role === "mentor" && process.env.NODE_ENV === "production") return null;
-            const body = (
-              <>
-                <span className="gate-card-index">{identity.index}</span>
-                <span className="gate-card-role">{identity.title}</span>
-                <span className="gate-card-en">{identity.en}</span>
-                {identity.description ? (
-                  <span className="gate-card-desc">{identity.description}</span>
-                ) : null}
-                <span className="gate-card-meta">
-                  {identity.meta.map((item) => (
-                    <span className="gate-chip" key={item}>
-                      {item}
-                    </span>
-                  ))}
-                </span>
-                <span className="gate-card-cta">
-                  {identity.cta}
-                  <span aria-hidden="true">→</span>
-                </span>
-              </>
-            );
-
-            if (role === "newcomer" || role === "student") {
-              return (
-                <Link className="gate-card" href={role === "student" ? "/student" : "/assistant"} key={identity.key}>
-                  {body}
-                </Link>
-              );
-            }
-
-            return (
-              <button
-                className="gate-card"
-                key={identity.key}
-                type="button"
-                onClick={() => enterAs(role)}
-              >
-                {body}
-              </button>
-            );
-          })}
-        </div>
-
       </main>
 
       <footer className="container site-footer">科研小助理 · 深圳大学酱味大鸡队呈现</footer>

@@ -21,7 +21,7 @@ export default async function StudentPage() {
   const session = await readStudentSession((await cookies()).get(STUDENT_COOKIE_NAME)?.value);
   if (!session) return <RoleGate role="student" />;
 
-  const { catalog, mentors } = loadDataset();
+  const { catalog } = loadDataset();
 
-  return <StudentWorkspace key={session.id} catalog={catalog} mentors={mentors} session={session} />;
+  return <StudentWorkspace key={session.id} catalog={catalog} session={session} />;
 }

@@ -11,6 +11,7 @@
  * 移动端（≤900px）自动折到卡片下方并排；拖拽卡片时对应一侧会高亮。
  * 导师入口在生产环境本来就隐藏，这里只在非生产环境保留一个小链接。
  */
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -38,6 +39,7 @@ export function IdentityGate() {
 
   const stampStudent = Math.min(1, Math.max(0, -dx / 110));
   const stampAssistant = Math.min(1, Math.max(0, dx / 110));
+  const illustrationProgress = Math.min(1, Math.max(0, (Math.abs(dx) - 8) / 56));
   const activeSide = dx < -26 ? "left" : dx > 26 ? "right" : null;
 
   return (
@@ -88,20 +90,27 @@ export function IdentityGate() {
                 </div>
 
                 <div className="deck-art identity-art" aria-hidden="true">
-                  <span className="deck-art-no">?</span>
-                  <svg
-                    viewBox="0 0 120 120"
-                    className="deck-art-glyph"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                  >
-                    <path d="M60 20v80" />
-                    <path d="M36 34h40l12 9-12 9H36z" />
-                    <path d="M84 70H44l-12 9 12 9h40z" />
-                    <circle cx="60" cy="20" r="3.5" fill="currentColor" />
-                  </svg>
-                  <span className="deck-art-note">两个入口示意</span>
+                  <Image src="/brand/identity-entry.webp" alt="" fill unoptimized loading="eager" draggable={false} />
+                  <Image
+                    className="identity-art-variant"
+                    src="/brand/identity-entry-mentor.webp"
+                    alt=""
+                    fill
+                    unoptimized
+                    loading="eager"
+                    draggable={false}
+                    style={{ opacity: dx < 0 ? illustrationProgress : 0 }}
+                  />
+                  <Image
+                    className="identity-art-variant"
+                    src="/brand/identity-entry-assistant.webp"
+                    alt=""
+                    fill
+                    unoptimized
+                    loading="eager"
+                    draggable={false}
+                    style={{ opacity: dx > 0 ? illustrationProgress : 0 }}
+                  />
                 </div>
 
                 <div className="deck-card-body identity-card-body">
@@ -113,7 +122,7 @@ export function IdentityGate() {
                   style={{ opacity: stampStudent }}
                   aria-hidden="true"
                 >
-                  学生
+                  毕设
                 </span>
                 <span
                   className="deck-stamp deck-stamp-right"

@@ -1098,10 +1098,22 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   width: 100%; max-width: 980px; margin-top: 34px;
 }
 .identity-card-stage { width: 100%; max-width: 430px; margin: 0 auto; }
-.identity-card-stage .deck-stack { aspect-ratio: 4 / 4.5; }
+.identity-card-stage .deck-stack { aspect-ratio: 1; }
 .identity-card-stage .deck-stamp-left { left: 18px; transform: rotate(11deg); }
 .identity-card-stage .deck-stamp-right { right: 18px; transform: rotate(-11deg); }
-.identity-art { min-height: 172px; }
+.identity-card .identity-art {
+  min-height: 0;
+  border-style: solid;
+  border-color: var(--line-soft);
+  background: var(--surface-quiet);
+}
+.identity-art img { object-fit: contain; pointer-events: none; }
+.identity-card:not([data-dragging]) .identity-art-variant {
+  transition: opacity 150ms var(--ease, ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-card .identity-art-variant { transition: none; }
+}
 .identity-card-body { display: grid; align-content: center; }
 .identity-card-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--faint); }
 

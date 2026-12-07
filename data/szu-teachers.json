@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "checkedAt": "2026-11-27",
-  "scope": "深圳大学计算机与软件学院公开资料目录；非全校目录。",
+  "checkedAt": "2026-09-19",
+  "scope": "深圳大学计算机与软件学院智能服务计算研究中心教师公开资料样本；非全校目录。",
   "notice": "核验日期指本次阅读官方页面的日期，不是学校更新日期；当前名额一律待确认。",
   "teachers": [
     {
@@ -303,7 +303,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -564,7 +564,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -813,7 +813,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "常年招收博士、硕士（含学硕专硕）及本科研究实习生，深圳大学本校学生优先；申请需填写在线问卷并提交简历、研究计划、成绩单等材料。",
+        "note": "常年招收博士、硕士及本科研究实习生，深圳大学本校学生优先；申请需填写在线问卷并提交简历、研究计划、成绩单等材料。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -826,7 +826,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -1287,7 +1287,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎本科生、硕博生及博士后加入团队，对人工智能、计算机视觉、多媒体等方向感兴趣即可，邮件主题请注明申请类型与姓名。",
+        "note": "欢迎对人工智能、计算机视觉、多媒体等方向感兴趣的同学加入团队，含本科生、硕博生及博士后；邮件主题请注明申请类型与姓名。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -1300,7 +1300,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -1496,7 +1496,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招收硕士、博士生共3-4名，同时欢迎本科生入组开展课题研究，联系fchen@szu.edu.cn。",
+        "note": "课题组每年招收硕士、博士生共3-4名，同时欢迎本科生入组开展课题研究，联系 fchen@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -1509,7 +1509,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -1549,7 +1549,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎具备人工智能、多模态学习、大模型等相关背景的本科生、硕博生联系交流，同时招聘博士后与研究员。",
+        "note": "欢迎具备人工智能、多模态学习、大模型、智能体技术等相关背景的本科生、硕博生联系交流，同时招聘博士后与研究员。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -1562,7 +1562,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -1601,7 +1601,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收致力于学术研究与工程实践的硕士生和本科生，欢迎联系duzh@szu.edu.cn。",
+        "note": "课题组长期招收致力于学术研究与工程实践的硕士生和本科生，欢迎联系 duzh@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -1614,7 +1614,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -1813,7 +1813,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "招收具身感知与灵巧操作方向硕博生（26年秋季仍有名额），也欢迎本科生参与工程开发或科研探索，联系494496585@qq.com。",
+        "note": "欢迎对具身感知与灵巧操作方向感兴趣的同学加入；本科生可参与工程开发或科研探索，联系 494496585@qq.com。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -1826,7 +1826,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -2240,7 +2240,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎本科生与研究生加入团队，方向涵盖家禽智慧养殖、Linux操作系统、云计算/物联网中间件、并行分布式算法与数据建模分析。",
+        "note": "欢迎研究生与本科生加入团队，方向涵盖家禽智慧养殖、Linux操作系统、云计算/物联网中间件、并行分布式算法与数据建模，联系 yuhongf@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -2253,7 +2253,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -2769,7 +2769,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收博士生、硕士生和本科生，也招博士后与工程师，欢迎邮件联系。",
+        "note": "课题组长期招收博士生、硕士生和本科生，以及博士后与工程师，欢迎联系 yuelingche@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -2782,7 +2782,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -2982,8 +2982,8 @@
         ]
       },
       "recruitment": {
-        "status": "已确认",
-        "note": "团队招博士、硕士及博士后，也欢迎大学生参与竞赛与科研；有相关论文者优先，有意请发简历至ljma1990@szu.edu.cn。",
+        "status": "页面欢迎本科生",
+        "note": "团队招博士、硕士及博士后，也欢迎大学生参与竞赛、科研与项目学习；博士岗位有相关论文者优先，有意请发简历至 ljma1990@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3088,7 +3088,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎研究生新生与本科生加入团队，也招计算机视觉与深度学习方向博士后。",
+        "note": "欢迎感兴趣的研究生新生与本科生加入团队，另招计算机视觉与深度学习方向博士后。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3101,7 +3101,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3313,7 +3313,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3462,7 +3462,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收硕士与博士研究生，也欢迎对视觉、图形、点云、视频感兴趣的本科生提前入组。",
+        "note": "长期招收硕士与博士，也欢迎对视觉、图形、点云、视频感兴趣的本科生提前入组，联系 wuyuan.xie@gmail.com。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3475,7 +3475,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3514,7 +3514,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "2026-2027学年仍有硕士名额，招生专业含计算机科学与技术、计算机技术、人工智能；支持本科低年级同学提前进组。",
+        "note": "2026-2027学年仍有硕士名额，支持本科低年级同学提前进组、积累项目经历并完成毕业设计，联系 m.xu@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3527,7 +3527,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3567,7 +3567,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收博士后、博士生、硕士生和本科生，欢迎对物联网、深度学习及计算机视觉交叉方向感兴趣的同学联系。",
+        "note": "课题组长期招收博士后、博士生、硕士生和本科生，欢迎对物联网、深度学习及计算机视觉交叉方向感兴趣的同学联系 yaojunmei@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3580,7 +3580,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3621,7 +3621,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "常年招收博士、硕士（含学硕与专硕）及本科实习生，优秀者可推荐海内外高校交流，欢迎踏实肯干的同学。",
+        "note": "常年招收博士、硕士（含学硕专硕）及本科实习生，优秀者可推荐至海内外高校交流，欢迎踏实肯干的同学联系。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3634,7 +3634,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -3725,7 +3725,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收研究生和本科实习生，欢迎邮件联系。",
+        "note": "长期招收研究生和本科实习生，欢迎联系 ckjiang@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -3738,7 +3738,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4042,7 +4042,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "常年招收硕士、博士及本科实习生，推免本课题组者优先；本科生需大二及以上、实习不少于6个月，申请须提交简历、研究计划与科研证明材料。",
+        "note": "常年招硕士、博士及本科实习生，欢迎数学/计算机/AI等相关背景、大二及以上的本科生提前联系；本科实习不少于6个月，需提交简历、研究计划等材料。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4055,7 +4055,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4147,7 +4147,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎硕士、博士报考，也欢迎本科生进组开展科研；来信可附个人简历并简要介绍兴趣方向。",
+        "note": "欢迎本科生进组开展科研，可围绕已有课题或个人兴趣讨论，来信可附简历，联系 jia.wang@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4160,7 +4160,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4202,7 +4202,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "课题组常年招收研究生及本科实习生，欢迎校内校外优秀学生邮件联系。",
+        "note": "课题组经费充足，常年招研究生及本科实习生，欢迎校内外优秀学生邮件联系 yang.shu@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4215,7 +4215,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4254,7 +4254,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "招收本科生加入iMUSE研究组，开展计算机视觉、嵌入式AI或移动应用开发项目；2026年博士名额已满，2027级博士预录取下半年开启。",
+        "note": "欢迎对计算机视觉、三维视觉感兴趣的同学报考博士/硕士，也欢迎本科生加入iMUSE研究组开展科研或竞赛项目；26年博士名额已满，27级预录取下半年开启。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4267,7 +4267,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4517,7 +4517,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎计算机视觉、视觉情感分析方向的同学联系，招收硕士研究生与本科毕设学生。",
+        "note": "欢迎对计算机视觉、视觉情感分析感兴趣的同学联系，包括硕士研究生、本科毕设学生等。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4530,7 +4530,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4570,7 +4570,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎人工智能安全与优化方向的同学加入，鼓励本科生进组；需具备基本Python或Matlab编程能力与持续学习的耐心，每周一次一对一讨论。",
+        "note": "欢迎人工智能安全+优化方向的同学加入，鼓励并支持本科生进组，提供从入门到论文发表的完整路径；需基本Python/Matlab编程能力，联系 songbai@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4583,7 +4583,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4935,7 +4935,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎踏实努力的研究生与本科生联系，共同完成高水平成果。",
+        "note": "欢迎对研究方向感兴趣且踏实努力的同学联系，包括研究生与本科生，联系 zhaoyang1990@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -4948,7 +4948,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -4988,7 +4988,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收硕士生与本科生，优先接收有意推免的同学，面向大二及以上相关专业本科生，每年招研究生3-4名；申请需提交简历、研究设想和科研佐证材料，编程与数学基础扎实者优先。",
+        "note": "团队长期招收硕士生与本科生，欢迎计算机、数学、AI等相关专业大二及以上本科生提前对接；需提交简历、研究设想及科研佐证材料至 xlluo@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5001,7 +5001,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5203,7 +5203,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎熟练掌握Python/PyTorch且有深度学习基础的研究生、本科生加入，需提交简历、成绩单和代表作（如有）；目前招收专硕，另有本科生竞赛招募。",
+        "note": "欢迎掌握Python/PyTorch、有深度学习基础的研究生与本科生加入；另招竞赛本科生3名，需发简历、成绩单至 cocogt@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5216,7 +5216,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5255,7 +5255,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招1-2名硕士，推免生优先考虑有编程经验和科研经历者；欢迎学有余力、对科研感兴趣的本科生入组，也欢迎参加机器学习或计算机视觉竞赛的同学交流。",
+        "note": "每年招1-2名硕士生；本科生学有余力、对科研有兴趣并希望继续深造者欢迎入组，也欢迎参加机器学习、计算机视觉竞赛的同学合作交流。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5268,7 +5268,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5411,7 +5411,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "招收研究生（含推免生、考研生）和本科生，欢迎计算机视觉、弱监督学习、医学影像分析、3D点云解析方向且自驱力强的同学联系。",
+        "note": "招收计算机视觉、弱监督学习、医学影像分析、3D点云方向的研究生和本科生，要求自驱力强，联系 weijun@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5424,7 +5424,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5463,7 +5463,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎对智能体技术或网络流量分析感兴趣的研究生和本科生加入，需发送简历、成绩单及代表作；建议大二下或大三上提前进组实习，发放实习津贴。",
+        "note": "欢迎对智能体技术或网络流量分析感兴趣的研究生和本科生加入；本科生建议大二下/大三上提前进组实习（有津贴），需发简历、成绩单及代表作。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5476,7 +5476,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5516,7 +5516,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招收有强自驱力的研究生（含推免生）及高年级本科研究实习生，邮件联系；依托省实验室等平台提供具有竞争力的薪资。",
+        "note": "每年招收自驱力强的研究生及高年级本科研究实习生，欢迎邮件联系。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5529,7 +5529,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5568,7 +5568,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "有2027级硕士研究生招生名额；欢迎对AIGC感兴趣的研究生（推免、考研）与本科生（科研实习）加入，需发简历及证明材料至邮箱。",
+        "note": "欢迎对AIGC感兴趣的研究生（推免、考研）与本科生（科研实习）加入课题组，需将简历及相关证明材料发送至邮箱。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5581,7 +5581,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5622,7 +5622,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "长期招收对数据隐私安全或AI安全训练感兴趣的研究生和本科生，需发简历、成绩单及代表作；目前有2027年专硕名额，欢迎推免、考研同学咨询。",
+        "note": "欢迎对数据隐私安全或AI安全训练技术感兴趣的研究生和本科生加入，需发简历、成绩单及代表作至 tanqi@szu.edu.cn；目前有2027年专硕名额。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5635,7 +5635,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5675,7 +5675,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招2-3名研究生（含推免），也欢迎动手能力强、课余时间充足的本科生加入课题组，参与科研项目和论文工作。",
+        "note": "欢迎对大模型、多智能体、社交模拟等方向感兴趣的同学加入；也欢迎动手能力强、课余时间充足的本科生参与科研项目与论文工作。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5688,7 +5688,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5727,7 +5727,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎对推荐系统（多目标推荐、多模态推荐等）感兴趣的研究生、本科生加入，发简历至邮箱即可，无硬性门槛。",
+        "note": "欢迎对推荐系统（多目标、多模态推荐等）感兴趣的研究生、本科生加入，请发简历至 lixueqi@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5740,7 +5740,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5779,7 +5779,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "2027级硕士生名额充足；长期欢迎深圳大学本科生加入课题组，提供科研训练与能力实践平台，并在论文发表和职业发展上给予支持。",
+        "note": "长期欢迎深圳大学本科生加入课题组，提供科研训练与能力实践平台，并在论文发表和职业发展上给予支持；2027级硕士名额充足。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5792,7 +5792,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5832,7 +5832,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎对多模态学习、多模态大模型及第一人称视觉感兴趣的同学联系，可招硕士研究生及本科毕设学生，无硬性要求。",
+        "note": "欢迎对多模态学习、多模态大模型及第一人称视觉感兴趣的同学联系，可招收硕士研究生及本科毕设学生。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5845,7 +5845,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5885,7 +5885,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招收自驱力强的研究生，推免生须通过预推免并确定来深大再联系；另招学有余力的本科生（含非深大），要求数学、英语和编程基础扎实。",
+        "note": "每年招收自驱力强的研究生，也招募对科研有浓厚兴趣、学有余力的本科同学（含非深大），要求数学、英语和编程基础扎实。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5898,7 +5898,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5940,7 +5940,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "招研究生（软件工程、人工智能、计算机技术），要求数理课程基础扎实、精通至少两门编程语言、英语听说读写强；招1-3年级本科生，要求数学编程成绩较高、能投入50-70%课余时间科研。",
+        "note": "招收1-3年级本科生，要求数学与编程课程成绩较高、课余50%-70%时间投入科研，需修读线性代数、概率统计、Matlab/Python等课程。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -5953,7 +5953,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -5993,7 +5993,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "当前有2027级硕士指标，要求品行端正、英语读写好、数学基础扎实、有科研热情，邮件附成绩单简历；欢迎网安、数学、计算机等相关专业本科生进组科研实习。",
+        "note": "欢迎网安、信息安全、数学、通信、控制、计算机、软件相关专业的本科生加入课题组科研实习；研究生要求品行端正、英语读写良好、数学基础扎实。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6006,7 +6006,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -6046,7 +6046,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "目前有2027级硕士生、博士生招收指标，并招聘副研究员和博士后；尤其欢迎对人工智能、多模态有热情或动手能力强、数学功底扎实的同学（含本科生）加入。",
+        "note": "欢迎对人工智能、多模态方向有热情或动手能力强、数学功底扎实的同学（含本科生）加入课题组；2027级硕士、博士名额充足。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6059,7 +6059,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -6098,7 +6098,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "课题组长期招收硕士生和本科实习生，提供一对一指导；需准备简历、成绩单、项目与科研经历邮件联系，期望有热情、有想法、有执行力。",
+        "note": "课题组长期招收硕士生和本科实习生，方向为多模态大模型、计算机视觉、智能体、图神经网络与数据挖掘；需备好简历、成绩单及科研经历邮件联系。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6111,7 +6111,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -6206,7 +6206,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "2026级、2027级硕士生名额充足，长期欢迎深圳大学本科生加入课题组，提供科研训练与论文发表、职业发展支持，无硬性要求。",
+        "note": "长期欢迎深圳大学本科生加入课题组，提供科研训练与能力实践平台；2026、2027级硕士名额充足。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6219,7 +6219,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -6417,7 +6417,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "27届硕士尚有招生名额，欢迎来信沟通；也欢迎对相关方向感兴趣的本科生一起合作科研。",
+        "note": "27届硕士尚有招生名额，欢迎意向同学来信沟通，也期待对相关方向感兴趣的本科生一起合作科研。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6430,7 +6430,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -6942,7 +6942,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "每年招硕士研究生3-4名及研究助理若干；也欢迎对科研和研发实践感兴趣且课余时间充裕的本科生加入。",
+        "note": "每年招硕士3-4名及研究助理若干，也欢迎对科研和研发实践感兴趣、课余时间充裕的本科生加入，联系 feiqiao@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -6955,7 +6955,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false
@@ -8060,7 +8060,7 @@
       },
       "recruitment": {
         "status": "页面欢迎本科生",
-        "note": "欢迎对研究方向感兴趣的研究生新生和本科生加入，欢迎咨询，无硬性要求。",
+        "note": "欢迎对研究方向感兴趣的研究生新生和本科生加入，欢迎咨询，联系 wenjiajun@szu.edu.cn。",
         "currentAvailability": "unknown"
       },
       "representativeWorks": [],
@@ -8073,7 +8073,7 @@
         "nextSteps": []
       },
       "pendingConfirmation": [
-        "当前是否接受本科生及具体参与条件",
+        "是否接受本科生",
         "代表作与荣誉需人工核实"
       ],
       "isDemo": false

@@ -877,7 +877,7 @@ export function PredigerStarMap({
                 strokeWidth={1.4}
                 strokeDasharray="2 2"
               >
-                <title>小游戏自动测算原位</title>
+                <title>多源互动综合测算原位</title>
               </circle>
             </g>
           ) : null}

@@ -29,6 +29,7 @@ import { OrbitTimeline } from "./orbit-timeline";
 import { ProgressAiPanel } from "./progress-ai-panel";
 import { TeacherDirectory } from "@/features/resources/teacher-directory";
 import { MentorMatch } from "@/features/matching/mentor-match";
+import { MicroLabLobby } from "@/features/matching/micro-lab/lab-lobby";
 import { ModelProfileWorkbench } from "@/features/matching/profile-workbench";
 import { reignsReductionToSourceContribution } from "@/features/matching/profile-aggregator";
 import { defaultMatchingProfileStore } from "@/features/matching/profile-store";
@@ -45,6 +46,10 @@ const HERO: Record<StudentView, { eyebrow: string; title: string; lead?: string 
   match: {
     eyebrow: "毕业设计 · 选导师",
     title: "匹配我的导师",
+  },
+  "micro-lab": {
+    eyebrow: "方向微体验 · 第二画像来源",
+    title: "计院微实验室",
   },
   "profile-model": {
     eyebrow: "兴趣与匹配模型",
@@ -306,12 +311,20 @@ export function StudentWorkspace({
             onOpenDirectory={() => setView("mentor-rag")}
             onOpenProfileWorkbench={() => setView("profile-model")}
           />
+        ) : view === "micro-lab" ? (
+          <MicroLabLobby
+            key={accountId}
+            accountId={accountId}
+            onOpenProfileWorkbench={() => setView("profile-model")}
+            onBackToMatch={() => setView("match")}
+          />
         ) : view === "profile-model" ? (
           <ModelProfileWorkbench
             key={accountId}
             accountId={accountId}
             teachers={catalog.teachers}
             onBackToMatch={() => setView("match")}
+            onOpenMicroLab={() => setView("micro-lab")}
           />
         ) : view === "timeline" ? (
           timelineBundle

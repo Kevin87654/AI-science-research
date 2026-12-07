@@ -2937,15 +2937,11 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .portrait-workbench-link:hover { color: var(--muted); }
 .portrait-star-panel { margin-top: 16px; padding: 16px 18px 16px; }
 .star-scope-bar {
-  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
 }
-.star-scope-btn {
-  padding: 5px 10px; border: 1px solid var(--line-strong); background: var(--surface);
-  color: var(--muted); font: inherit; font-size: 12px; cursor: pointer;
-}
-.star-scope-btn:hover { color: var(--ink); background: var(--surface-quiet); }
-.star-scope-btn.is-active {
-  border-color: var(--ink); background: var(--ink); color: #ffffff; font-weight: 600;
+.star-scope-pill {
+  padding: 4px 10px; border: 1px solid var(--ink); background: var(--surface);
+  color: var(--ink); font-size: 12px; font-weight: 600;
 }
 .star-trajectory-toggle {
   display: inline-flex; align-items: center; gap: 5px; margin-left: 4px;

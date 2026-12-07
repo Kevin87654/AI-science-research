@@ -245,3 +245,40 @@ test("算法透明透视字段：runMatchEngine 透出精确 TOPSIS 几何距离
   assert.ok(Math.abs(mentorCloseness - topMentor.topsis.closeness) < 1e-3);
   assert.ok(Math.abs(topMentor.topsis.closeness * 100 - topMentor.fitScore) <= 0.15);
 });
+
+test("clearManualOverrideField({ kind: 'prediger' })：一次性同步回多源小游戏综合坐标且保留锚点微调", () => {
+  let record = createEmptyProfileRecord("stu-multi-sync", "2026-12-07T04:00:00.000Z");
+  record = upsertSourceContribution(record, {
+    sourceId: "reigns-cards",
+    label: "王权抉择卡",
+    predigerDelta: { x: 0.2, y: -0.5 },
+    updatedAt: "2026-12-07T04:01:00.000Z",
+  });
+  record = upsertSourceContribution(record, {
+    sourceId: "future-mini-game",
+    label: "未来新小游戏",
+    predigerDelta: { x: 0.15, y: 0.2 },
+    updatedAt: "2026-12-07T04:02:00.000Z",
+  });
+  record = setManualOverrides(
+    record,
+    { prediger: { x: -0.8, y: 0.9 }, anchors: { LS: 0.88 } },
+    "2026-12-07T04:03:00.000Z",
+  );
+
+  const before = synthesizeStudentProfile(record);
+  assert.equal(before.effectiveInput.prediger.x, -0.8);
+  assert.equal(before.effectiveInput.prediger.y, 0.9);
+  assert.equal(before.overriddenFields.predigerX, true);
+  assert.equal(before.overriddenFields.predigerY, true);
+
+  record = clearManualOverrideField(record, { kind: "prediger" }, "2026-12-07T04:04:00.000Z");
+  const after = synthesizeStudentProfile(record);
+  assert.equal(after.overriddenFields.predigerX, false);
+  assert.equal(after.overriddenFields.predigerY, false);
+  assert.equal(after.effectiveInput.prediger.x, after.computed.prediger.x);
+  assert.equal(after.effectiveInput.prediger.y, after.computed.prediger.y);
+  assert.equal(after.effectiveInput.prediger.x, 0.35);
+  assert.equal(after.effectiveInput.prediger.y, -0.3);
+  assert.equal(after.effectiveInput.anchors.LS, 0.88, "锚点手动微调应原样保留");
+});

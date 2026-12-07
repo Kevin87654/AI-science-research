@@ -13,7 +13,7 @@ import Link from "next/link";
 
 import { LogoMark } from "@/components/logo";
 
-export type StudentView = "match" | "profile-model" | "timeline" | "mentor-rag";
+export type StudentView = "match" | "micro-lab" | "profile-model" | "timeline" | "mentor-rag";
 
 const TABS: readonly { key: StudentView; label: string; icon: React.ReactNode }[] = [
   {
@@ -27,6 +27,16 @@ const TABS: readonly { key: StudentView; label: string; icon: React.ReactNode }[
         <circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none" />
         <circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none" />
         <circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    key: "micro-lab",
+    label: "计院微实验室",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 3.5h6M10 3.5v5.2L5.5 18.2A1.6 1.6 0 0 0 6.9 20.5h10.2a1.6 1.6 0 0 0 1.4-2.3L14 8.7V3.5" />
+        <path d="M7.8 14.5h8.4" />
       </svg>
     ),
   },

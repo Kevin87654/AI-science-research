@@ -11,6 +11,7 @@
 import type { IsoDateTime } from "../../contracts/common.ts";
 import type {
   ManualProfileOverrides,
+  MicroLabRating,
   ProfileSourceContribution,
   StudentGrade,
   StudentProfileRecord,
@@ -22,7 +23,10 @@ import {
   clearManualOverrideField,
   createEmptyProfileRecord,
   removeSourceContribution,
+  resetSourceWeights,
   setManualOverrides,
+  setMicroLabState,
+  setSourceWeights,
   setStudentGrade,
   upsertSourceContribution,
   type ManualOverrideFieldTarget,
@@ -74,6 +78,16 @@ function isManualOverrides(value: unknown): value is ManualProfileOverrides {
   return true;
 }
 
+function isMicroLabRating(value: unknown): value is MicroLabRating {
+  if (!isRecord(value)) return false;
+  if (typeof value.stationId !== "string" || value.stationId.trim().length === 0) return false;
+  if (typeof value.directionId !== "string" || value.directionId.trim().length === 0) return false;
+  if (typeof value.score !== "number" || !Number.isFinite(value.score)) return false;
+  if (typeof value.unfamiliarButCurious !== "boolean") return false;
+  if (typeof value.ratedAt !== "string") return false;
+  return true;
+}
+
 function isStudentProfileRecord(value: unknown): value is StudentProfileRecord {
   if (!isRecord(value)) return false;
   if (value.schemaVersion !== PROFILE_SCHEMA_VERSION) return false;
@@ -89,6 +103,18 @@ function isStudentProfileRecord(value: unknown): value is StudentProfileRecord {
   if (!isRecord(value.sources)) return false;
   for (const item of Object.values(value.sources)) {
     if (!isSourceContribution(item)) return false;
+  }
+  if (value.sourceWeights !== undefined) {
+    if (!isRecord(value.sourceWeights)) return false;
+    for (const w of Object.values(value.sourceWeights)) {
+      if (typeof w !== "number" || !Number.isFinite(w) || w < 0) return false;
+    }
+  }
+  if (value.microLabRatings !== undefined) {
+    if (!isRecord(value.microLabRatings)) return false;
+    for (const r of Object.values(value.microLabRatings)) {
+      if (!isMicroLabRating(r)) return false;
+    }
   }
   if (value.manualOverrides !== null && !isManualOverrides(value.manualOverrides)) {
     return false;
@@ -267,6 +293,29 @@ export function createMatchingProfileStore(
     return mutateAccount(accountId, (current) => setStudentGrade(current, grade, now));
   }
 
+  function saveSourceWeights(
+    accountId: string,
+    patch: Record<string, number>,
+    now?: IsoDateTime,
+  ): ProfileSaveOutcome {
+    return mutateAccount(accountId, (current) => setSourceWeights(current, patch, now));
+  }
+
+  function clearSourceWeights(accountId: string, now?: IsoDateTime): ProfileSaveOutcome {
+    return mutateAccount(accountId, (current) => resetSourceWeights(current, now));
+  }
+
+  function saveMicroLabState(
+    accountId: string,
+    ratings: Record<string, MicroLabRating>,
+    contribution: ProfileSourceContribution | null,
+    now?: IsoDateTime,
+  ): ProfileSaveOutcome {
+    return mutateAccount(accountId, (current) =>
+      setMicroLabState(current, ratings, contribution, now),
+    );
+  }
+
   function clearAccount(accountId: string): ProfileSaveOutcome {
     const trimmedId = accountId.trim();
     if (!trimmedId) return { ok: false, message: "缺少学生账号标识。" };
@@ -288,6 +337,9 @@ export function createMatchingProfileStore(
     resetManualField,
     resetAllManualOverrides,
     saveGrade,
+    saveSourceWeights,
+    clearSourceWeights,
+    saveMicroLabState,
     clearAccount,
   };
 }

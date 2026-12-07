@@ -498,6 +498,25 @@
   border-bottom: 1px solid var(--line);
 }
 
+.coordOverrideBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.coordOverrideText {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  flex: 1 1 320px;
+}
+
 .mapModeToggle {
   display: inline-flex;
   align-items: center;
@@ -1142,4 +1161,109 @@
   font-size: 13px;
   color: var(--faint);
   line-height: 1.55;
+}
+
+/* ---- 多源权重配比滑块与双源认知反差洞察（Phase 1A） ---- */
+.headerActionGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.blendMixerBar {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-quiet);
+  display: grid;
+  gap: 10px;
+}
+
+.blendMixerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.blendMixerTitle {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 12px;
+}
+
+.blendMixerReadout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.blendMixerReadout strong {
+  color: var(--ink);
+}
+
+.blendPresets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blendSliderRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.blendEndLabel {
+  font-size: 11.5px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.blendSlider {
+  width: 100%;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.blendHintRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.blendHintRow strong {
+  color: var(--ink);
+}
+
+.insightBanner {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--ink);
+  background: var(--surface-quiet);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.insightBannerContrast {
+  border-left-color: var(--accent-deep);
+  background: #fffdf5;
+}
+
+@media (max-width: 720px) {
+  .blendSliderRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
 }

@@ -1,0 +1,641 @@
+.lobby {
+  display: grid;
+  gap: 22px;
+  margin-top: 22px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 20px 22px;
+}
+
+.panelHighlight {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.heroHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+
+.heroTitle {
+  margin: 4px 0 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.heroDesc {
+  margin: 8px 0 0;
+  max-width: 680px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btnPrimary {
+  padding: 9px 15px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btnPrimary:hover {
+  opacity: 0.9;
+}
+
+.btnSecondary {
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btnSecondary:hover {
+  background: var(--surface-quiet);
+  border-color: var(--ink);
+}
+
+.btnGhost {
+  border: 0;
+  background: none;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btnGhost:hover {
+  color: var(--ink);
+}
+
+.summaryStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.summaryCell {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-quiet);
+}
+
+.summaryLabel {
+  display: block;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.summaryValue {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.summaryNote {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 学术背书与公式区 */
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  margin: 4px 0 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.refGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.refCard {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.refCite {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.refTopic {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.refFinding {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.refApply {
+  margin: auto 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.formulaBox {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: #fffdf6;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.formulaBox strong {
+  color: var(--ink);
+}
+
+.formulaCode {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+/* 4 象限 × 2 工位蓝图矩阵 */
+.quadrantGroup {
+  display: grid;
+  gap: 12px;
+}
+
+.quadrantHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.quadrantTitle {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.quadrantAxis {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.stationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stationCard {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 150ms var(--ease);
+}
+
+.stationCard:hover {
+  border-color: var(--ink);
+}
+
+.stationCardRated {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent-deep);
+}
+
+.stationTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stationBadgeRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.codePill {
+  padding: 2px 6px;
+  background: var(--ink);
+  color: #ffffff;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.phasePill {
+  padding: 2px 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-quiet);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.statusPill {
+  padding: 2px 7px;
+  border: 1px dashed var(--line-strong);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.ratedPill {
+  padding: 2px 8px;
+  border: 1px solid var(--ink);
+  background: var(--accent);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.stationTitle {
+  margin: 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.stationTagline {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.metaTag {
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  background: var(--surface-quiet);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.metaTagStrong {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stationFoot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.coordNote {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+/* 详情与引擎联调弹窗 */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(11, 13, 16, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.modalDialog {
+  width: min(920px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  padding: 22px 24px;
+}
+
+.modalHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modalTitle {
+  margin: 6px 0 0;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.modalSub {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.modalClose {
+  flex: none;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.modalClose:hover {
+  border-color: var(--ink);
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.blueprintCol,
+.engineCol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.devNotice {
+  padding: 11px 13px;
+  border: 1px dashed var(--ink);
+  background: #fffdf5;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.devNotice strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.subBlockTitle {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.scenarioText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.stepList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.hintBox {
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-deep);
+  background: var(--surface-quiet);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ratingBox {
+  padding: 16px;
+  border: 1px solid var(--ink);
+  background: var(--surface-quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ratingQuestion {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.scoreBar {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.scoreBtn {
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.scoreBtn:hover {
+  border-color: var(--ink);
+  background: #fffdf5;
+}
+.scoreBtnActive {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--accent);
+}
+
+.scoreEnds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.curiousToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.curiousToggle input {
+  margin-top: 2px;
+  accent-color: var(--ink);
+}
+
+.curiousSub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+.ratingActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.impactCard {
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  display: grid;
+  gap: 9px;
+}
+
+.impactHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.impactTitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.impactMetric {
+  padding: 8px 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-quiet);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.impactMetric strong {
+  display: block;
+  margin-top: 2px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.anchorChipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.anchorChip {
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-quiet);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.anchorChipPos {
+  border-color: var(--ink);
+  background: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .summaryStrip,
+  .stationGrid,
+  .modalGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .scoreBar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

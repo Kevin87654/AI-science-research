@@ -159,7 +159,6 @@ export function MentorMatch({
   const [critiqueKey, setCritiqueKey] = useState<CritiqueKey | null>(null);
   const [critiqueInput, setCritiqueInput] = useState<StudentMatchInput | null>(null);
   const [explainMatch, setExplainMatch] = useState<MentorMatchResult | null>(null);
-  const [mapScope, setMapScope] = useState<"all" | "direction">("all");
   const [showTrajectory, setShowTrajectory] = useState(true);
   const [selectedMapMentorId, setSelectedMapMentorId] = useState<string | null>(null);
   const [face, setFace] = useState<number | null>(null);
@@ -254,24 +253,20 @@ export function MentorMatch({
     );
   }, [effectiveInput, direction]);
 
-  /** 星图展示的 Top 匹配池：默认全院综合（与「我的兴趣画像」工作台 100% 同步），可一键切当前方向。 */
-  const starMapMatches = useMemo(() => {
-    if (mapScope === "direction") return restricted?.mentorMatches ?? [];
-    return effectiveResult?.mentorMatches ?? [];
-  }, [mapScope, restricted, effectiveResult]);
+  /** 结算页星图专注于本局王权结果：固定高亮当前方向下 Top 5 导师，与下方导师清单严格一一对应。 */
+  const starMapMatches = useMemo(() => restricted?.mentorMatches ?? [], [restricted]);
 
   const activeMapMentor = useMemo(() => {
-    const pool = effectiveResult?.mentorMatches ?? [];
-    const preferredPool = starMapMatches.length > 0 ? starMapMatches : pool;
+    const allPool = effectiveResult?.mentorMatches ?? [];
     if (selectedMapMentorId) {
       return (
-        preferredPool.find((item) => item.mentorId === selectedMapMentorId) ??
-        pool.find((item) => item.mentorId === selectedMapMentorId) ??
-        preferredPool[0] ??
+        starMapMatches.find((item) => item.mentorId === selectedMapMentorId) ??
+        allPool.find((item) => item.mentorId === selectedMapMentorId) ??
+        starMapMatches[0] ??
         null
       );
     }
-    return preferredPool[0] ?? null;
+    return starMapMatches[0] ?? null;
   }, [selectedMapMentorId, starMapMatches, effectiveResult]);
 
   const teacherById = useMemo(() => new Map(teachers.map((teacher) => [teacher.id, teacher])), [teachers]);
@@ -731,14 +726,14 @@ export function MentorMatch({
       <section className="portrait-section" aria-labelledby="portrait-heading">
         <header className="portrait-head">
           <div>
-            <p className="eyebrow">毕设自画像 · 全院科研星图</p>
+            <p className="eyebrow">本局王权复盘 · 探索轨迹与方向星图</p>
             <h2 className="section-title" id="portrait-heading">
               你更像个什么方向的选手
             </h2>
           </div>
           <div className="portrait-head-right">
             <p className="section-note">
-              与「我的兴趣画像」共用同一套全院 141 位导师星图与坐标算法，支持拖拽平移、缩放与点击导师查看解读。
+              此星图仅基于本局王权 13 步（及下方临时预览）展示「{direction.name}」Top 5 导师；融合多游戏来源与手动精调的总星图请在「我的兴趣画像」查看。
             </p>
             {onOpenProfileWorkbench ? (
               <button
@@ -746,7 +741,7 @@ export function MentorMatch({
                 className="portrait-workbench-link"
                 onClick={onOpenProfileWorkbench}
               >
-                去「我的兴趣画像」精调坐标与 8 锚 →
+                去「我的兴趣画像」查看多源总星图 →
               </button>
             ) : null}
           </div>
@@ -756,9 +751,9 @@ export function MentorMatch({
           <>
             <article className="portrait-panel portrait-star-panel">
               <header className="portrait-panel-head">
-                <h3>全院科研星图与探索轨迹</h3>
+                <h3>本局王权探索星图</h3>
                 <span>
-                  {ELIGIBLE_MENTOR_PROFILES.length} 位导师 · 坐标（{effectiveInput.prediger.x.toFixed(2)}，
+                  {ELIGIBLE_MENTOR_PROFILES.length} 位导师 · 本局落点（{effectiveInput.prediger.x.toFixed(2)}，
                   {effectiveInput.prediger.y.toFixed(2)}）
                 </span>
               </header>
@@ -772,25 +767,12 @@ export function MentorMatch({
                 selectedMentorId={activeMapMentor?.mentorId ?? null}
                 onSelectMentor={(mentorId) => setSelectedMapMentorId(mentorId)}
                 trajectory={showTrajectory ? session.reduction.trajectory : undefined}
-                legendHint="浏览模式：按住左键拖拽平移、Ctrl+滚轮缩放，点击任意导师星点切换焦点"
+                legendHint="本局王权只读星图：拖拽平移、Ctrl+滚轮缩放，点击任意导师星点切换焦点"
                 toolbarLeft={
-                  <div className="star-scope-bar" role="group" aria-label="星图高亮口径">
-                    <button
-                      type="button"
-                      className={mapScope === "all" ? "star-scope-btn is-active" : "star-scope-btn"}
-                      aria-pressed={mapScope === "all"}
-                      onClick={() => setMapScope("all")}
-                    >
-                      全院综合 Top 5（同步工作台）
-                    </button>
-                    <button
-                      type="button"
-                      className={mapScope === "direction" ? "star-scope-btn is-active" : "star-scope-btn"}
-                      aria-pressed={mapScope === "direction"}
-                      onClick={() => setMapScope("direction")}
-                    >
-                      当前方向 Top 5（{direction.name}）
-                    </button>
+                  <div className="star-scope-bar">
+                    <span className="star-scope-pill">
+                      本局当前方向 Top 5 · {direction.name}
+                    </span>
                     <label className="star-trajectory-toggle">
                       <input
                         type="checkbox"

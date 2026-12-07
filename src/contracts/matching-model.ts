@@ -207,20 +207,36 @@ export interface MentorMatchResult {
 // 多源画像聚合与持久化契约（支撑多小游戏增量写入 + 用户手动微调 + 浏览器持久化）
 // ============================================================================
 
+/** 多源融合模式：blend 为主评估来源按比例加权混合（永不溢出）；additive 为温和增量叠加 */
+export type ProfileSourceMergeMode = "blend" | "additive";
+
+/** 单个微实验室方向工位的用户评分记录（唯一模型输入） */
+export interface MicroLabRating {
+  stationId: string;
+  directionId: string;
+  /** 1 ~ 10 整数喜好评分 */
+  score: number;
+  /** UCI 2024：目前还不熟，但很想学（触发防误扣分保护） */
+  unfamiliarButCurious: boolean;
+  ratedAt: IsoDateTime;
+}
+
 /** 单个小游戏或交互模块的独立贡献记录（按 sourceId 隔离，重玩/重置互不污染） */
 export interface ProfileSourceContribution {
-  /** 来源模块唯一 ID（如 "reigns-cards" / "gpu-balloon" / "ai-intent"） */
+  /** 来源模块唯一 ID（如 "reigns-cards" / "direction-lab" / "ai-intent"） */
   sourceId: string;
-  /** 展示用来源名称（如 "王权抉择卡" / "自由想法解析"） */
+  /** 展示用来源名称（如 "王权抉择卡" / "计院微实验室" / "自由想法解析"） */
   label: string;
-  /** 该模块对 Prediger 双轴的偏移贡献（相对原点 (0,0) 累加） */
+  /** 该模块对 Prediger 双轴的偏移贡献（相对原点 (0,0)） */
   predigerDelta?: Partial<PredigerCoord>;
-  /** 该模块对施恩 8 锚的偏移贡献（相对基准 0.5 累加） */
+  /** 该模块对施恩 8 锚的偏移贡献（相对基准 0.5） */
   anchorDeltas?: Partial<Record<ScheinAnchorKey, number>>;
   /** 该模块产出的意向方向列表 */
   preferredDirections?: DirectionPreference[];
   /** 可选来源权重（默认 1.0） */
   weight?: number;
+  /** 可选融合模式：主评估来源用 "blend"，增量补充用 "additive" */
+  mergeMode?: ProfileSourceMergeMode;
   /** 最近一次写入时间 */
   updatedAt: IsoDateTime;
 }
@@ -244,9 +260,21 @@ export interface StudentProfileRecord {
   studentGrade?: StudentGrade;
   /** 各小游戏/交互模块的独立贡献映射表（key = sourceId） */
   sources: Record<string, ProfileSourceContribution>;
+  /** 用户自定义的主评估来源相对权重（key = sourceId，如 { "reigns-cards": 0.7, "direction-lab": 0.3 }） */
+  sourceWeights?: Record<string, number>;
+  /** 「计院微实验室」各代表性工位的 1~10 分评分记录（key = stationId） */
+  microLabRatings?: Record<string, MicroLabRating>;
   /** 用户手动微调覆盖层（null 表示完全采用自动测算值） */
   manualOverrides: ManualProfileOverrides | null;
   updatedAt: IsoDateTime;
+}
+
+/** 参与归一化混合的主评估来源权重摘要 */
+export interface BlendSourceRatio {
+  sourceId: string;
+  label: string;
+  rawWeight: number;
+  normalizedRatio: number;
 }
 
 /** 实时合成后的完整透明快照（供前端面板同时展示自动测算值、手动微调与最终生效输入） */
@@ -268,6 +296,8 @@ export interface SynthesizedProfileSnapshot {
   };
   /** 当前已记录的来源列表（按更新时间倒序） */
   activeSources: ProfileSourceContribution[];
+  /** 参与归一化权重混合的主来源占比摘要（用于 STEP 02 权重滑块可视化） */
+  blendSources: BlendSourceRatio[];
 }
 
 /**
@@ -339,71 +369,4 @@ export interface MentorExplanation {
   interviewQuestions: string[];
   /** 固定合规免责提示 */
   disclaimer: string;
-}
-
-// ============================================================================
-// 多源画像聚合与持久化契约（支撑多小游戏增量写入 + 用户手动微调 + 浏览器持久化）
-// ============================================================================
-
-/** 单个小游戏或交互模块的独立贡献记录（按 sourceId 隔离，重玩/重置互不污染） */
-export interface ProfileSourceContribution {
-  /** 来源模块唯一 ID（如 "reigns-cards" / "gpu-balloon" / "ai-intent"） */
-  sourceId: string;
-  /** 展示用来源名称（如 "王权抉择卡" / "自由想法解析"） */
-  label: string;
-  /** 该模块对 Prediger 双轴的偏移贡献（相对原点 (0,0) 累加） */
-  predigerDelta?: Partial<PredigerCoord>;
-  /** 该模块对施恩 8 锚的偏移贡献（相对基准 0.5 累加） */
-  anchorDeltas?: Partial<Record<ScheinAnchorKey, number>>;
-  /** 该模块产出的意向方向列表 */
-  preferredDirections?: DirectionPreference[];
-  /** 可选来源权重（默认 1.0） */
-  weight?: number;
-  /** 最近一次写入时间 */
-  updatedAt: IsoDateTime;
-}
-
-/** 用户手动微调覆盖层（优先级高于小游戏测算值，支持单项恢复与一键清空） */
-export interface ManualProfileOverrides {
-  /** 用户手动指定的 Prediger 坐标轴值（[-1, 1]） */
-  prediger?: Partial<PredigerCoord>;
-  /** 用户手动拖动的施恩 8 锚滑块值（每项 [0, 1]） */
-  anchors?: Partial<Record<ScheinAnchorKey, number>>;
-  /** 用户手动指定的意向方向列表 */
-  preferredDirections?: DirectionPreference[];
-  /** 最近一次手动微调时间 */
-  updatedAt: IsoDateTime;
-}
-
-/** 按学生账号隔离保存的个人兴趣画像完整档案 */
-export interface StudentProfileRecord {
-  schemaVersion: string;
-  accountId: string;
-  studentGrade?: StudentGrade;
-  /** 各小游戏/交互模块的独立贡献映射表（key = sourceId） */
-  sources: Record<string, ProfileSourceContribution>;
-  /** 用户手动微调覆盖层（null 表示完全采用自动测算值） */
-  manualOverrides: ManualProfileOverrides | null;
-  updatedAt: IsoDateTime;
-}
-
-/** 实时合成后的完整透明快照（供前端面板同时展示自动测算值、手动微调与最终生效输入） */
-export interface SynthesizedProfileSnapshot {
-  /** 仅由各小游戏/交互模块自动聚合出的基准值（不含手动覆盖） */
-  computed: {
-    prediger: PredigerCoord;
-    anchors: ScheinAnchorVector;
-    preferredDirections: DirectionPreference[];
-  };
-  /** 叠加用户手动微调后的最终生效输入（可直接传入 runMatchEngine） */
-  effectiveInput: StudentMatchInput;
-  /** 标记哪些维度当前被用户手动覆写（供前端展示角标或单项恢复按钮） */
-  overriddenFields: {
-    predigerX: boolean;
-    predigerY: boolean;
-    anchors: ScheinAnchorKey[];
-    preferredDirections: boolean;
-  };
-  /** 当前已记录的来源列表（按更新时间倒序） */
-  activeSources: ProfileSourceContribution[];
 }

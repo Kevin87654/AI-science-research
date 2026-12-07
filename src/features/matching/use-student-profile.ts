@@ -13,6 +13,7 @@ import { useCallback, useMemo, useSyncExternalStore } from "react";
 
 import type {
   MatchEngineOutput,
+  MicroLabRating,
   ProfileSourceContribution,
   StudentGrade,
   StudentMatchInput,
@@ -39,6 +40,12 @@ export interface UseStudentProfileResult {
   clearManualField: (target: ManualOverrideFieldTarget) => ProfileSaveOutcome;
   clearAllManual: () => ProfileSaveOutcome;
   updateGrade: (grade: StudentGrade | undefined) => ProfileSaveOutcome;
+  updateSourceWeights: (patch: Record<string, number>) => ProfileSaveOutcome;
+  resetSourceWeights: () => ProfileSaveOutcome;
+  saveMicroLabState: (
+    ratings: Record<string, MicroLabRating>,
+    contribution: ProfileSourceContribution | null,
+  ) => ProfileSaveOutcome;
   resetProfile: () => ProfileSaveOutcome;
 }
 
@@ -101,6 +108,23 @@ export function useStudentProfile(
     [accountId],
   );
 
+  const updateSourceWeights = useCallback(
+    (patch: Record<string, number>) =>
+      defaultMatchingProfileStore.saveSourceWeights(accountId, patch),
+    [accountId],
+  );
+
+  const resetSourceWeights = useCallback(
+    () => defaultMatchingProfileStore.clearSourceWeights(accountId),
+    [accountId],
+  );
+
+  const saveMicroLabState = useCallback(
+    (ratings: Record<string, MicroLabRating>, contribution: ProfileSourceContribution | null) =>
+      defaultMatchingProfileStore.saveMicroLabState(accountId, ratings, contribution),
+    [accountId],
+  );
+
   const resetProfile = useCallback(
     () => defaultMatchingProfileStore.clearAccount(accountId),
     [accountId],
@@ -116,6 +140,9 @@ export function useStudentProfile(
     clearManualField,
     clearAllManual,
     updateGrade,
+    updateSourceWeights,
+    resetSourceWeights,
+    saveMicroLabState,
     resetProfile,
   };
 }

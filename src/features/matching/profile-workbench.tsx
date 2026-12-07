@@ -32,6 +32,8 @@ import {
   SCHEIN_ANCHOR_META,
 } from "./model-config";
 import { intentResultToSourceContribution } from "./profile-aggregator";
+import { buildCrossModalInsight } from "./micro-lab/inference";
+import { MICRO_LAB_SOURCE_ID } from "./micro-lab/registry";
 import {
   AhpDonutChart,
   AnchorTierBarChart,
@@ -69,12 +71,14 @@ export interface ModelProfileWorkbenchProps {
   accountId: string;
   teachers: readonly Teacher[];
   onBackToMatch: () => void;
+  onOpenMicroLab?: () => void;
 }
 
 export function ModelProfileWorkbench({
   accountId,
   teachers,
   onBackToMatch,
+  onOpenMicroLab,
 }: ModelProfileWorkbenchProps) {
   const [includePostdocs, setIncludePostdocs] = useState(false);
   const [restrictDirectionId, setRestrictDirectionId] = useState<string | null>(null);
@@ -115,6 +119,8 @@ export function ModelProfileWorkbench({
     clearManualField,
     clearAllManual,
     updateGrade,
+    updateSourceWeights,
+    resetSourceWeights,
     resetProfile,
   } = useStudentProfile(accountId, matchOptions);
 
@@ -177,7 +183,22 @@ export function ModelProfileWorkbench({
     ? (matchOutput.mentorMatches.find((m) => m.mentorId === activeCompareMentorId) ?? null)
     : null;
 
-  const { computed, effectiveInput, overriddenFields, activeSources } = snapshot;
+  const { computed, effectiveInput, overriddenFields, activeSources, blendSources } = snapshot;
+  const reignsBlend = blendSources.find((src) => src.sourceId === "reigns-cards");
+  const labBlend = blendSources.find((src) => src.sourceId === MICRO_LAB_SOURCE_ID);
+  const hasDualBlend = Boolean(reignsBlend && labBlend);
+  const labPct = labBlend ? Math.round(labBlend.normalizedRatio * 100) : 30;
+  const reignsPct = 100 - labPct;
+  const hasCustomWeights = Boolean(record.sourceWeights && Object.keys(record.sourceWeights).length > 0);
+  const crossModalInsight = useMemo(() => buildCrossModalInsight(record), [record]);
+
+  function applyDualWeightPct(nextLabPct: number) {
+    const clamped = Math.min(100, Math.max(0, Math.round(nextLabPct)));
+    updateSourceWeights({
+      "reigns-cards": (100 - clamped) / 100,
+      [MICRO_LAB_SOURCE_ID]: clamped / 100,
+    });
+  }
   const manualOverrideCount =
     Number(overriddenFields.predigerX) +
     Number(overriddenFields.predigerY) +
@@ -297,9 +318,16 @@ export function ModelProfileWorkbench({
               画像来源
             </h2>
           </div>
-          <button type="button" className={styles.btnPrimary} onClick={onBackToMatch}>
-            去玩 13 张王权抉择卡 →
-          </button>
+          <div className={styles.headerActionGroup}>
+            {onOpenMicroLab ? (
+              <button type="button" className={styles.btn} onClick={onOpenMicroLab}>
+                去「计院微实验室」→
+              </button>
+            ) : null}
+            <button type="button" className={styles.btnPrimary} onClick={onBackToMatch}>
+              去玩 13 张王权抉择卡 →
+            </button>
+          </div>
         </div>
 
         {/* 图形化 3 步数据流示意图 */}
@@ -397,6 +425,83 @@ export function ModelProfileWorkbench({
           </div>
         </div>
 
+        {/* STEP 02 多源权重配比滑块（主评估来源归一化融合） */}
+        <div className={styles.blendMixerBar} aria-label="多源算法权重配比控制">
+          {hasDualBlend ? (
+            <>
+              <div className={styles.blendMixerHead}>
+                <div>
+                  <span className={styles.blendMixerTitle}>多源算法权重配比（STEP 02 实时生效）</span>
+                  <span className={styles.blendMixerReadout}>
+                    王权抉择卡 <strong>{reignsPct}%</strong> : 计院微实验室{" "}
+                    <strong>{labPct}%</strong>
+                  </span>
+                </div>
+                <div className={styles.blendPresets} role="group" aria-label="权重配比预设">
+                  <button
+                    type="button"
+                    className={`${styles.btnSmall} ${labPct === 30 ? styles.btnSmallActive : ""}`}
+                    onClick={() => applyDualWeightPct(30)}
+                  >
+                    王权优先 7:3
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.btnSmall} ${labPct === 50 ? styles.btnSmallActive : ""}`}
+                    onClick={() => applyDualWeightPct(50)}
+                  >
+                    双源均衡 5:5
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.btnSmall} ${labPct === 70 ? styles.btnSmallActive : ""}`}
+                    onClick={() => applyDualWeightPct(70)}
+                  >
+                    实操优先 3:7
+                  </button>
+                  {hasCustomWeights ? (
+                    <button
+                      type="button"
+                      className={styles.btnSmall}
+                      onClick={() => resetSourceWeights()}
+                    >
+                      恢复默认
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+              <div className={styles.blendSliderRow}>
+                <span className={styles.blendEndLabel}>← 更信王权卡（100:0）</span>
+                <input
+                  type="range"
+                  className={styles.blendSlider}
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={labPct}
+                  aria-label="调整王权抉择卡与计院微实验室的算法权重配比"
+                  onChange={(event) => applyDualWeightPct(Number(event.target.value))}
+                />
+                <span className={styles.blendEndLabel}>更信微实验室（0:100） →</span>
+              </div>
+            </>
+          ) : (
+            <div className={styles.blendHintRow}>
+              <span>
+                <strong>多源权重配比：</strong>
+                {blendSources.length === 1
+                  ? `当前仅录入「${blendSources[0].label}」（100% 生效）；再录入另一个主来源后即可在此自由拖动算法配比。`
+                  : "同时录入「王权抉择卡」与「计院微实验室」后，可在此自由调节两者对星图与 8 锚的算法权重配比。"}
+              </span>
+              {!labBlend && onOpenMicroLab ? (
+                <button type="button" className={styles.btnSmall} onClick={onOpenMicroLab}>
+                  去微实验室试用评分 →
+                </button>
+              ) : null}
+            </div>
+          )}
+        </div>
+
         {/* 显眼的大号设置控制栏 */}
         <div className={styles.controlsBar}>
           <div className={styles.controlsGroup}>
@@ -472,7 +577,47 @@ export function ModelProfileWorkbench({
           </div>
         </div>
 
+        {crossModalInsight ? (
+          <div
+            className={
+              crossModalInsight.kind === "contrast"
+                ? `${styles.insightBanner} ${styles.insightBannerContrast}`
+                : styles.insightBanner
+            }
+            role="status"
+          >
+            <strong>{crossModalInsight.headline}：</strong>
+            <span>{crossModalInsight.detail}</span>
+          </div>
+        ) : null}
+
         <div className={styles.starStack}>
+          {overriddenFields.predigerX || overriddenFields.predigerY ? (
+            <div className={styles.coordOverrideBanner} role="status">
+              <p className={styles.coordOverrideText}>
+                {activeSources.length > 0 ? (
+                  <>
+                    当前星图正在使用<strong>手动微调坐标（{effectiveInput.prediger.x.toFixed(2)}，{effectiveInput.prediger.y.toFixed(2)}）</strong>
+                    ，已覆盖由 {activeSources.length} 项互动来源（{activeSources.map((s) => s.label).join(" + ")}）汇总出的多源综合原位（
+                    {computed.prediger.x.toFixed(2)}，{computed.prediger.y.toFixed(2)}）。
+                  </>
+                ) : (
+                  <>
+                    当前星图正在使用<strong>手动微调坐标（{effectiveInput.prediger.x.toFixed(2)}，{effectiveInput.prediger.y.toFixed(2)}）</strong>
+                    （尚未记录互动游戏来源，默认原点为 0.00，0.00）。
+                  </>
+                )}
+              </p>
+              <button
+                type="button"
+                className={`${styles.btnSmall} ${styles.btnSmallActive}`}
+                onClick={() => clearManualField({ kind: "prediger" })}
+              >
+                ↩ 同步回多源综合测算坐标
+              </button>
+            </div>
+          ) : null}
+
           <PredigerStarMap
             studentCoord={effectiveInput.prediger}
             computedCoord={computed.prediger}

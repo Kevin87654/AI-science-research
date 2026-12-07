@@ -438,7 +438,7 @@ export function TeacherDirectory({ catalog }: { catalog: Catalog }) {
     setUndergraduateOnly(false);
   }
 
-  function isGroupOpen(group: DirectionGroup, index: number) {
+  function isGroupOpen(group: DirectionGroup) {
     if (group.label in openGroups) return openGroups[group.label];
     return  group.items.some((item) => selectedDirections.includes(item));
   }
@@ -502,14 +502,14 @@ export function TeacherDirectory({ catalog }: { catalog: Catalog }) {
               </div>
 
               <div className="mt-2 space-y-2">
-                {directionGroups.map((group, index) => {
+              { directionGroups.map((group) => {
                   const pickedCount = group.items.filter((item) =>
                     selectedDirections.includes(item),
                   ).length;
                   return (
                     <details
                       key={group.label}
-                      open={isGroupOpen(group, index)}
+                    open={isGroupOpen(group)}
                       onToggle={(event) => {
                         const el = event.currentTarget;
                         if (!el) return;
